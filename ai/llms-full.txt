@@ -534,6 +534,62 @@ The HC-SR04 measures distance with sound: it sends a click you cannot hear and t
 - The 30000 at the end is a timeout: with nothing in range, pulseIn returns 0 after 30 ms instead of waiting a full second.
 - Printing distance_cm:42 (a label, a colon, the number) is what lets the Serial Plotter draw it as a named line.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| GND | GND | ground |
+| TRIG | pin 7 | the Arduino starts a measurement here |
+| ECHO | pin 6 | the sensor answers here with a pulse as long as the echo took |
+
+## The code
+
+```cpp
+// HC-SR04 distance sensor. Open the Plotter tab, then move the
+// distance slider in the sensor's panel.
+const int TRIG = 7;
+const int ECHO = 6;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // A 10 microsecond pulse on TRIG starts one measurement.
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  // ECHO stays HIGH for as long as the sound took to go out and back.
+  long duration = pulseIn(ECHO, HIGH, 30000);  // give up after 30 ms
+  long cm = (duration + 29) / 58;               // 58 us per cm, rounded
+
+  if (duration == 0) {
+    Serial.println("out of range");
+  } else {
+    Serial.print("distance_cm:");
+    Serial.println(cm);
+  }
+  delay(100);
+}
+```
+
+## If it does not work
+
+- Always 0: TRIG and ECHO are swapped, or the object is further than about 4 m.
+- Numbers jump around: soft or angled surfaces scatter the sound. Take three readings and use the middle one.
+- Readings freeze the rest of the sketch: lower the timeout in pulseIn; the default waits up to one second.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZNtb9owEMe_yslvFrQMwmPXVLyo2FSQ1lL18cWoJuMYZjWxI9uBIpTvvnMS0mwd8ALwXf4_3__usicbEnZ9YoWNOQnJpY4yIRVksdXUKCkYGC6N0uBNJ1_u74JBi_iECc0yYUm4JynV1pDw556ICPWZVJi3u5TXhzcSDgKf7EjY6-MvtVajYJ_nfqXBa6juvsuKcyns90rloCEkLCHh2TDPX3yyFZo3bt86Cj2U1USnQuLxaTIhuU-WjSfKGsv08MllUyVkYemlrnDbO829uvl2iovpdu8Yun8a_XA3uzrFPjvGHZzmfp9M56e4o3-4SCZMRW4-nQ5UuwCRMJZKxqslacM85RLsbw63sbKWa7B06buAhERtuPu3kAh4F8YiwsdEqSoxnwykVPK4vZBMSWMxa8E1AsZwdtEMOhcYHGFwITdKREiwWeq1YL-QAGjlGmv2nNaH-ePD7eND66KZcQAfZjd14p5rQeP2kq-F9M5HQeDCeY2PlarpaOMSugEkgmllOFYVQZrFhoOSZbnoEd8OPHJIODWZ5gmXtu3EkVgLS-NnLeyhvh_z57KGiMd0d_1ONV6vSnwUTWdX02OqbnBUVt1V2SjaiMXuTMGDFb7v1KBZuXa_xWRUhvasUq_4BWsFKrNAMbSk7LVwVDwdZZpagf7HZStmsmqx4_rQDwLX0eLStcB9yFKgK7cnfeyjqTEsQYBXwz5D77wFHRh-Relfn44LQoYLgwyW-KBdnTwqrYlVAzIeQ1BNrh5zqnGLYuktiLOjVqCpXPMFKfuWA3fT_I8EBYcN_sWS8CD4wGVJRaoHhEM5rBTJ_wA
+
+
 ## Questions this page answers
 
 ### How do I convert the HC-SR04 echo time to centimetres?
@@ -587,6 +643,60 @@ A push button is the simplest input there is, and it still catches people out tw
 - INPUT_PULLUP turns on a resistor inside the chip that holds pin 2 HIGH. Pressing the button connects the pin to GND, so pressed reads LOW. No external resistor needed.
 - The sketch acts on the change from released to pressed, not on the button being held, so one press flips the LED once.
 - Real button contacts bounce for a few milliseconds and look like several presses. Ignoring changes that come less than 30 ms apart is the simplest debounce.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Button, one side | pin 2 | the input |
+| Button, other side | GND | pressing pulls pin 2 to LOW |
+| Resistor → LED long leg (A) | pin 13 | the output |
+| LED short leg (C) | GND | ground |
+
+## The code
+
+```cpp
+// Each press of the button switches the LED on or off.
+const int BUTTON = 2;
+const int LED = 13;
+
+bool ledOn = false;
+bool lastPressed = false;
+unsigned long lastChange = 0;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);  // HIGH when up, LOW when pressed
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Click the button");
+}
+
+void loop() {
+  bool pressed = digitalRead(BUTTON) == LOW;
+
+  // Accept a change only if the last one was over 30 ms ago (debounce).
+  if (pressed != lastPressed && millis() - lastChange > 30) {
+    lastChange = millis();
+    lastPressed = pressed;
+    if (pressed) {
+      ledOn = !ledOn;
+      digitalWrite(LED, ledOn ? HIGH : LOW);
+      Serial.println(ledOn ? "LED on" : "LED off");
+    }
+  }
+}
+```
+
+## If it does not work
+
+- Reads random HIGH and LOW: the pin is floating. Use INPUT_PULLUP or add a 10 kΩ resistor to GND (and wire the button to 5V).
+- Logic feels backwards: with a pull-up, pressed is LOW. Compare with == LOW.
+- One press counts several times: add the debounce check above.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=lVJhb5swEP0rV3-oEomlQNpNI8qmrq3aSlkTbYn6YakmAg6x5trINkmriP--AxMgbJ20T-Dze-_e3fOebEngOcQwwykJyKWKMyYkpJnewCozRgrikIipKGOGBHuShspoEvzYExYjPhMS781rSuvDCwnOXYe8ksAf4jc0RiFhn-dOxbGyXsOr-yB16FruhxaVRJJLhUBFY9LoqJaEopppgyDb37cintdW2YY8Q6zvu40Gp3FLBU9W4KISOP-bi0RRKtDHk0N2DBs329gVWuFhTfVGUibw3ye5Q1aty2YPFuANVAFJJRPlip9qlzu_o9ul-gPeVW-3vn24HnhvaQ__4dkbdmVVy-9biucdxRbnjyVUAdjby7cULzqKR6yr_x0dhTHMuEj87AxuwmgDKeaoQa7BbGj17kHvmIk2VJe1yc01YE0qBK0HSxFJoQ2gJHxZzOfTBxiDP2qXC8IYvCEWl2IlJQc0PRVYW4dc09GhGGozK5rTuHWVCc0SgSUuRVJirjahSChC3FJwK1kMmpos7fVhvxQAOO5XnKln7Thw_zBbzH_OFpPJYtYfAeCkd_e3d7DbUAFZ6sBk-mgPqW3fFkHzDkwXc5Toj4qL71SxkA9WNGGi9_G96x6VU4UTc9FbkivOol-tJS5JAcxry1zK2nE5f1rPHrOEmZB_o2FcDdGH8biwWU5cTnAZRTQ1EEJk1yEFfwVmUyu2hAUKuxCT3FIFQxeeNYSJhF5MVzITEe0PCiVk9A6NT8ZHGZyewjPjnGl0-a69-U8oVxmH40QO-FFz1yRatanuWo1rLagfxkn5MzqUq4U8KmaqRCzwsw0yKFbTr9GdKA7QJbEvd0mQUB3WaxtLQcuLT15GRPLf
+
 
 ## Questions this page answers
 
@@ -642,6 +752,55 @@ A potentiometer is a knob that divides the voltage between 0 and 5 V. analogRead
 - map(raw, 0, 1023, 0, 255) rescales the reading to the 0–255 range that analogWrite expects.
 - Volts = reading × 5.0 ÷ 1023. Use 5.0, not 5, or integer maths rounds everything to 0.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Potentiometer, outer leg | 5V | top of the range |
+| Potentiometer, other outer leg | GND | bottom of the range |
+| Potentiometer, middle leg (wiper) | A0 | the voltage the knob sets |
+| Resistor → LED | pin 9 | a PWM pin, so it can dim |
+
+## The code
+
+```cpp
+// Turn the knob: the reading on Serial and the LED brightness follow it.
+const int KNOB = A0;
+const int LED = 9;   // a PWM pin, so analogWrite can dim it
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(KNOB);                  // 0 to 1023
+  int brightness = map(raw, 0, 1023, 0, 255);  // analogWrite takes 0 to 255
+  float volts = raw * (5.0 / 1023.0);
+
+  analogWrite(LED, brightness);
+
+  Serial.print("raw:");
+  Serial.print(raw);
+  Serial.print(",brightness:");
+  Serial.print(brightness);
+  Serial.print(",volts:");
+  Serial.println(volts);                       // two decimals by default
+  delay(50);
+}
+```
+
+## If it does not work
+
+- Reading stuck at 0 or 1023: the wiper (middle leg) is not on the analog pin, or one outer leg is not connected.
+- LED does not dim, only on or off: it is on a pin without PWM. Use 3, 5, 6, 9, 10 or 11.
+- Reading jitters by a few counts: normal on real hardware; average several readings.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRdb9owFIb_ypGvwhRBCE0rUvWia6dq2vqhlbYXSy8MMdSqsSPHgSGU_77jBIjJgCEhbJ_zPuf1sc2aLEjc94nhRjASk2udFlwqyJRh0nA1Z4ZpoDLFLxVq9ovR1OsQn0y4nhTckHhNMqpNTuLfa8JTRBRSYdysMrab_CHxWeCTFYnDAf5SYzQK1mXpbzRYrt-IcFaLorBWnTsisqCiwKyLIGj02lFrlvPcKF0jwqhGXBxAhKGDECx1IDir9YMorI27-okSyI_JigmhlqQs332y5Fi46cLSwui2Pc0WMy5xcvdwS0qfjJ143alduBvahExxWfX2fedzGZ4Cv97cnAJHr8eog1PU5-93p6jXwTHqWYvqqoZtpG4K9o8BoxbQ0YRt3uZENx6PEc9bxD3Vzf9OqW0UwXg7UnuFej0YFVqC-WDwKdU4rkYaHxCXM1ASnpnmVFSPy0Z-fruFseazDyNZnsNU2bsF3HQTOVEyN4BF4MfD41e4guvg0l210isYXgIAVqXw9HYP6NGHXG3e7ZvmhsGESkj5HKGJTORC8RRyZorM68A6kWA192jeQ54Pjy-jp5dR59IGaqvdMZtx6Q3Pg8AulzuIUGrHsH40XaIf5x_D2u5Ye60Pug3AKOgH4WArdnpwBXOaeUjzIfCrpGoQRpGF2a06mzP0k-U1DhMsbSoUNbBQwliUNfUFvKgbQK9idatd2EQHU--98bBN2XQg02jRSwjC4oTsNacOYeDAakL8BnlYuF_yX321jYNSIb0qeKjB2y6bpYKUTficihzGKxxPaSGMRaVM0JUXbY-UlH8B
+
+
 ## Questions this page answers
 
 ### What range does analogRead return on an Arduino Uno?
@@ -694,6 +853,49 @@ An Arduino pin can only be on or off. PWM fakes everything in between by switchi
 - On the Uno only pins 3, 5, 6, 9, 10 and 11 can do this (marked ~ on the board). Pins 5 and 6 run at about 980 Hz, the others at about 490 Hz.
 - analogWrite sets the pin to output by itself, so no pinMode is needed.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor → LED long leg (A) | pin 9 | a PWM pin |
+| LED short leg (C) | GND | ground |
+
+## The code
+
+```cpp
+// PWM: the LED on pin 9 breathes in and out.
+// Watch D9 in the pin strip: the bar is the share of time the pin is on.
+const int LED = 9;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int level = 0; level <= 255; level += 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+  for (int level = 255; level >= 0; level -= 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+}
+```
+
+## If it does not work
+
+- LED only turns fully on or off: the pin has no PWM. Move it to 3, 5, 6, 9, 10 or 11.
+- PWM on pins 9 and 10 stops when a servo is attached: the Servo library takes timer 1. Use 3, 5, 6 or 11 for PWM instead.
+- Fade looks uneven: eyes are not linear; squaring the level (level * level / 255) looks smoother.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=tZJBb5tAEIX_ymhOWKEOxnVVSBwpqqte2qpSDz7UOSywiVfa7KLdxa6F-O-dBYwxao6RjLzj9943M2tqPGC6CNEJJzmm-GiKSigNv7Y_gKmCHib1y9YIx4MZhpgLk1fCYVpjyYyzmP6pURSUrJQm3Z1KPhR_Mf0YhXjCNF7SN3POUKBumrDPmMUlYrgV1mnT5ZZRF_w8yuGByYqscRxdEJIXIwhV575xmx_3xVxL4qeYeUzTPIV4FNT2ssPRo9h5uWGPUig6J9iEmI3EdvpOW3it1EK1N_I0THeMJ8BRJp7y-lU69fEt4nJCvEp9mTLHC3z7uZlPByUwXUvh7-721v_rKbg9h-9fN6AVUA4SyAxn9KMFqvw7oSs33ymyb5nL97BJvOBT3m6dEWUHyZgBYduj3TPDQT-DE6988JKoFaFyrawjiGv7riG526mdOmhRgOWuKoMZ1DsF8JsbweQ84y9CBcmnKJqRsRm8UuvB-qwNBJ4o-YFLYkZ3_fF-DfFqda5u1rDqI3D1stMkYefxTbzady8NYaUKrrSCS3YK4qirm_9OMOr6MJrnwztNQB9s_gE
+
+
 ## Questions this page answers
 
 ### Which Arduino Uno pins support PWM?
@@ -745,6 +947,53 @@ A passive piezo buzzer clicks every time its pin changes. tone(pin, frequency) m
 - tone(8, 523) starts a square wave of 523 Hz (a C) on pin 8 and returns straight away; the note keeps playing until noTone(8) or the next tone.
 - tone(pin, frequency, duration) stops by itself after the duration, but the sketch does not wait for it: add a delay if the next line should wait.
 - Only one tone can play at a time on the Uno, and while it plays, PWM on pins 3 and 11 does not work (they share the timer).
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Buzzer + | pin 8 | the note |
+| Buzzer − | GND | ground |
+
+## The code
+
+```cpp
+// tone() plays a note on the buzzer. Press Run with your sound on.
+const int BUZZER = 8;
+
+// Notes in hertz (0 is a rest) and how long each lasts, in ms.
+int notes[]     = {523, 587, 659, 698, 784, 0, 784, 659, 523};
+int durations[] = {200, 200, 200, 200, 400, 200, 200, 200, 600};
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int i = 0; i < 9; i++) {
+    if (notes[i] == 0) {
+      noTone(BUZZER);
+    } else {
+      tone(BUZZER, notes[i]);
+    }
+    Serial.println(notes[i]);
+    delay(durations[i]);
+  }
+  noTone(BUZZER);
+  delay(1500);
+}
+```
+
+## If it does not work
+
+- Only a click, no note: you have an active buzzer (it has its own oscillator). It beeps with digitalWrite(pin, HIGH) and cannot play notes; use a passive one for tone.
+- Very quiet: piezos are loudest near 2–4 kHz.
+- Another pin stopped dimming: tone() borrows timer 2, used by PWM on pins 3 and 11.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hVHBbtswDP2VB50cVEhtN0kTZz1s2LBbMXTdpU0OTqzWAjzJkORmieF_H2U7ThoUmw8mRL73-EjW7I0lEWdOukKwhH02WSWVxqY6HIRBqjI4rUQwYpxtpdlW0rGkZmVqnGXJc81kRqxKaaq7fSmGxx-WTELO9iyJbyimzhki1E3De07XITrxukRPjTvu7B11zdlOGnHWeOf56dHRO9VSKnrHrOFscwbo3HXFuS-WWqp2lvVgbRf_RzX6l-r3-6_j6EKZtNlWZ37M6-t-oyiLdG-RQmknoBVcLvq9j_GDxrR4qBR20uXY68rA6orOodV4pbZaWQeSx5dfT0_fHnCH-XKlVorU70nOUg25MO6AIIT0XUjQjdqD5nqHQqtXiHSbo0its9zjf1tS9prekH1ew393qKfxDcd0fssxmy7ot5hz3M4nHGEf2zShmmXHzyqTOkkWSYP4cUjAi9_kg9wsDJt2iDctM1jhqpK2VK8U8FMYmRbjjXiVKlgQcETAZsAWWg_QF20QeBeSeodLCp-woHB11QMA-YKgm1GSQUINFdDsj_463Vp9F59sIAorTiB3gnAclQZwF3rLpSEvhQouUZmg6wenTR0rLfsDEx0-mp6Nzpq_
+
 
 ## Questions this page answers
 
@@ -799,6 +1048,54 @@ A hobby servo turns to the angle you ask for and holds it, which is why robot ar
 - The servo keeps holding the last angle you wrote until you write another, so the sketch does not need to repeat it.
 - The small delay(10) per degree sets the speed of the sweep; the servo itself would jump as fast as its motor allows.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Brown or black wire (GND) | GND | ground |
+| Red wire (V+) | 5V | power; use a separate supply on a real robot |
+| Orange or yellow wire (signal) | pin 9 | the angle, as a pulse width |
+
+## The code
+
+```cpp
+// A servo sweeps from 0 to 180 degrees and back.
+#include <Servo.h>
+
+Servo myServo;
+
+void setup() {
+  myServo.attach(9);   // the signal wire is on pin 9
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int angle = 0; angle <= 180; angle++) {
+    myServo.write(angle);
+    Serial.println(angle);
+    delay(10);
+  }
+  delay(300);
+  for (int angle = 180; angle >= 0; angle--) {
+    myServo.write(angle);
+    Serial.println(angle);
+    delay(10);
+  }
+  delay(300);
+}
+```
+
+## If it does not work
+
+- The Arduino resets when the servo moves: the servo draws more current than the USB 5V can give. Power servos from a separate 5–6 V supply and join its ground to the Arduino GND.
+- It jitters at the ends: cheap servos cannot reach a full 0° or 180°. Stay within 10–170°, or use attach(9, 600, 2300) to set your own limits.
+- PWM stopped on pins 9 and 10: the Servo library uses timer 1. Put LEDs you want to dim on other PWM pins.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=tZFdb4IwFIb_ysnZDUZE0G1R_EhMluxqyxITdzG9qFC1GbakFJkh_Pe1gKhb5t1uKOfjfc7bnhwP6Hs2KqYiij7OZJgyLiCh8iBgL5SQaGPAZJAyhX6OMZEqQf8jRxbq_pQLXVfHmDbBF_r3ro1H9Ht9fRKlpBbkRWHXmpLtnWVlXAn7g0p5LVzZmDFJL8ZmRk5Ofi6ZMeM6fH59wsLG9UVHZa4pO55piAXj5XVWjbusdxu9aN8iPyz-wvZvY9_eX25xhz-wGoyBCM3zdbswq_eVZJTGCWyk2IMLSoA3cCGkW0lpAoSHsCbBp7Pkd4wHURpSGM-NztlNl3zJ59XOj-U5MpmDYKFGqzS2WpAvOZyqjl4OCXbWsDUCAO1A7SgkbMtJBGZVwBIQHLR3GBqZFjESOWu6ZdwaPrpuS_OLZkQkRDNhIyRY-p7a7zaiMAF3VP-OJ-Y-ddRu1_1nT5lkilpl1eBNqZ4bSw2M-HUtpBE5Wp5bxYX5VKm-W-d-WTmPh-nZWKfz31Z0Botv
+
+
 ## Questions this page answers
 
 ### Which Arduino pin should I use for a servo?
@@ -850,6 +1147,48 @@ Serial is how an Arduino talks back to you. print text to read it in the Serial 
 - Serial.begin(9600) opens the connection at 9600 bits per second. The monitor has to be set to the same speed, or you get garbage characters.
 - print sends text and stays on the line; println adds a line break. The plotter treats each line as one moment in time.
 - Plotter format: label:value,label:value followed by a line break gives named lines. Plain numbers separated by spaces or commas also work.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Potentiometer, outer legs | 5V and GND | the range |
+| Potentiometer, middle leg | A0 | the value to plot |
+
+## The code
+
+```cpp
+// Serial Monitor and Plotter. Turn the knob, then open the Plotter tab.
+const int KNOB = A0;
+
+void setup() {
+  Serial.begin(9600);            // the speed; the monitor must use the same
+  Serial.println("Starting");
+}
+
+void loop() {
+  int knob = analogRead(KNOB);
+  int wave = 512 + 400 * sin(millis() / 300.0);
+
+  // One line per reading: label:value pairs separated by commas.
+  Serial.print("knob:");
+  Serial.print(knob);
+  Serial.print(",wave:");
+  Serial.println(wave);
+  delay(30);
+}
+```
+
+## If it does not work
+
+- Garbage characters: the baud rate in the monitor does not match Serial.begin.
+- Plotter shows nothing: each reading needs to end with println, and the line must contain only numbers or label:number pairs.
+- Sketch slows down: at 9600 baud a 20-character line takes about 20 ms to send. Print less often or use 115200.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZJRb5swEMe_yumeyIYICW2lEe0h66RqmtZOy9SX0QcDVmbN2JYxySLEd98ZKEVRFh7Avr_vf7870-IB01WITjjJMcWtLRuhNOy4FUzCN62E0xaYKl9D36V2jlsMsRC2aITDtEXDrKsx_dWiKMmlUZp0dzJ82vzF9CYO8YTpOqEvc85SQtt14ZhjtFu9JdFuSEruhqy7WRIemGy4j8Vd9xLiUVg-q370PuwV683aCEWbh8fP2IWYz_SBcJKjtT9gtFB9Ty8T4nF9zfj5_v6a8e3z_1yTa667Lw_XXLfxmSv5YqFLP8Pl8tI1jvcXwc_GKnC_OfxROg_9SoE2fIiNp8CxPMpUoVXtgGrA18enT_ARtvEmU5k6aFFCzV1jggW0mYKxYJTzvVDBB7qgxQZmDyF599pwXm76ZTWiVQ1VaGo-6KziMzdjqbRUQYY7RyMQap_hggC6iUFqPSF4TN8SYTLFpN7_4KwMPLjPGfQjO3DSb1dreA83cQzvoCbgSkgpajJaQhLHUbzou-yxnxQHKehlaCqWHIkiBclyLtP-dwTDhK1pGnRLzPES8hMUuqpYHZ23Qo14wHTo4kzzyoVwhqGHvphDo_HaIJRcslOQxOOAsPsH
+
 
 ## Questions this page answers
 
@@ -903,6 +1242,60 @@ delay(500) freezes the whole Arduino for half a second: no buttons, no sensors. 
 - millis() returns the milliseconds since the board started, as an unsigned long.
 - Each LED remembers when it last changed. When now - last reaches its interval, it toggles and records the time.
 - Write it as now - last >= interval, not now >= last + interval: the subtraction keeps working when millis() wraps back to 0 after about 49.7 days.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor → red LED | pin 13 | blinks every 500 ms |
+| Resistor → green LED | pin 12 | blinks every 150 ms |
+| Both LED short legs | GND | ground |
+
+## The code
+
+```cpp
+// Two LEDs blink at different speeds, with no delay() anywhere.
+const int LED_A = 13;
+const int LED_B = 12;
+
+unsigned long lastA = 0;
+unsigned long lastB = 0;
+bool onA = false;
+bool onB = false;
+
+void setup() {
+  pinMode(LED_A, OUTPUT);
+  pinMode(LED_B, OUTPUT);
+}
+
+void loop() {
+  unsigned long now = millis();   // ms since the board started
+
+  if (now - lastA >= 500) {       // every 500 ms
+    lastA = now;
+    onA = !onA;
+    digitalWrite(LED_A, onA);
+  }
+
+  if (now - lastB >= 150) {       // every 150 ms
+    lastB = now;
+    onB = !onB;
+    digitalWrite(LED_B, onB);
+  }
+  // loop() never waits, so it is free to read buttons and sensors here
+}
+```
+
+## If it does not work
+
+- Timing goes wrong after a while: the time variables are int. Use unsigned long.
+- Nothing happens: last = now is missing, so the condition is always true or never resets.
+- Still sluggish: a delay() is hiding somewhere else in loop(), or in a function it calls.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=nVTdb9owEP9Xbn4CKWvBNNMU1ElknfayrweqPYxqMtiANdeObIcMIf73npM0hBSoNnhIcuffx53P3pENSYYR8dIrQRIysTyX2sCjVEq6Xh-kdl4wDmYJXCi27fVJRBbSLnLpSbIjGbPekeTXjkiO-FwbzPttJpqPvyS5GURkSxI6wifz3iJgt99HNcYODxArnHTe2ApH4wr4voUjG6ZyXErp4EChBG-R4FeFH8W0xLd1ycIo5A9SnLRM0HMmbv7BBD1hIr5kYmWF0GjjISKFRN1DJ4tQEHtucdPNTGp8H47IPiLzVrZsYp0MucxIXW7MQ-OvoB3GFoZ2-eqOVtnJOcZRh_EI9bHL2a7g87e7q7NGby6V_sJquXWvlB53S6cXS6evl_7uZen0_0tHYpwJHgbn-hqmhYEvn-4czJXUf4B54HK5FFZoDy4TgrsICunXgCe1PpXA9LZY45KrmV4YPLR4cn0g-T2BWxiOxt1wGsIUwzOdaydXWnBQRq9AMecDZjA-lUnrzNwYBUaHhUumnDiE0lZopjdGcnDC5xl63M00ADbhK1baK71F8P1--uN-2h93U2k7tW-olDEN07E7bQpUfr64xgCAnXx04KReCPBrAXPDLJrxuCWCB0YAuYReAL6ty_5wC_FggPxQ_ZBCbITdhiiSBQg0HULguIpUjXiDjzrA5Up6pn5a6ZtKMVuVuT-lnQbtYXxKG6NH2mlHO62003PaadBOG-2Sue6jDgpQMOlxpJwBiQPiYIm3EngDNtz889x7nBwcsLCR2hnrIAxavSvhT_ZP
+
 
 ## Questions this page answers
 
@@ -958,6 +1351,41 @@ Blink is the "hello world" of Arduino: one LED, one resistor, four lines of code
 - The 220 Ω resistor limits the current to about 15 mA. Without it the LED, and eventually the pin, can burn out.
 - Pin 13 also drives the small LED marked L on the Uno, so blink works even with nothing plugged in.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor | pin 13 | limits the current |
+| Resistor → LED long leg (A) | - | the positive side |
+| LED short leg (C) | GND | ground |
+
+## The code
+
+```cpp
+// Blink: the LED on pin 13 is on for one second, then off for one second.
+void setup() {
+  pinMode(13, OUTPUT);      // pin 13 drives something
+}
+
+void loop() {
+  digitalWrite(13, HIGH);   // 5 V: LED on
+  delay(1000);              // wait 1000 ms
+  digitalWrite(13, LOW);    // 0 V: LED off
+  delay(1000);
+}
+```
+
+## If it does not work
+
+- LED never lights: it is in backwards. The long leg (A) goes towards the pin, the short leg (C) to GND.
+- Upload works but nothing blinks: the LED is on a different pin from the one in the code.
+- Very dim: the resistor is too big; 220–330 Ω is right for 5 V.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA
+
+
 ## Questions this page answers
 
 ### What does the Arduino blink code do?
@@ -1011,6 +1439,60 @@ An Arduino pin cannot power a motor; it can only tell a driver what to do. With 
 - IN1 HIGH and IN2 LOW turns the motor one way; IN1 LOW and IN2 HIGH turns it the other; both LOW lets it coast to a stop.
 - analogWrite(ENA, 0–255) sets the speed by switching the motor power on and off quickly (PWM).
 - Wrapping it in setMotor(-255…255) keeps the rest of the sketch simple: one number for speed and direction.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| IN1 | pin 4 | direction |
+| IN2 | pin 7 | direction |
+| ENA (remove its jumper) | pin 5 | speed, a PWM pin |
+| GND | GND | shared ground with the motor battery |
+
+## The code
+
+```cpp
+// DC motor through an L298N driver: speed up, stop, then reverse.
+const int ENA = 5;   // speed (a PWM pin)
+const int IN1 = 4;   // direction
+const int IN2 = 7;
+
+// -255 is full reverse, 0 is stop, 255 is full forward.
+void setMotor(int speed) {
+  digitalWrite(IN1, speed > 0 ? HIGH : LOW);
+  digitalWrite(IN2, speed < 0 ? HIGH : LOW);
+  analogWrite(ENA, abs(speed));
+  Serial.println(speed);
+}
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int s = 0; s <= 255; s += 15) { setMotor(s); delay(80); }
+  delay(800);
+  setMotor(0);
+  delay(800);
+  for (int s = 0; s >= -255; s -= 15) { setMotor(s); delay(80); }
+  delay(800);
+  setMotor(0);
+  delay(800);
+}
+```
+
+## If it does not work
+
+- Motor does not turn at low speed: real motors need a minimum (often 80–120 out of 255) before they overcome friction.
+- Speed does not change: the ENA jumper is still on the L298N, which ties ENA to full speed. Remove it and wire ENA to a PWM pin.
+- Arduino resets or acts strangely: the motor is powered from the Arduino. Use a separate battery and join the grounds.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=rZJPT-MwEMW_ysinVBtKEpoFUsoKLQiQaEFaUA-Ug9uY1lLWjhynoary3Xccp23Kn-yFSxL7vfnN8zhrsiSR7xLNdcJIRC5UnHMh4fI3_JVaKii4XgAVcBecnowgVnzJFHHJjKtZzjWJ1iSlSmckel4THiMhFxJ1vUrZdvFGop7nkhWJgiN8U60VFqzL0q1rqlb-rqxa14WBrdwvfHFJwRVrtC1MOd3kaTJTLnB5O_JJ6ZJpw2HDWblnxFRyUR3lZZusCP6HDdqwx19hj9qxV6M2avgVtddOvR5dtmFR7vrv0AgnMxmbSzk83P0VeqFkPv_wY0SQpYzFkKcuZFriUy-YAMVQy1h3ImZSZBqQDlejCxhA2AcABNsyh8LDeAiYptO04tWhtVdbY7z3meZS7FsCtBz3J7iLnoMgDIFn8Jonyaa7C57ZsrGa-qtUBVUxpltKHkPG9NCc0THcKlcH1hMB2HjONU3GimvmYCa3Tn2O4F9wc3t9AxHc3Y87_U_cwcZ99qmbCprIuTXjZFyg08yxza3hD1OcJt1UYapE1BIqpTnxJneeOnVWHOEQb83GvH96fHh6tJydEOwLdYMpm3PhnP70vH16IuUWjgMDOx2cudfH19nATNR8_RiAH6JvN8as04eYJXTlnCATymo49dqzvbfeev1O_tjvfFBdsfk8-PaGWEDKfw
+
 
 ## Questions this page answers
 
@@ -1066,6 +1548,52 @@ A 16×2 LCD with an I2C backpack needs only four wires: power, ground, SDA and S
 - LiquidCrystal_I2C lcd(0x27, 16, 2): the I2C address, 16 columns, 2 rows. init() and backlight() start it.
 - setCursor(column, row) counts from 0. Text you print stays until you overwrite it, so pad shorter numbers with spaces.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| GND | GND | ground |
+| VCC | 5V | power |
+| SDA | A4 | I2C data |
+| SCL | A5 | I2C clock |
+
+## The code
+
+```cpp
+// A 16x2 LCD on I2C: two wires for data, plus power.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// 0x27 is the usual address; some backpacks use 0x3F.
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);     // column 0, row 0
+  lcd.print("Hello, robot!");
+}
+
+void loop() {
+  lcd.setCursor(0, 1);     // column 0, row 1
+  lcd.print("Up ");
+  lcd.print(millis() / 1000);
+  lcd.print(" s");
+  delay(250);
+}
+```
+
+## If it does not work
+
+- Backlight on, no text: turn the contrast screw on the back of the backpack.
+- Blank screen: wrong address. Try 0x3F, or run an I2C scanner sketch to find it.
+- Leftover characters: a shorter value did not cover the old one. Print spaces after it, or call lcd.clear() (it flickers if done every loop).
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZLbitswEIZfZTq9ccAktpO01CmF4NADhN4s3b2ol-JYaiOqSK4krxOCn6MP1BfbUc6bEhuMNYf_m1-WtviEaRyiE05yTHFqWC2UhvjNv78JzLMZNMIt4UuSYYilMGUtHKZbrArjLKbftygYyWqlqe42FT8Fa0xHUYgbTJMhfQvnDAm2bRseNLJk8VlE0UGU7FWXIiwYM9zScviubR9DbASF5_GNBxVHX2d2JRQFn77OsA1xcVHfWzyV-7FvqLRQu009njw2SRf4Psu6wOP7W9RhF_VuNu2iTke3qKNOajbvpI6vqMTFUjN_NIMBTOlCrPf3QSt_G1JwjYbdMcBPbYAVrgihkrWFSjfc9HP1WqhS1ozD-wdq6y8_XKbm4k8tWGY21hXyBwF39VzRrGidvAVhwS051LYuJBxOfwJWrzgsivJ3Ra-lKqfu4Uca9h8PaPeBR4VkPYSkN_H4Jy0YWO7qKujBNlfg2_pCCRf4hn3oB0jxa3mZI01WG6tNEIUQ9SbgHzJbalmvFFDS6AaiY3tl6EcGOX7mUmpfW2j3KkfPa08-pNYvbLyYEd-aEV_P-FbBnnyZXgkphSX6AOIoiq7LOYI9ihiXxSZIxtHBHbbP
+
+
 ## Questions this page answers
 
 ### Which pins does an I2C LCD use on an Arduino Uno?
@@ -1119,6 +1647,56 @@ An RGB LED is a red, a green and a blue LED in one case. Set each one's brightne
 - Each colour channel goes to its own PWM pin, so analogWrite can set it anywhere from 0 (off) to 255 (full).
 - In a common-cathode LED the long leg goes to GND and HIGH means on. In a common-anode LED the long leg goes to 5V and everything is inverted: use 255 - value.
 - Real RGB LEDs need a resistor on each colour leg; the simulator works without them, a real LED will not last.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| R leg | pin 9 | red, PWM |
+| G leg | pin 10 | green, PWM |
+| B leg | pin 11 | blue, PWM |
+| Common (longest) leg | GND | common cathode |
+
+## The code
+
+```cpp
+// An RGB LED is three LEDs in one: mix red, green and blue.
+const int RED = 9, GREEN = 10, BLUE = 11;   // all PWM pins
+
+void colour(const char* name, int r, int g, int b) {
+  analogWrite(RED, r);
+  analogWrite(GREEN, g);
+  analogWrite(BLUE, b);
+  Serial.println(name);
+  delay(800);
+}
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  colour("red", 255, 0, 0);
+  colour("green", 0, 255, 0);
+  colour("blue", 0, 0, 255);
+  colour("yellow", 255, 180, 0);
+  colour("cyan", 0, 255, 255);
+  colour("purple", 160, 0, 255);
+  colour("white", 255, 255, 255);
+  colour("off", 0, 0, 0);
+}
+```
+
+## If it does not work
+
+- Colours are inverted, white when it should be off: it is a common-anode LED. Connect the long leg to 5V and write 255 - value.
+- One colour never lights: that leg is on a pin without PWM, or its resistor or wire is loose.
+- White looks pink or blue: the three LEDs are not equally bright; lower the strongest channel.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fVFLT-MwEP4rozmFlVWSAhUN2gNdql6AXXW14rDh4CQmtWTsyHEIVdX_vpNHUwjbnOzJ9_Rkh28YBgyddEpgiLc2LaU2sF4t4H55hwwTaZNSOgx3mHPrCgz_7lCmxC21Idxtc9EP7xhe-gy3GE4v6OTOWRLs9nvWaWwWB0cRTZ1o2qpmn0TPDCtpxYfIqhbzQ5ejXy41DWvcM4w_oG2pFpzXYG6kbp7w3DeqpmOWqzHLwD_leTHmuRj1DE55Xo55_vj5MOa6erybDI3JGhOT1v_h_Bxu9eGfgyzAbawQ9VCA1GC0COFVvoMVKYOMIA1cpxCrUkwinRhdOOI5WJP6O8wZrNbL5SNdA5_B4v7Psr4GNwBASVwp-PX0ANSsiHSk34xMITHKlNZrrZINt99A81fBGlvbHll7xGewizRQA65M9mSlEx4FM7BnN8PvTQ-q_BWpWzHyaoDfwkquJrklf6W9OrkFUqH41rv2_Xrc920L4crc63p04lhkUnvz2ZCrjOmp3SsjpEVGyGB6dcWAVuS3aT3crLgm-AfOgFBvvsNbygDfCqVM1UcE1_8JSbb8U8ZXl7y0uWpygtmppGpD2-yDThiZl5dj2-N-cP8P
+
 
 ## Questions this page answers
 
@@ -1174,6 +1752,55 @@ A traffic light is three LEDs and a fixed sequence, which makes it the classic s
 - The red-and-yellow step is the UK and European sequence. For the US sequence delete that line: green, yellow, red, repeat.
 - Each LED has its own resistor; sharing one makes the brightness change with how many are on.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor → red LED | pin 12 | - |
+| Resistor → yellow LED | pin 11 | - |
+| Resistor → green LED | pin 10 | - |
+| All LED short legs | GND | ground |
+
+## The code
+
+```cpp
+// A traffic light: green, yellow, red, then red and yellow, then green.
+const int RED = 12;
+const int YELLOW = 11;
+const int GREEN = 10;
+
+void lights(bool r, bool y, bool g, int ms) {
+  digitalWrite(RED, r);
+  digitalWrite(YELLOW, y);
+  digitalWrite(GREEN, g);
+  delay(ms);
+}
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(YELLOW, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+}
+
+void loop() {
+  lights(LOW, LOW, HIGH, 3000);    // green
+  lights(LOW, HIGH, LOW, 1000);    // yellow
+  lights(HIGH, LOW, LOW, 3000);    // red
+  lights(HIGH, HIGH, LOW, 1000);   // red and yellow
+}
+```
+
+## If it does not work
+
+- One LED never lights: it is in backwards, or its pin number in the code does not match the wiring.
+- Button is ignored: delay() blocks it. Rewrite the sequence with millis().
+- LEDs look uneven: colours differ in brightness; a bigger resistor on the brightest evens them out.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=rVRdb9owFP0rlp9AstrEAboF7QGtiE7q2qlqVU2jDylxqSXPRo6BIZT_vhs7BJNAqKblIf6495x7jm-cLV7hOCTYcCMYjvFIp0suFTI6eXvjMyT4_N1ggmdcz5bc4HiLF4k2GY5_bTFPAbGUCuJms2DV4g-OewHBGxzTCMbEGA2AbZ6TEqPDPUSzjGdGaYejAwcceDi8SsQSUikN9hSCpR4JrBw-GlCLD338TAngL0ql2BNBT4no9T8ugh4R0e-3iNgwIdTa1xGd0jHofVxHdETHVa9Fx1wzJkHGC8FrDnX3HV0XB5vsWl11dcElzEOKc4JfvahtZhksYgvFpf1AXip9a1pj9DANvrKzLjo6xRjVGA9QX-ucvoPJ3fXFSaG9Nuthwzo9b71ft05brdPz1gdN6_Q_WL9qsx40rEfnrX-qW49arUfnrX9uWo_-3ToQw3VIiztzeYlGhz-9GNkbQpC7sATB34Mg885kMUOJTKuI3bTZF1M5UzIzCGqgh_E1-oJCOvQ3f45vb--fi_3wYH_yMB7fFdsBbE_lSvHU6cg6r0oJpAmy46Yc58TCfmddtJ1KhFI-5yYRz5ob1oHKoLc7bARcdfB0JGYVEDQvQ0wkmw7QwyqvFGXMLBedsiQc7Hc4PVft_unxx9Ojw-4Cu2rHYmW1fWhfRChV1SiPwNLY1823yQ1BURAE3SGCBxpnT76e7PLsNPSTXc-8bC_Rvg6oodON1GPMLtX7KKwfnP8F
+
+
 ## Questions this page answers
 
 ### How do I make a traffic light with Arduino?
@@ -1223,6 +1850,41 @@ Write Arduino code in the browser, press Run, and it is compiled with the real A
 - Your sketch is compiled by the official Arduino toolchain for the Uno, the same one the Arduino IDE uses, so error messages read exactly as they would there.
 - The compiled program then runs on an ATmega328P emulated in your browser, with the Serial Monitor and Serial Plotter built in.
 - Libraries included: Servo, Stepper, Wire, LiquidCrystal, LiquidCrystal I2C, Keypad, DHT sensor library, Adafruit SSD1306 and Adafruit GFX. Projects save in your browser and can be shared as a link.
+
+## The code
+
+```cpp
+// Write code here and press Run (or Ctrl+Enter).
+// Errors are underlined on the line they are on.
+int count = 0;
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Compiled and running");
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(300);
+  digitalWrite(13, LOW);
+  delay(300);
+  count++;
+  Serial.print("blinks: ");
+  Serial.println(count);
+}
+```
+
+## If it does not work
+
+- "expected ';' before…": the line above the marked one is missing a semicolon.
+- "was not declared in this scope": a typo in a name, or a missing #include.
+- A library is missing: only the libraries listed above are installed for now.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=dVJfb5swEP8qp3siCkoJTNNG1YcqrdpJ2zp1rfow-kBiK7Xq2egwySLEd-9hEkLJ-gLYd79_x9W4wXQeolNOS0zxkkSljAVrtDISpFDOEuRGwMr-LZSWhCGuFK0q5TCtscjJlZj-qVEJhlfGct3tCtkf_mH6KQpxh2mc8Dt3jhhQN024x9D8CCFZqpIVO1wSdcAvAxxucl1xaxxHRwotxYCETwfd2OOHuriymvlbKYFN8xziVrHqMcK2ZcoP2foYhTL8PU-wCXE5qHr3-2JbK6wyfiLPvbttPGIcYOIx3z5KV738iDEZMb5DLcacwwQ3P69mY6NMzGMR7ezOzuCJlJPQnuFFkvQ_v-ARlXBfGQh4HRaO9PTaOEmTWWYYck1kqYScuysjJLW7I3iHwL1I8IvEHztft4YhrMwCFT8vIDrPTGY2VgkopauKYAJ1ZgDY7g_2EMyTEO4eH349PkzO2_vfklSuZ0u5Vib4-jmK3l0XxNzaBBkuun0V3j9VhkXXGbbNTS-ore31hForl2uf3ovefru57biF1PkuSA5SJ53f757-2-gjTqcn_tjdkqfyWqbQOTqx75F7r9i8AQ
+
 
 ## Questions this page answers
 
@@ -1281,6 +1943,56 @@ A stepper motor turns in exact steps instead of spinning freely, so you can say 
 - motor.step(n) turns n steps and waits until it is done; a negative number turns the other way. 512 steps is a quarter turn, 90°.
 - setSpeed(rpm) sets turns per minute. The 28BYJ-48 is geared down a lot, so it is slow but strong; above about 15 rpm it starts skipping steps.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| IN1 | pin 8 | coil 1 |
+| IN2 | pin 9 | coil 2 |
+| IN3 | pin 10 | coil 3 |
+| IN4 | pin 11 | coil 4 |
+| + (5–12 V) | 5V | motor power; a separate supply on real hardware |
+| − | GND | ground, shared with the Arduino |
+
+## The code
+
+```cpp
+// A 28BYJ-48 stepper on a ULN2003 board: one turn forward, half a turn back.
+#include <Stepper.h>
+
+const int STEPS_PER_TURN = 2048;  // 28BYJ-48, full steps
+
+// Note the pin order: IN1, IN3, IN2, IN4. That is what makes it turn smoothly.
+Stepper motor(STEPS_PER_TURN, 8, 10, 9, 11);
+
+void setup() {
+  motor.setSpeed(12);   // turns per minute; about 15 is the most this motor manages
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println("one turn forward");
+  motor.step(STEPS_PER_TURN);
+  delay(500);
+
+  Serial.println("half a turn back");
+  motor.step(-STEPS_PER_TURN / 2);
+  delay(500);
+}
+```
+
+## If it does not work
+
+- It buzzes but does not turn: the pin order is wrong. In the code it must be IN1, IN3, IN2, IN4 (8, 10, 9, 11 here).
+- It turns, then skips or stalls: too fast. Lower setSpeed to 10–12.
+- The Arduino resets: the motor draws up to 240 mA. Power the ULN2003 from its own 5 V supply and join the grounds.
+- Nothing else runs while it moves: step() waits until it is done. Step one at a time inside loop(), or use the AccelStepper library.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRta9swEMe_yqG9cZjr-ikhcbZB15WxMUKp08KYS1FspRZ1JCPLzULId98pTrwk5OGNhO_0_93_rLOX5J1Enk001wUjEblRWc2FhEqzsmQKZlJLBZbf__r751XYh4_w-Gvku27QITZJuUprrkm0JCVVuiLRnyXhGWJqITGvFyVrH_6SKHRtsiCRH-BOtVYoWK5W9kazKen9F24ijTjobdR74mebzLliO6XnBkC3nva5JRcY-DHyyMomk50zjcUm3TfJUnKxbui59Tf3L4P9c-DBKXBwGRycA3vuKXJ4mRyeJXunyN1L5Kfb23Pk7tMpcu8S-fvo2zkyph3_AI54ksrMDNX1NdxAO8_bOZcC6Ha0YSKpyiKMMdC1EjCVao4RG3JaTPHcOjih6ZuTiA9cpEWdMfgUNygn_5KIRKRSVBrQAMTju_v45f7u4WX8-DCCz-C7YX8IgEa2NmyY1kWxNlMZMaZGUmP1nAE2BVJlTEWAg2vjEpjFN0vowDinWKaCudln9I1VwHXjsJpJqfNigS7j3c_Z2ndkA9b3XBsGuHmdoTHwLnkGFdN1aXVgmQholA6G4pKxzPL8DrZgejClKljDuag1GwKdyFqD1zW2TAcziW9C5_jU_E1mVNBXVhlqzBSnhTNhr1xYg57rmvKr1kEhZWtgc7RU-E4LYSXk8HoSYsStU-z4oNEmnbGCLqxuU-oo-PCWj4CvDi4Vr_IIHRshq38
+
+
 ## Questions this page answers
 
 ### How many steps per revolution is a 28BYJ-48?
@@ -1334,6 +2046,63 @@ The DHT11 and DHT22 measure temperature and humidity and send both over a single
 - readTemperature() gives °C, readTemperature(true) gives °F, readHumidity() gives relative humidity in %.
 - A failed read returns NaN (not a number). isnan() catches it so you never print garbage.
 - The DHT22 (white) reads −40 to 80 °C to ±0.5 °C; the DHT11 (blue) reads 0 to 50 °C to ±2 °C and whole numbers of humidity. Only DHTTYPE changes in the code.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC (+) | 5V | power |
+| DATA (out) | pin 2 | the one-wire data line |
+| GND (−) | GND | ground |
+
+## The code
+
+```cpp
+// DHT22 (or DHT11) on pin 2. Change the temperature and humidity
+// in the sensor's panel while it runs; open the Plotter to graph them.
+#include <DHT.h>
+
+#define DHTPIN 2
+#define DHTTYPE DHT22   // change to DHT11 for the blue sensor
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);  // the DHT22 gives a new reading every 2 s (DHT11: 1 s)
+
+  float humidity = dht.readHumidity();
+  float tempC = dht.readTemperature();       // Celsius
+  float tempF = dht.readTemperature(true);   // Fahrenheit
+
+  if (isnan(humidity) || isnan(tempC)) {
+    Serial.println("Could not read the sensor");
+    return;
+  }
+  Serial.print("temp_c:");
+  Serial.print(tempC, 1);
+  Serial.print(",temp_f:");
+  Serial.print(tempF, 1);
+  Serial.print(",humidity:");
+  Serial.println(humidity, 1);
+}
+```
+
+## If it does not work
+
+- "Could not read the sensor" every time: wrong pin, wrong DHTTYPE, or a bare sensor without its 10 kΩ pull-up between DATA and VCC.
+- Occasional NaN: reading faster than every 2 s (DHT22) or 1 s (DHT11). Keep the delay.
+- Reads a few degrees high: the sensor is warmed by the board or a regulator. Move it away on longer wires.
+- "DHT.h: No such file": install "DHT sensor library" by Adafruit (it also needs "Adafruit Unified Sensor"). In the simulator both are already there.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZNha9swEIb_yqF9mA0mTdx2bO42KOm67ksJNBTGXIYaX2KBIhlZThZS__eeJCdxR5N8Mbq7971Hd8qWrVg2SpgVViLL2LUpGqE0WFxWaLhtDAJXBZTNUhTCbqBGVWsD0c3ddDSCM6BvmsYsYTNhZo2wLNuyihtbs-zPlomCPBulKW83Fe4P_1h2MUzYhmXpOX25tYYE27ZNOk1R2tFBRKcgOv_cqXoittQFSqryKE5E7FRykTCipkaXbfuUsLUw2INaO3u-oz10rISiw-N4zNqEPffyATykLx9dttJC-Xs-7bHX6SnXn_c3p1wpPUiPGZ-fMn64uT5l_L8p2bIZDY1SZ90GIaKl-p3GoBWQDtIBjEuuFgi2xKMPIldkQdWuJryNjzVUXKGEdSkkgrBgGlVfga4wlE2kthYNWA0Lw6vSBZeDXH0QaiabAuErgQzK77miWIFzodChTX7dQ_omMv09-dHhAxDGrMPV4SYwpzu5hs-y2cE5T0oCjS8KnsnOKb5yyZUWBdXapopi2OYK4AGN4HLwjAuhoi-fhkNXCM6hi7lzu9dKrfdSepd8E6VDp_GEjiYAL8QKa-CgcA0GeSHUAnCFZgMp1N3fK4MR1LFzBphLze3hb_jN93fCuy4UBaxQ57Y17hVND9uLHIr_Ec8YZS2a-q3w9ojQmga9mIS3vDSoShQ24Ik5RKJWXEU7xBheXiCEPE3czWQ_0MrQg5QqytlYN7IApa2fRO8p5SxcCihBCMof2t5SvAc5uA5_Z9mu_k3Wd09g9E4qZ4lXzo8rb48qdxd9VysPg-gMCJu1rw
+
 
 ## Questions this page answers
 
@@ -1391,6 +2160,62 @@ A thumb joystick is two knobs and a button in one: tilt it left and right and on
 - Real sticks rarely rest exactly at 512. The dead zone (ignore anything within ±8) stops a centred stick from creeping.
 - The button pulls SEL to GND when you press the stick down, so it reads LOW with INPUT_PULLUP, exactly like a push button.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC (+5V) | 5V | power |
+| GND | GND | ground |
+| HORZ (VRx) | A0 | left / right |
+| VERT (VRy) | A1 | up / down |
+| SEL (SW) | pin 2 | the press, with INPUT_PULLUP |
+
+## The code
+
+```cpp
+// Joystick: X on A0, Y on A1, the press on pin 2.
+// Drag the stick (or click it and use the arrow keys) and open the Plotter.
+const int X_PIN = A0;
+const int Y_PIN = A1;
+const int BUTTON = 2;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);  // the press connects SEL to GND
+  Serial.begin(9600);
+}
+
+void loop() {
+  int x = analogRead(X_PIN);      // about 512 in the middle
+  int y = analogRead(Y_PIN);
+  bool pressed = digitalRead(BUTTON) == LOW;
+
+  // -100 (full left/down) to 100 (full right/up), with a small dead zone.
+  int dx = map(x, 0, 1023, -100, 100);
+  int dy = map(y, 0, 1023, -100, 100);
+  if (abs(dx) < 8) dx = 0;
+  if (abs(dy) < 8) dy = 0;
+
+  Serial.print("x:");
+  Serial.print(dx);
+  Serial.print(",y:");
+  Serial.print(dy);
+  Serial.print(",pressed:");
+  Serial.println(pressed ? 100 : 0);
+  delay(50);
+}
+```
+
+## If it does not work
+
+- The button reads random values: missing INPUT_PULLUP; the SW pin has no pull-up of its own on most modules.
+- X and Y seem swapped or reversed: modules differ in which way is "up". Swap the pins or use 1023 - x.
+- Centre is not 512: normal. Read the centre once in setup() and subtract it.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZJvT9swEMa_ysmvEilrk0KnLQxNDNDGVKCClsFWhNzYFA_XjhKHNqv63Xd2mtIi2vZNnXvu-d0fe0ZeSBwFxAgjOYnJUcYKoTT81WVuRPIMY80KVAKSiCwphCHxjKQ0MzmJ_8yIYOgplEbdlClffkxJvB8GpCRxaw__qTEZGmbzebDw1Pzo1VmHanvlj9bs9wGZiIyvFJ9YAq27ekNOhcLIzfExmQdkuJJUdVnJ7RurplooN9T9ssdJayf6-8XJNjTKjdYm-t5O-o_Lq9_b8EfhJvb-7qWcXvW2sqNN7PZO9vVpZxv67UaQTRLN7BtoNuHnAhfDLWgFR2EAd-4QBWCeOKR4_bkNIAxajYFCz0lGR06s3qynM0ikPQkDVDEocu5kmmV6As-8zH0X1ylXTuhKbQzPkJZolRvA3uD2oXt2AYfYwcFq-K4OR2vhb_1e79LGWxgeqBctGOTcFKnnw2ygwLZ7jkN6VWIAZxfdfu-h2-90-l3_AADHeB0PuYonJgdcJRgN-JAs45pngsrGkI-E8j5_DEMfi82X9aTWy3K2pym2QxWVenTFKfPcQLaU_WE5OtSFgXbUwmRXeywYk7x2l-vuu8pt1aHWsmqUM0xiYiQMlS6rms6Hw0PoXP5yq3C1PkRhCN5jISVI_miaTE-Ubyd7jWdi9GSaReoHMBHmCSjkY4pxhlz4pxVv1J0xO9iYpt40AHweUdjaC1wFew6rHl1eucgrt-Q9gkeHucemPnyBT34FD9e1stbKhbZyGWmGpbwBmcYDUiHXBOQevJMdlBvSy_fTF9t-1ySVV1_GV7fPGBbDMS5p6bXrZ0Lm_wE
+
+
 ## Questions this page answers
 
 ### How do I connect a joystick module to an Arduino?
@@ -1443,6 +2268,76 @@ A 4×4 keypad is 16 buttons on 8 wires: 4 rows and 4 columns. The Keypad library
 - The library sets one column LOW at a time and reads the four rows (which have pull-ups); the row that reads LOW, under the column that is LOW, is the key.
 - getKey() returns a key once per press, already debounced, and 0 otherwise, so loop() never waits.
 - The code is kept as characters in a small array and compared with strcmp, which is lighter on the Uno's 2 KB of memory than the String class.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| R1–R4 (rows) | pins 9, 8, 7, 6 | read |
+| C1–C4 (columns) | pins 5, 4, 3, 2 | scanned one at a time |
+
+## The code
+
+```cpp
+// 4x4 keypad code lock. Click the keys: type 1234 then #.
+// * clears. The L LED on pin 13 shows locked or open.
+#include <Keypad.h>
+
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {'1', '2', '3', 'A'},
+  {'4', '5', '6', 'B'},
+  {'7', '8', '9', 'C'},
+  {'*', '0', '#', 'D'}
+};
+byte rowPins[ROWS] = {9, 8, 7, 6};  // R1-R4
+byte colPins[COLS] = {5, 4, 3, 2};  // C1-C4
+
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+const char SECRET[] = "1234";
+char entered[9];
+byte length = 0;
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Type the code, then #");
+}
+
+void loop() {
+  char key = keypad.getKey();   // 0 when nothing new was pressed
+  if (!key) return;
+
+  if (key == '#') {
+    entered[length] = 0;
+    bool right = strcmp(entered, SECRET) == 0;
+    Serial.println();
+    Serial.println(right ? "Open" : "Wrong code");
+    digitalWrite(13, right ? HIGH : LOW);
+    length = 0;
+  } else if (key == '*') {
+    length = 0;
+    Serial.println();
+    Serial.println("Cleared");
+  } else if (length < 8) {
+    entered[length++] = key;
+    Serial.print('*');            // don't show the code itself
+  }
+}
+```
+
+## If it does not work
+
+- Wrong keys come out: rows and columns are swapped, or the pin lists are in the wrong order. Pin 1 of the ribbon is usually R1.
+- A whole row or column never works: one of the 8 wires is loose.
+- "Keypad.h: No such file": install the "Keypad" library by Mark Stanley and Alexander Brevig. In the simulator it is already installed.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=jVTbctpIEP2V3vEDwh4TBAIDjncrS1ybrXUKFyblB8SDLE1gyvKMajSEuCh9Rz4oP7bdutm4AoSHRtOX092ne2bLvrGRy5mVNhZsxD6YaC2VBu_nDw8exXMSRIyzUJpwLS0bbVkSGJuy0XzLZIT-a6XRbp8TUR--s5HX5uyZjTpd_A-sNRiwzTJexhSw7ktcnYdCO0XsudvbCV5wtpFGvEq9IYSgqmkHN5EKz1OXZZw9vPIoCiysQzImWqq8nUVd3aZzDLZzCHawD7Z7DLZ7CPZiH6x3DNY7BNvfB9s7Ajs-yG1vH2z_GOxBbr19sBfHYA9y290HOzgGe5DbzhtYBGahjmjh370D73t1v4CUEOvwsQXjWIaPYFeCbOkI6IKA2-l6pFNw0vIVxp5CGIvApC2YoecN3Fx_BK0A04LbhXSlN2mOJyLQBnQiFMadSBXGa8z0_r88bWv1p698FWqVWnh4tgKmk_s7uALvckc7ntzU2lVg8sLm5LqYk2mBtq2vALYNt8Gh0SHRJfGhkfHC4NGxR6JP4u_acEHHAYkhiXFtOKVjm8QJiY-NzFcZVpBXZPTmVqqyCEo_5DDgcMGhn10CIEFT93zqld6hjnPvutgeB49Dl0On9B6752OPuCiIqcZyBcXZeQoeBX4-BYlDzTd5VQGvwHnOHc-5al6-0JoTdnc9nl7P5pTbZzRLn1VcCmWFEdF8uKh6i4Va2hW6tnOYb1pGkAq7TpxmQTMO-TPui-NiA5Mvs9svM0oIcCeMDOLWg1hK5Qz77faOOjG4hrFyfDajjaIFo63j5Vr5jLyzOmOsdZ2wGjrWVBDTWgqLdDhNZI_oa8OGQJS2K6mWoMQGNkEKCT7WqYgIQn4F5w8MboLBVozKWyvUOfAVjblMBzUpBRWLkguyPGgdg5HLlUVlak34lDilNy9pbhJa5f-m-eav1QXgXzicCd4Un8EIP--Nxl6Io4IbiovkUtogvjfSFvxXkZ_-_ecTRt1M7ivXnTECZCDiVOw0fPrS8Bvn363bZ2N6BZDissJXWUrI9zDYQ-vZ2aIY6C-wHSqOhlv_cMqRVg2bvy319oC0qYi_5qnz7WHZ_w
+
 
 ## Questions this page answers
 
@@ -1498,6 +2393,67 @@ A 7-segment display is eight LEDs in the shape of a digit: segments a to g and a
 - In a common cathode display all the LEDs share GND, so HIGH lights a segment. In a common anode one they share 5V and LOW lights it: write !bitRead(...) instead.
 - Each segment needs its own resistor on real hardware. One resistor on COM makes the 8 look dimmer than the 1.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Segments a–g | pins 2–8 | through a 220 Ω resistor each |
+| DP (dot) | pin 9 | - |
+| COM | GND | common cathode; 5V for common anode |
+
+## The code
+
+```cpp
+// Count 0-9 on a common-cathode 7-segment display, one digit a second.
+// Segments a-g on pins 2-8, the dot on pin 9.
+const int FIRST_PIN = 2;
+
+// One byte per digit: bit 0 = segment a ... bit 6 = segment g.
+const byte DIGITS[10] = {
+  0b0111111,  // 0
+  0b0000110,  // 1
+  0b1011011,  // 2
+  0b1001111,  // 3
+  0b1100110,  // 4
+  0b1101101,  // 5
+  0b1111101,  // 6
+  0b0000111,  // 7
+  0b1111111,  // 8
+  0b1101111   // 9
+};
+
+void show(int digit, bool dot) {
+  for (int s = 0; s < 7; s++) {
+    digitalWrite(FIRST_PIN + s, bitRead(DIGITS[digit], s));
+  }
+  digitalWrite(FIRST_PIN + 7, dot);
+}
+
+void setup() {
+  for (int p = FIRST_PIN; p < FIRST_PIN + 8; p++) pinMode(p, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int n = 0; n <= 9; n++) {
+    show(n, n % 2);   // the dot lights on odd numbers
+    Serial.println(n);
+    delay(1000);
+  }
+}
+```
+
+## If it does not work
+
+- Everything is lit except the digit you want: it is common anode. Connect COM to 5V and write the inverse.
+- Wrong shapes: the segments are on different pins than the code expects. Check a-g against the display's pinout.
+- Some segments dimmer than others: resistors missing or shared. Use one 220 Ω per segment.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRvb6JAEMa_ymSTSzBdLaBVwfZFr71rfNE_qTb3opoLyJ5ugrsE1nrG8N1vYEHpNQAhbnh2nt8Mw6xH8kFcixLFVciIS27jYMeFhFE3YestEwoCnkShdyCUrHi82nFF3COJvFglxH0_Eh6gayck7qtDxE4Pf4k7MCk5ENfu4-opFaPhmKa08BR862wslMLc1-5BxUxWcruVAkNXntrIgGVFyVDGqMQsIGm6pGTPY1YpbZ8l8MqaP-eNeMa6JSklfiVCv4DetLPNSHKRv-7yVP3ebsN-b8L267D9NuxdE3ZQhx20Ye-bsFd12Ks27I8m7LAOO2zD_mzCjuqwozbsQxN2XIcdt_b2pYnr1HGd1lF4fuxZTeiHp3sdUMFjAjwzQXbeLi_hTu7wiJtdB6QAD_T56han6-ufAMUwhg9rrjA6YSspgt5CIGimAxPwuuuMhQUkYHfHFNQGHVIVIjgYj7ZEAZYEP6evs_nvl-kT3IA9WYic9Yw5_INiELFYJ3PBx4wmBpUFedDr9XJ1WFHXJ3juv58-TOezd8tcYsxxIQBM37TyiwJgJrPQ8LIsU2uW1qxMKePsUjPP3n6hWRXv4KRlt9auSs06a8Nq3kIbVeJKbVzhWRbkmrMQad6pD8kDSDZyb_D8C2GfKPhShlm7O_p9_8gY8u0EO2BOcLmGES4XF0UAaKMX_oq5Ysb5e1xAQrP-vjIvMIpG5qFLCkmnM8nMafZT6x_RvBCMTM_lMrWLjP-Li7C4k3OCj9dQBY1RygrG8XnEsTQiCs9v85e3ua5ixmLuhT2frbkwnKFpfk4ZSvk1o9DtEHB9Aw6ulX7kHRUU976B3ZnoppdDHPL1BoccZ1kGAYjd1mdxon1FGVGM_FAYQheH_WF4cAycEvPUNLxJ-g8
+
+
 ## Questions this page answers
 
 ### How do I connect a 7 segment display to an Arduino?
@@ -1551,6 +2507,57 @@ A PIR sensor sees the warmth of a moving person. Its OUT pin goes HIGH when some
 - OUT stays HIGH for a while after the last movement (the "time" screw on the HC-SR501, about 3 s to 5 min). In the simulator set it in the sensor's panel.
 - The sketch remembers the last state in moving and acts only when it changes, so "Motion started" prints once, not hundreds of times.
 - A real HC-SR501 needs about a minute after power-up to settle; it may trigger on its own during that time.
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| OUT | pin 2 | HIGH while there is motion |
+| GND | GND | ground |
+
+## The code
+
+```cpp
+// PIR motion sensor on pin 2. Click the sensor to make motion.
+// The L LED (pin 13) stays on while the sensor sees movement.
+const int PIR = 2;
+const int LIGHT = 13;
+
+bool moving = false;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(LIGHT, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Watching");
+}
+
+void loop() {
+  bool now = digitalRead(PIR) == HIGH;
+
+  if (now && !moving) {
+    Serial.println("Motion started");
+    digitalWrite(LIGHT, HIGH);
+  }
+  if (!now && moving) {
+    Serial.println("Motion ended");
+    digitalWrite(LIGHT, LOW);
+  }
+  moving = now;
+}
+```
+
+## If it does not work
+
+- Triggers by itself: give it a minute to settle after power-up, and keep it away from heaters, sun and air vents.
+- Stays on far too long: turn the "time" screw anticlockwise. The jumper set to "H" (repeat) also keeps it on while motion continues.
+- Never triggers: turn the "sensitivity" screw up, and check OUT is on the pin the code reads.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=jZFfb5swFMW_yu19qEBiaYB20qjyMKVTEyn9ozRtHkYfCLiJVcdG4CSNEN9910AorbpsT-B7fH7n2C5wi4HroOZaMAzwZ5ZsuFRwP57CWmmuJORM5ioDazT89jC96Ls2OhjzLN5wjUGBaZTpHIPfBfKEABupSNf7lLWLNwzO-w7uMfB8-kZaZ2QoytJpPCnP3HcTrQ6m2nXeMeFKCbL4Zfns4I5nrBO9M5Do0Omdm3JJi6fhEEsHFx29rlfLF09GTRWX1Wme23I77xj1-vbqGJXknvc3sH8MfPc4Owb-DCUsxiox93d29sXr0R8ZwevBUPD4FfSKHSStYB29ssbQCyUBZiRPYPLrCixjc30bch3tc8PZrbhgXUDOWE7uLVszqckfK5lroGpVjwF4l93ZZHw9mtHU9WkcyoVSwpi5XNLwJRI5q-ZbxRMi601q2VCEEkz_GzqhRVAHxrf3jzP7sjuvwA7QxbXSA8t4JHoLtuTS-vG93_8wTjPqI6QV4jzS8YoahGg2lG2-UKqNr4pKtaOWCV9yHYkpixLTxobBAEaUXhUH4C9gmY2np3BSn6xBfJF807ySpidmSZ1vNjYR84zr9mQmotbLQ8xJk_OfMUwm_wqZ3M07Ge3DUE59M1j-AQ
+
 
 ## Questions this page answers
 
@@ -1607,6 +2614,70 @@ The little 0.96″ OLED is 128 × 64 pixels you can draw anything on: text in se
 - setTextSize(n) scales the 6 × 8 pixel letters; setCursor(x, y) places them, counting pixels from the top-left corner.
 - On an Uno SDA is A4 and SCL is A5. The address is almost always 0x3C (written 0x78 on some boards, the same address shifted by one bit).
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| GND | GND | ground |
+| VCC | 5V | power (most modules take 3.3–5 V) |
+| SCL | A5 | I2C clock |
+| SDA | A4 | I2C data |
+
+## The code
+
+```cpp
+// SSD1306 OLED, 128x64, on I2C (SDA A4, SCL A5): text, a number and a bar.
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 display(128, 64, &Wire, -1);   // -1: no reset pin
+
+void setup() {
+  Serial.begin(9600);
+  // 0x3C is the usual address; some modules use 0x3D.
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("OLED not found");
+    for (;;);
+  }
+  display.setTextColor(SSD1306_WHITE);
+}
+
+void loop() {
+  unsigned long seconds = millis() / 1000;
+
+  display.clearDisplay();               // clear the picture in memory
+
+  display.setTextSize(1);               // 6x8 pixels per letter
+  display.setCursor(0, 0);
+  display.println("Hello, robot!");
+
+  display.setTextSize(3);               // three times bigger
+  display.setCursor(0, 18);
+  display.print(seconds);
+  display.print("s");
+
+  int width = (millis() % 10000) * 124 / 10000;
+  display.drawRect(0, 54, 128, 10, SSD1306_WHITE);
+  display.fillRect(2, 56, width, 6, SSD1306_WHITE);
+
+  display.display();                    // send the picture to the screen
+  delay(100);
+}
+```
+
+## If it does not work
+
+- "OLED not found": wrong address (try 0x3D), SDA and SCL swapped, or the module has no power.
+- Nothing shows, but no error: display() is never called after drawing.
+- The sketch stops at begin(): not enough memory. The library needs 1 KB free for the picture; wrap long Serial.print("...") texts in F() to save RAM.
+- "Adafruit_SSD1306.h: No such file": install "Adafruit SSD1306" and "Adafruit GFX Library". In the simulator both are installed.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fVVrb9owFP0rt542hSmlCS8x2CZFoWvRqm4aqJ00qirEBiwZO3KcAkP577t5EGgH8CFwfe85PvcVtuSF9FybGG4EIz3iaZpwqeDH3fUAKI8jEWzAGo0GbtPp2DBs-DVik5DrMOGG9LYkCrSJSe_PlnCK-EQq9JtNxCpjTXotxyYb0ms08TswRiNgm6Z2iVGCUXePyswC1uwWuNYBjASUahbjz46Tpk82WXE09wJWGVOwU3bAHnGJ1s39gKQ2mR4EFCord72RBUSKyzyvp0rmqnGW-WF4f465_XCKtnmWduCNvXO8XusUb-ssr3_3_Sxt-w0tEpNQ0axBV1dQDkQ-Jja4je6607JByWxAcFwGHnhoj_w78Nq1Hhi2NjYEIJPllGkIJEVjGuj6RL7jMhQJZfD5ERtZX3w9PPJoMNM4aM83336fcpVScvdEvj3ezbCFGm3IRH7I7rHh0q31AQBzuXR7gBOPU8QMYPYZzYviFNBOIqsG24kEGDHNA1GfsjmX1qeO49T62THinXXTBx6DWTBI4iQQUI5oH2K1ZLBUNBEsRh_LYgf1DMdnYF2U2krSUvHz6HE49m997-eD79s5e63UUKmINPZFSGtC8j2VysBMJZJOSKEK0NRg9fuFmWaP3WWY1Rjb4SuhdHXn4-1wfJ0Fp1X2Qqkq-UTGfC5ZdijnWJdQSRrDF1hyIXiMUVfgOo7Tz8D7m0LBAj0o659X-_CDlcsD8rpFPDSJZsAlLNlS6c1rplLziP9llnuMqbPuIseaiRgiHDDBjGH6DYOf6BhTdrCmRVl2vn01b5kQygatpspcFMU8JaN5TIZZaMbA8CW2e8rn8zMa3O4REVZZ2mOuCYn3ivAAVpyaBTbBqrrwPu-CU4OPuJKtsinOKy6qg9UvFppMQruVry4-0PhvEvaYGfLnmAZi8E8gvxiX6Qjo1VWnOr-rVszwPXDYfaNyMw6xigUVy1e3WDYcTZL-Aw
+
+
 ## Questions this page answers
 
 ### What is the I2C address of an SSD1306 OLED?
@@ -1661,6 +2732,53 @@ An LDR is a resistor that changes with light: low resistance in bright light, hi
 - map() stretches the useful part of the range (300–900) to 0–255 for analogWrite; constrain() stops it going past either end.
 - The DO pin is the module's own comparator: it switches when the light crosses the level set by the little screw. Use it with digitalRead if you only need light or dark.
 - Bare LDRs and some modules are wired the other way round; if your reading drops in the dark, swap 300 and 900 in the map().
+
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| GND | GND | ground |
+| AO (analog out) | A0 | higher when darker |
+| Resistor → LED | pin 9 | the night light, a PWM pin |
+
+## The code
+
+```cpp
+// Night light: the darker it gets, the brighter the LED on pin 9.
+// Change the light level in the sensor's panel.
+const int SENSOR = A0;   // module AO pin: higher reading = darker
+const int LAMP = 9;      // PWM pin
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int reading = analogRead(SENSOR);   // 0 to 1023
+
+  // Below 300 it is bright: lamp off. Above 900 it is dark: full on.
+  int brightness = constrain(map(reading, 300, 900, 0, 255), 0, 255);
+  analogWrite(LAMP, brightness);
+
+  Serial.print("darkness:");
+  Serial.print(reading);
+  Serial.print(",lamp:");
+  Serial.println(brightness);
+  delay(100);
+}
+```
+
+## If it does not work
+
+- The reading barely changes: with a bare LDR, the fixed resistor does not suit the light level. 10 kΩ suits a room; use 1 kΩ for bright light, 100 kΩ for dim.
+- It works backwards: the divider is the other way round. Swap the numbers in map() or use 1023 - reading.
+- The LED flickers at the switching point: add a gap: turn on above 700, off below 600.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRPb-IwEMW_ysiXDVJEk1CQSLWHLK320n8qUntoejDEBWtdO3IcWITy3Xccp8FFhRVIwXnzfvM8idmTDUnjkBhuBCMpyXRRc6ng9voJBF-tDVRMVkpDUK6VUZpVvMLLgIRkyfWy5oake1JSbSqSvu4JLxBSS4W62ZWsX_wl6WUUkh1JkxFeqTEaDfumCTuPKHR8MOHKmUaRc116JiJqVJLoYPatnxGdfzxx_jj2ARsqaqxNfIZghR-AFQ4wmSQtYOL7l0pgg5TsmBBqS5rmLSRbjp0PM9haGP0czmGDJZe4eJ7NSBOShae7OTl5_GzVUnHZjvWtD7lNzlF_31-fo6I8TE6BR-fA2cM5bhadgl4eQX3X9Bjp9YtPAcdHQM-THPO6B9plPEWcHO_bd83-N87joAjGl6Owb9DFBdy3B6g9RimYNYOC6j9MAzewYqYK23sLbXW8axe3N9egJGADmA5ziYzZmsoVa0V3HgXbMAFYYG-5w_mjgpJKJtCxVLIyqBqY39zPH57gJ2TRFQAg6kMVtWCQPVh-CmvEYVvNaMHlCgtdOp9xm909ojC1AMd4fLmz7hw_G8ULDGDqMhjAPpcAc6Y5FcMFW3EZTCdRNLjKZdPXCqX6Uks_dKaSCrV6wnXgYg-6yBEYBXGUjCykvfOL4YkD_FuwU-RVN74UBP0oQb2_DyFbqA2DaV9ht5XCey0Ejnb42dz5JKsq7N_uWFNM_UHLoMsV2i6hBYWA32Q8HvQ_rizGpX7R3LDATir0oLbCG0mpsWeQE5vFymlOHOOL3jX-RslJaDf4rU3I4GtfgIIJugvi_gGQ5h8
+
 
 ## Questions this page answers
 

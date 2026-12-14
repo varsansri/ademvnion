@@ -19,6 +19,41 @@ Blink is the "hello world" of Arduino: one LED, one resistor, four lines of code
 - The 220 Ω resistor limits the current to about 15 mA. Without it the LED, and eventually the pin, can burn out.
 - Pin 13 also drives the small LED marked L on the Uno, so blink works even with nothing plugged in.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor | pin 13 | limits the current |
+| Resistor → LED long leg (A) | - | the positive side |
+| LED short leg (C) | GND | ground |
+
+## The code
+
+```cpp
+// Blink: the LED on pin 13 is on for one second, then off for one second.
+void setup() {
+  pinMode(13, OUTPUT);      // pin 13 drives something
+}
+
+void loop() {
+  digitalWrite(13, HIGH);   // 5 V: LED on
+  delay(1000);              // wait 1000 ms
+  digitalWrite(13, LOW);    // 0 V: LED off
+  delay(1000);
+}
+```
+
+## If it does not work
+
+- LED never lights: it is in backwards. The long leg (A) goes towards the pin, the short leg (C) to GND.
+- Upload works but nothing blinks: the LED is on a different pin from the one in the code.
+- Very dim: the resistor is too big; 220–330 Ω is right for 5 V.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA
+
+
 ## Questions this page answers
 
 ### What does the Arduino blink code do?

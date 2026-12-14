@@ -20,6 +20,62 @@ The HC-SR04 measures distance with sound: it sends a click you cannot hear and t
 - The 30000 at the end is a timeout: with nothing in range, pulseIn returns 0 after 30 ms instead of waiting a full second.
 - Printing distance_cm:42 (a label, a colon, the number) is what lets the Serial Plotter draw it as a named line.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| GND | GND | ground |
+| TRIG | pin 7 | the Arduino starts a measurement here |
+| ECHO | pin 6 | the sensor answers here with a pulse as long as the echo took |
+
+## The code
+
+```cpp
+// HC-SR04 distance sensor. Open the Plotter tab, then move the
+// distance slider in the sensor's panel.
+const int TRIG = 7;
+const int ECHO = 6;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // A 10 microsecond pulse on TRIG starts one measurement.
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  // ECHO stays HIGH for as long as the sound took to go out and back.
+  long duration = pulseIn(ECHO, HIGH, 30000);  // give up after 30 ms
+  long cm = (duration + 29) / 58;               // 58 us per cm, rounded
+
+  if (duration == 0) {
+    Serial.println("out of range");
+  } else {
+    Serial.print("distance_cm:");
+    Serial.println(cm);
+  }
+  delay(100);
+}
+```
+
+## If it does not work
+
+- Always 0: TRIG and ECHO are swapped, or the object is further than about 4 m.
+- Numbers jump around: soft or angled surfaces scatter the sound. Take three readings and use the middle one.
+- Readings freeze the rest of the sketch: lower the timeout in pulseIn; the default waits up to one second.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZNtb9owEMe_yslvFrQMwmPXVLyo2FSQ1lL18cWoJuMYZjWxI9uBIpTvvnMS0mwd8ALwXf4_3__usicbEnZ9YoWNOQnJpY4yIRVksdXUKCkYGC6N0uBNJ1_u74JBi_iECc0yYUm4JynV1pDw556ICPWZVJi3u5TXhzcSDgKf7EjY6-MvtVajYJ_nfqXBa6juvsuKcyns90rloCEkLCHh2TDPX3yyFZo3bt86Cj2U1USnQuLxaTIhuU-WjSfKGsv08MllUyVkYemlrnDbO829uvl2iovpdu8Yun8a_XA3uzrFPjvGHZzmfp9M56e4o3-4SCZMRW4-nQ5UuwCRMJZKxqslacM85RLsbw63sbKWa7B06buAhERtuPu3kAh4F8YiwsdEqSoxnwykVPK4vZBMSWMxa8E1AsZwdtEMOhcYHGFwITdKREiwWeq1YL-QAGjlGmv2nNaH-ePD7eND66KZcQAfZjd14p5rQeP2kq-F9M5HQeDCeY2PlarpaOMSugEkgmllOFYVQZrFhoOSZbnoEd8OPHJIODWZ5gmXtu3EkVgLS-NnLeyhvh_z57KGiMd0d_1ONV6vSnwUTWdX02OqbnBUVt1V2SjaiMXuTMGDFb7v1KBZuXa_xWRUhvasUq_4BWsFKrNAMbSk7LVwVDwdZZpagf7HZStmsmqx4_rQDwLX0eLStcB9yFKgK7cnfeyjqTEsQYBXwz5D77wFHRh-Relfn44LQoYLgwyW-KBdnTwqrYlVAzIeQ1BNrh5zqnGLYuktiLOjVqCpXPMFKfuWA3fT_I8EBYcN_sWS8CD4wGVJRaoHhEM5rBTJ_wA
+
+
 ## Questions this page answers
 
 ### How do I convert the HC-SR04 echo time to centimetres?

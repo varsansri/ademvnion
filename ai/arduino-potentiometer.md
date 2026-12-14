@@ -19,6 +19,55 @@ A potentiometer is a knob that divides the voltage between 0 and 5 V. analogRead
 - map(raw, 0, 1023, 0, 255) rescales the reading to the 0–255 range that analogWrite expects.
 - Volts = reading × 5.0 ÷ 1023. Use 5.0, not 5, or integer maths rounds everything to 0.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Potentiometer, outer leg | 5V | top of the range |
+| Potentiometer, other outer leg | GND | bottom of the range |
+| Potentiometer, middle leg (wiper) | A0 | the voltage the knob sets |
+| Resistor → LED | pin 9 | a PWM pin, so it can dim |
+
+## The code
+
+```cpp
+// Turn the knob: the reading on Serial and the LED brightness follow it.
+const int KNOB = A0;
+const int LED = 9;   // a PWM pin, so analogWrite can dim it
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(KNOB);                  // 0 to 1023
+  int brightness = map(raw, 0, 1023, 0, 255);  // analogWrite takes 0 to 255
+  float volts = raw * (5.0 / 1023.0);
+
+  analogWrite(LED, brightness);
+
+  Serial.print("raw:");
+  Serial.print(raw);
+  Serial.print(",brightness:");
+  Serial.print(brightness);
+  Serial.print(",volts:");
+  Serial.println(volts);                       // two decimals by default
+  delay(50);
+}
+```
+
+## If it does not work
+
+- Reading stuck at 0 or 1023: the wiper (middle leg) is not on the analog pin, or one outer leg is not connected.
+- LED does not dim, only on or off: it is on a pin without PWM. Use 3, 5, 6, 9, 10 or 11.
+- Reading jitters by a few counts: normal on real hardware; average several readings.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRdb9owFIb_ypGvwhRBCE0rUvWia6dq2vqhlbYXSy8MMdSqsSPHgSGU_77jBIjJgCEhbJ_zPuf1sc2aLEjc94nhRjASk2udFlwqyJRh0nA1Z4ZpoDLFLxVq9ovR1OsQn0y4nhTckHhNMqpNTuLfa8JTRBRSYdysMrab_CHxWeCTFYnDAf5SYzQK1mXpbzRYrt-IcFaLorBWnTsisqCiwKyLIGj02lFrlvPcKF0jwqhGXBxAhKGDECx1IDir9YMorI27-okSyI_JigmhlqQs332y5Fi46cLSwui2Pc0WMy5xcvdwS0qfjJ143alduBvahExxWfX2fedzGZ4Cv97cnAJHr8eog1PU5-93p6jXwTHqWYvqqoZtpG4K9o8BoxbQ0YRt3uZENx6PEc9bxD3Vzf9OqW0UwXg7UnuFej0YFVqC-WDwKdU4rkYaHxCXM1ASnpnmVFSPy0Z-fruFseazDyNZnsNU2bsF3HQTOVEyN4BF4MfD41e4guvg0l210isYXgIAVqXw9HYP6NGHXG3e7ZvmhsGESkj5HKGJTORC8RRyZorM68A6kWA192jeQ54Pjy-jp5dR59IGaqvdMZtx6Q3Pg8AulzuIUGrHsH40XaIf5x_D2u5Ye60Pug3AKOgH4WArdnpwBXOaeUjzIfCrpGoQRpGF2a06mzP0k-U1DhMsbSoUNbBQwliUNfUFvKgbQK9idatd2EQHU--98bBN2XQg02jRSwjC4oTsNacOYeDAakL8BnlYuF_yX321jYNSIb0qeKjB2y6bpYKUTficihzGKxxPaSGMRaVM0JUXbY-UlH8B
+
+
 ## Questions this page answers
 
 ### What range does analogRead return on an Arduino Uno?

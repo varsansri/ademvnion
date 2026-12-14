@@ -19,6 +19,60 @@ An Arduino pin cannot power a motor; it can only tell a driver what to do. With 
 - analogWrite(ENA, 0–255) sets the speed by switching the motor power on and off quickly (PWM).
 - Wrapping it in setMotor(-255…255) keeps the rest of the sketch simple: one number for speed and direction.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| IN1 | pin 4 | direction |
+| IN2 | pin 7 | direction |
+| ENA (remove its jumper) | pin 5 | speed, a PWM pin |
+| GND | GND | shared ground with the motor battery |
+
+## The code
+
+```cpp
+// DC motor through an L298N driver: speed up, stop, then reverse.
+const int ENA = 5;   // speed (a PWM pin)
+const int IN1 = 4;   // direction
+const int IN2 = 7;
+
+// -255 is full reverse, 0 is stop, 255 is full forward.
+void setMotor(int speed) {
+  digitalWrite(IN1, speed > 0 ? HIGH : LOW);
+  digitalWrite(IN2, speed < 0 ? HIGH : LOW);
+  analogWrite(ENA, abs(speed));
+  Serial.println(speed);
+}
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int s = 0; s <= 255; s += 15) { setMotor(s); delay(80); }
+  delay(800);
+  setMotor(0);
+  delay(800);
+  for (int s = 0; s >= -255; s -= 15) { setMotor(s); delay(80); }
+  delay(800);
+  setMotor(0);
+  delay(800);
+}
+```
+
+## If it does not work
+
+- Motor does not turn at low speed: real motors need a minimum (often 80–120 out of 255) before they overcome friction.
+- Speed does not change: the ENA jumper is still on the L298N, which ties ENA to full speed. Remove it and wire ENA to a PWM pin.
+- Arduino resets or acts strangely: the motor is powered from the Arduino. Use a separate battery and join the grounds.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=rZJPT-MwEMW_ysinVBtKEpoFUsoKLQiQaEFaUA-Ug9uY1lLWjhynoary3Xccp23Kn-yFSxL7vfnN8zhrsiSR7xLNdcJIRC5UnHMh4fI3_JVaKii4XgAVcBecnowgVnzJFHHJjKtZzjWJ1iSlSmckel4THiMhFxJ1vUrZdvFGop7nkhWJgiN8U60VFqzL0q1rqlb-rqxa14WBrdwvfHFJwRVrtC1MOd3kaTJTLnB5O_JJ6ZJpw2HDWblnxFRyUR3lZZusCP6HDdqwx19hj9qxV6M2avgVtddOvR5dtmFR7vrv0AgnMxmbSzk83P0VeqFkPv_wY0SQpYzFkKcuZFriUy-YAMVQy1h3ImZSZBqQDlejCxhA2AcABNsyh8LDeAiYptO04tWhtVdbY7z3meZS7FsCtBz3J7iLnoMgDIFn8Jonyaa7C57ZsrGa-qtUBVUxpltKHkPG9NCc0THcKlcH1hMB2HjONU3GimvmYCa3Tn2O4F9wc3t9AxHc3Y87_U_cwcZ99qmbCprIuTXjZFyg08yxza3hD1OcJt1UYapE1BIqpTnxJneeOnVWHOEQb83GvH96fHh6tJydEOwLdYMpm3PhnP70vH16IuUWjgMDOx2cudfH19nATNR8_RiAH6JvN8as04eYJXTlnCATymo49dqzvbfeev1O_tjvfFBdsfk8-PaGWEDKfw
+
+
 ## Questions this page answers
 
 ### How do I control the speed of a DC motor with Arduino?

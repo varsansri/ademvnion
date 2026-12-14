@@ -7,10 +7,10 @@ def batch2(circuit, part):
         # ------------------------------------------------------------------
         {
             'slug': 'stepper-motor',
-            'title': 'Arduino Stepper Motor (28BYJ-48 + ULN2003): Wiring and Code, Free Simulator',
+            'title': 'Arduino Stepper Motor 28BYJ-48 + ULN2003: Code & Wiring',
             'h1': 'Arduino stepper motor (28BYJ-48 + ULN2003)',
             'short': 'Stepper motor 28BYJ-48',
-            'description': 'Wire a 28BYJ-48 stepper motor and ULN2003 driver to an Arduino, turn it an exact number of steps with the Stepper library, and try it free in a browser simulator.',
+            'description': 'Wire a 28BYJ-48 stepper and ULN2003 driver to an Arduino, turn it exact steps with the Stepper library, and try it free in a browser simulator.',
             'lede': 'A stepper motor turns in exact steps instead of spinning freely, so you can say "turn a quarter turn" and it does. The cheap 28BYJ-48 with its ULN2003 board takes 2048 steps for one full turn.',
             'parts': ['Arduino Uno', '28BYJ-48 stepper motor', 'ULN2003 driver board', '5 V supply for the motor'],
             'wiring': [('IN1', 'pin 8', 'coil 1'), ('IN2', 'pin 9', 'coil 2'), ('IN3', 'pin 10', 'coil 3'), ('IN4', 'pin 11', 'coil 4'),
@@ -70,10 +70,10 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'dht11-dht22-temperature-sensor',
-            'title': 'Arduino Temperature Sensor DHT11 / DHT22: Wiring, Code and a Free Simulator',
+            'title': 'Arduino DHT11 / DHT22 Temperature Sensor: Code & Wiring',
             'h1': 'Arduino temperature and humidity sensor (DHT11 / DHT22)',
             'short': 'Temperature sensor DHT11 / DHT22',
-            'description': 'Wire a DHT11 or DHT22 temperature and humidity sensor to an Arduino, read it with the DHT sensor library, and test it free in a browser simulator with adjustable readings.',
+            'description': 'Wire a DHT11 or DHT22 to an Arduino, read temperature and humidity with the DHT library, and test it free in a browser simulator.',
             'lede': 'The DHT11 and DHT22 measure temperature and humidity and send both over a single data wire. The DHT sensor library does the timing for you: two lines read the room.',
             'parts': ['Arduino Uno', 'DHT22 or DHT11 sensor', '10 kΩ pull-up resistor (bare sensors only; modules have one)'],
             'wiring': [('VCC (+)', '5V', 'power'), ('DATA (out)', 'pin 2', 'the one-wire data line'), ('GND (−)', 'GND', 'ground')],
@@ -142,7 +142,7 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'joystick',
-            'title': 'Arduino Joystick Module: Wiring, analogRead Code and a Free Simulator',
+            'title': 'Arduino Joystick Module: Wiring, Code & Free Simulator',
             'h1': 'Arduino joystick module',
             'short': 'Joystick module',
             'description': 'Wire a 2-axis joystick module to an Arduino, read X and Y with analogRead and the push button with INPUT_PULLUP, and try it free in a browser simulator.',
@@ -212,7 +212,7 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'keypad',
-            'title': 'Arduino 4x4 Keypad: Wiring, Keypad Library Code and a Password Lock',
+            'title': 'Arduino 4x4 Keypad: Code, Wiring & Password Lock',
             'h1': 'Arduino 4×4 keypad',
             'short': 'Keypad 4×4',
             'description': 'Wire a 4x4 membrane keypad to an Arduino, read keys with the Keypad library, and build a simple code lock. Free simulator included: click the keys to try it.',
@@ -299,10 +299,10 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': '7-segment-display',
-            'title': 'Arduino 7 Segment Display: Wiring and Code to Count 0-9 (Free Simulator)',
+            'title': 'Arduino 7 Segment Display: Wiring & Code to Count 0-9',
             'h1': 'Arduino 7-segment display',
             'short': '7-segment display',
-            'description': 'Wire a single-digit 7-segment display to an Arduino, light the segments that make each digit, and count from 0 to 9. Common cathode and common anode explained, with a free simulator.',
+            'description': 'Wire a 7-segment display to an Arduino and count 0 to 9. Common cathode vs common anode explained, with the code and a free simulator.',
             'lede': 'A 7-segment display is eight LEDs in the shape of a digit: segments a to g and a dot. Light the right ones and you get any number from 0 to 9. A table of ten bytes holds which segments each digit needs.',
             'parts': ['Arduino Uno', 'Single-digit 7-segment display (common cathode)', '8 × 220 Ω resistors on real hardware'],
             'wiring': [('Segments a–g', 'pins 2–8', 'through a 220 Ω resistor each'), ('DP (dot)', 'pin 9', ''), ('COM', 'GND', 'common cathode; 5V for common anode')],
@@ -375,10 +375,10 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'pir-motion-sensor',
-            'title': 'Arduino PIR Motion Sensor (HC-SR501): Wiring and Code, Free Simulator',
+            'title': 'Arduino PIR Motion Sensor HC-SR501: Code & Wiring',
             'h1': 'Arduino PIR motion sensor (HC-SR501)',
             'short': 'PIR motion sensor',
-            'description': 'Wire an HC-SR501 PIR motion sensor to an Arduino, detect when motion starts and stops, and switch a light. Free browser simulator: click the sensor to make motion.',
+            'description': 'Wire an HC-SR501 PIR sensor to an Arduino, detect when motion starts and stops, and switch a light. Free simulator: click it to make motion.',
             'lede': 'A PIR sensor sees the warmth of a moving person. Its OUT pin goes HIGH when something moves and stays HIGH for a few seconds after. To the Arduino it is just a button that presses itself.',
             'parts': ['Arduino Uno', 'HC-SR501 PIR motion sensor'],
             'wiring': [('VCC', '5V', 'power'), ('OUT', 'pin 2', 'HIGH while there is motion'), ('GND', 'GND', 'ground')],
@@ -440,10 +440,10 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'oled-display',
-            'title': 'Arduino OLED Display (SSD1306 128x64 I2C): Wiring and Code, Free Simulator',
+            'title': 'Arduino OLED Display SSD1306 (I2C): Wiring & Code',
             'h1': 'Arduino OLED display (SSD1306, I2C)',
             'short': 'OLED display SSD1306',
-            'description': 'Wire a 0.96" SSD1306 128x64 OLED to an Arduino over I2C, draw text, numbers and shapes with the Adafruit SSD1306 library, and run it free in a browser simulator.',
+            'description': 'Wire a 0.96" SSD1306 128x64 OLED to an Arduino over I2C and draw text and shapes with the Adafruit library. Run it free in a browser simulator.',
             'lede': 'The little 0.96″ OLED is 128 × 64 pixels you can draw anything on: text in several sizes, lines, boxes, graphs. It needs only four wires, and the Adafruit library makes it as easy as printing to Serial.',
             'parts': ['Arduino Uno', '0.96″ SSD1306 OLED, 128×64, I2C'],
             'wiring': [('GND', 'GND', 'ground'), ('VCC', '5V', 'power (most modules take 3.3–5 V)'), ('SCL', 'A5', 'I2C clock'), ('SDA', 'A4', 'I2C data')],
@@ -517,10 +517,10 @@ void loop() {
         # ------------------------------------------------------------------
         {
             'slug': 'ldr-light-sensor',
-            'title': 'Arduino LDR Light Sensor (Photoresistor): Wiring and Code, Free Simulator',
+            'title': 'Arduino LDR Light Sensor (Photoresistor): Code & Wiring',
             'h1': 'Arduino LDR light sensor (photoresistor)',
             'short': 'LDR light sensor',
-            'description': 'Wire an LDR (photoresistor) light sensor module to an Arduino, read the light level with analogRead, and make a night light that brightens as it gets dark. Free simulator included.',
+            'description': 'Wire an LDR light sensor to an Arduino, read the light level with analogRead, and build a night light. Code and a free browser simulator.',
             'lede': 'An LDR is a resistor that changes with light: low resistance in bright light, high in the dark. On a sensor module it gives a voltage you read with analogRead(), plus a digital pin that flips at a set darkness.',
             'parts': ['Arduino Uno', 'LDR light sensor module (or an LDR and a 10 kΩ resistor)', 'LED', '220 Ω resistor'],
             'wiring': [('VCC', '5V', 'power'), ('GND', 'GND', 'ground'), ('AO (analog out)', 'A0', 'higher when darker'),

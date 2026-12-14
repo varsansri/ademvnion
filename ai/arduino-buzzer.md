@@ -17,6 +17,53 @@ A passive piezo buzzer clicks every time its pin changes. tone(pin, frequency) m
 - tone(pin, frequency, duration) stops by itself after the duration, but the sketch does not wait for it: add a delay if the next line should wait.
 - Only one tone can play at a time on the Uno, and while it plays, PWM on pins 3 and 11 does not work (they share the timer).
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Buzzer + | pin 8 | the note |
+| Buzzer − | GND | ground |
+
+## The code
+
+```cpp
+// tone() plays a note on the buzzer. Press Run with your sound on.
+const int BUZZER = 8;
+
+// Notes in hertz (0 is a rest) and how long each lasts, in ms.
+int notes[]     = {523, 587, 659, 698, 784, 0, 784, 659, 523};
+int durations[] = {200, 200, 200, 200, 400, 200, 200, 200, 600};
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int i = 0; i < 9; i++) {
+    if (notes[i] == 0) {
+      noTone(BUZZER);
+    } else {
+      tone(BUZZER, notes[i]);
+    }
+    Serial.println(notes[i]);
+    delay(durations[i]);
+  }
+  noTone(BUZZER);
+  delay(1500);
+}
+```
+
+## If it does not work
+
+- Only a click, no note: you have an active buzzer (it has its own oscillator). It beeps with digitalWrite(pin, HIGH) and cannot play notes; use a passive one for tone.
+- Very quiet: piezos are loudest near 2–4 kHz.
+- Another pin stopped dimming: tone() borrows timer 2, used by PWM on pins 3 and 11.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hVHBbtswDP2VB50cVEhtN0kTZz1s2LBbMXTdpU0OTqzWAjzJkORmieF_H2U7ThoUmw8mRL73-EjW7I0lEWdOukKwhH02WSWVxqY6HIRBqjI4rUQwYpxtpdlW0rGkZmVqnGXJc81kRqxKaaq7fSmGxx-WTELO9iyJbyimzhki1E3De07XITrxukRPjTvu7B11zdlOGnHWeOf56dHRO9VSKnrHrOFscwbo3HXFuS-WWqp2lvVgbRf_RzX6l-r3-6_j6EKZtNlWZ37M6-t-oyiLdG-RQmknoBVcLvq9j_GDxrR4qBR20uXY68rA6orOodV4pbZaWQeSx5dfT0_fHnCH-XKlVorU70nOUg25MO6AIIT0XUjQjdqD5nqHQqtXiHSbo0its9zjf1tS9prekH1ew393qKfxDcd0fssxmy7ot5hz3M4nHGEf2zShmmXHzyqTOkkWSYP4cUjAi9_kg9wsDJt2iDctM1jhqpK2VK8U8FMYmRbjjXiVKlgQcETAZsAWWg_QF20QeBeSeodLCp-woHB11QMA-YKgm1GSQUINFdDsj_463Vp9F59sIAorTiB3gnAclQZwF3rLpSEvhQouUZmg6wenTR0rLfsDEx0-mp6Nzpq_
+
+
 ## Questions this page answers
 
 ### How do I make a buzzer beep with Arduino?

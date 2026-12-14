@@ -8,23 +8,25 @@
 <!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
 <script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
-<title>Arduino Blink: Your First Sketch, Explained Line by Line (Free Simulator)</title>
+<title>Arduino Blink Explained Line by Line (Free Simulator)</title>
 <meta name="description" content="The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.">
 <link rel="canonical" href="https://ademvnion.com/arduino-simulator/blink/">
-<meta property="og:title" content="Arduino Blink: Your First Sketch, Explained Line by Line (Free Simulator)">
+<meta property="og:title" content="Arduino Blink Explained Line by Line (Free Simulator)">
 <meta property="og:description" content="The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.">
 <meta property="og:url" content="https://ademvnion.com/arduino-simulator/blink/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://ademvnion.com/img/guides/blink.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arduino Blink: Your First Sketch, Explained Line by Line (Free Simulator)">
+<meta name="twitter:title" content="Arduino Blink Explained Line by Line (Free Simulator)">
 <meta name="twitter:description" content="The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.">
 <meta name="twitter:image" content="https://ademvnion.com/img/guides/blink.webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/arduino-simulator/guide.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino blink: your first sketch","description":"The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.","url":"https://ademvnion.com/arduino-simulator/blink/","image":"https://ademvnion.com/img/guides/blink.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino blink: your first sketch","description":"The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.","url":"https://ademvnion.com/arduino-simulator/blink/","image":"https://ademvnion.com/img/guides/blink.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true,"datePublished":"2026-12-14","mainEntityOfPage":"https://ademvnion.com/arduino-simulator/blink/","proficiencyLevel":"Beginner","dependencies":"Arduino Uno; free online simulator: Adem Circuit"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use a Blink an LED with an Arduino","description":"The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.","image":"https://ademvnion.com/img/guides/blink.webp","supply":[{"@type":"HowToSupply","name":"Arduino Uno"},{"@type":"HowToSupply","name":"LED"},{"@type":"HowToSupply","name":"220 Ω resistor"}],"tool":[{"@type":"HowToTool","name":"Adem Circuit, a free online Arduino simulator (optional)"}],"step":[{"@type":"HowToStep","name":"Connect Resistor","text":"Connect Resistor to pin 13 (limits the current)."},{"@type":"HowToStep","name":"Connect Resistor → LED long leg (A)","text":"Connect Resistor → LED long leg (A) to the next part (the positive side)."},{"@type":"HowToStep","name":"Connect LED short leg (C)","text":"Connect LED short leg (C) to GND (ground)."},{"@type":"HowToStep","name":"Add the code","url":"https://ademvnion.com/arduino-simulator/blink/#code","text":"Copy the sketch on this page into the Arduino IDE, or open it in the free Adem Circuit simulator."},{"@type":"HowToStep","name":"Run it","url":"https://ademvnion.com/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA","text":"Upload it to the board, or press Run in the simulator, and watch the Serial Monitor."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Arduino blink: your first sketch — example sketch","url":"https://ademvnion.com/arduino-simulator/blink/#code","programmingLanguage":"Arduino (C++)","runtimePlatform":"Arduino Uno (ATmega328P)","codeSampleType":"full solution","license":"https://creativecommons.org/publicdomain/zero/1.0/","text":"// Blink: the LED on pin 13 is on for one second, then off for one second.\nvoid setup() {\n  pinMode(13, OUTPUT);      // pin 13 drives something\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);   // 5 V: LED on\n  delay(1000);              // wait 1000 ms\n  digitalWrite(13, LOW);    // 0 V: LED off\n  delay(1000);\n}\n"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Blink an LED","item":"https://ademvnion.com/arduino-simulator/blink/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Arduino blink code do?","acceptedAnswer":{"@type":"Answer","text":"It sets pin 13 as an output in setup(), then in loop() turns it on with digitalWrite(13, HIGH), waits one second with delay(1000), turns it off and waits again, forever."}},{"@type":"Question","name":"Which resistor should I use with an LED on Arduino?","acceptedAnswer":{"@type":"Answer","text":"220 Ω or 330 Ω for a standard LED on a 5 V Uno pin. That keeps the current around 10–15 mA, bright enough to see and safe for the LED and the pin."}},{"@type":"Question","name":"Can I run the Arduino blink sketch without a board?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adem Circuit compiles the blink sketch with the real Arduino compiler and runs it on a simulated Uno in your browser, free, with no download and no sign-up."}}]}</script>
 </head>
@@ -47,15 +49,16 @@
 <h1>Arduino blink: your first sketch</h1>
 <p class="lede">Blink is the "hello world" of Arduino: one LED, one resistor, four lines of code. It teaches the two halves of every sketch, setup() that runs once and loop() that runs forever.</p>
 <div class="cta"><a class="btn primary" href="/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
-<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up. <time datetime="2026-12-14">Updated 14 December 2026</time>.</p>
 </div>
-<a class="shot" href="/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA" aria-label="Run this circuit in the simulator"><img src="/img/guides/blink.webp" width="1200" height="675" loading="eager" alt="Blink an LED wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<a class="shot" href="/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA" aria-label="Run this circuit in the simulator"><img src="/img/guides/blink.webp" width="1200" height="675" loading="eager" fetchpriority="high" alt="Blink an LED wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
 <p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
-<section>
+<nav class="toc" aria-label="On this page"><a href="#need">What you need</a><a href="#wiring">Wiring</a><a href="#code">The code</a><a href="#how">How it works</a><a href="#try">Try this next</a><a href="#problems">If it does not work</a><a href="#questions">Questions</a></nav>
+<section id="need">
 <h2>What you need</h2>
 <div class="parts"><span>Arduino Uno</span><span>LED</span><span>220 Ω resistor</span></div>
 </section>
-<section>
+<section id="wiring">
 <h2>Wiring</h2>
 <table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Resistor</td><td class="pin">pin 13</td><td class="why">limits the current</td></tr><tr><td>Resistor → LED long leg (A)</td><td class="pin">—</td><td class="why">the positive side</td></tr><tr><td>LED short leg (C)</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
 </section>
@@ -74,15 +77,15 @@ void loop() {
 }</pre>
 <div class="cta"><a class="btn primary" href="/circuit/#p=dZFJT8MwEIX_ymhORYogC0gonNgESGwHoAfKIcQOHRHsyHZaqij_ncnSNETgizN6874341S4wjjw0JHLJcZ4akRJSsN7Tuozho0uDWRkrAP7KV26RA9TMmlJDuMKi8Q4i_FrhSTYXCrNutsUcii-MT70PdxgHEZ8J84ZNlR17fUeE-wsRlqyTpvOF_md8Xjkw1WSl9wahv4OkUsxgnC1zQ1b_zgXU50zv4kSWNdvHq6JU3crrBtSst1tWKMgxd9BhLWH7yO1nb4XG63QpNoXeRumW4cT4sgTTnn9Kp16-h8xmhB_uc6nzPEGV_cX-9NBGczPIpq3OziAs-7Hu6WE28sL0ArYCUEEZJsi04YvCVamWgmv6VOgs2wi7C_USpPgypXFbA-qhYIGdMc5syDy4OH56fH5ae8E2sO5fYowtJIWrP6SbknqY6HqhephudYDS9AHuSSfG3Id8Prm6rrFMesIXuJ--rZX5slmFvi-v83bHu5dJ-Sg0eDL_gm-fZh3Nm72B3CWTcntpFj_AA">Run this code in the simulator</a></div>
 </section>
-<section>
+<section id="how">
 <h2>How it works</h2>
 <ul class="list"><li><code>setup()</code> runs once when the board starts; <code>loop()</code> runs again and again for as long as it has power.</li><li><code>pinMode(13, OUTPUT)</code> makes pin 13 an output. <code>digitalWrite(13, HIGH)</code> puts 5 V on it; <code>LOW</code> puts 0 V.</li><li>The 220 Ω resistor limits the current to about 15 mA. Without it the LED, and eventually the pin, can burn out.</li><li>Pin 13 also drives the small LED marked L on the Uno, so blink works even with nothing plugged in.</li></ul>
 </section>
-<section>
+<section id="try">
 <h2>Try this next</h2>
 <ul class="list diamond"><li>Change both delays to 100 for a fast blink, or make them different for a heartbeat.</li><li>Blink two LEDs at different speeds without <code>delay</code>: the <a href="/arduino-simulator/millis/">millis() guide</a>.</li><li>Fade instead of blink with the <a href="/arduino-simulator/pwm/">PWM guide</a>.</li></ul>
 </section>
-<section>
+<section id="problems">
 <h2>If it does not work</h2>
 <ul class="list hollow"><li><strong>LED never lights:</strong> it is in backwards. The long leg (A) goes towards the pin, the short leg (C) to GND.</li><li><strong>Upload works but nothing blinks:</strong> the LED is on a different pin from the one in the code.</li><li><strong>Very dim:</strong> the resistor is too big; 220–330 Ω is right for 5 V.</li></ul>
 </section>

@@ -19,6 +19,57 @@ A PIR sensor sees the warmth of a moving person. Its OUT pin goes HIGH when some
 - The sketch remembers the last state in moving and acts only when it changes, so "Motion started" prints once, not hundreds of times.
 - A real HC-SR501 needs about a minute after power-up to settle; it may trigger on its own during that time.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| OUT | pin 2 | HIGH while there is motion |
+| GND | GND | ground |
+
+## The code
+
+```cpp
+// PIR motion sensor on pin 2. Click the sensor to make motion.
+// The L LED (pin 13) stays on while the sensor sees movement.
+const int PIR = 2;
+const int LIGHT = 13;
+
+bool moving = false;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(LIGHT, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Watching");
+}
+
+void loop() {
+  bool now = digitalRead(PIR) == HIGH;
+
+  if (now && !moving) {
+    Serial.println("Motion started");
+    digitalWrite(LIGHT, HIGH);
+  }
+  if (!now && moving) {
+    Serial.println("Motion ended");
+    digitalWrite(LIGHT, LOW);
+  }
+  moving = now;
+}
+```
+
+## If it does not work
+
+- Triggers by itself: give it a minute to settle after power-up, and keep it away from heaters, sun and air vents.
+- Stays on far too long: turn the "time" screw anticlockwise. The jumper set to "H" (repeat) also keeps it on while motion continues.
+- Never triggers: turn the "sensitivity" screw up, and check OUT is on the pin the code reads.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=jZFfb5swFMW_yu19qEBiaYB20qjyMKVTEyn9ozRtHkYfCLiJVcdG4CSNEN9910AorbpsT-B7fH7n2C5wi4HroOZaMAzwZ5ZsuFRwP57CWmmuJORM5ioDazT89jC96Ls2OhjzLN5wjUGBaZTpHIPfBfKEABupSNf7lLWLNwzO-w7uMfB8-kZaZ2QoytJpPCnP3HcTrQ6m2nXeMeFKCbL4Zfns4I5nrBO9M5Do0Omdm3JJi6fhEEsHFx29rlfLF09GTRWX1Wme23I77xj1-vbqGJXknvc3sH8MfPc4Owb-DCUsxiox93d29sXr0R8ZwevBUPD4FfSKHSStYB29ssbQCyUBZiRPYPLrCixjc30bch3tc8PZrbhgXUDOWE7uLVszqckfK5lroGpVjwF4l93ZZHw9mtHU9WkcyoVSwpi5XNLwJRI5q-ZbxRMi601q2VCEEkz_GzqhRVAHxrf3jzP7sjuvwA7QxbXSA8t4JHoLtuTS-vG93_8wTjPqI6QV4jzS8YoahGg2lG2-UKqNr4pKtaOWCV9yHYkpixLTxobBAEaUXhUH4C9gmY2np3BSn6xBfJF807ySpidmSZ1vNjYR84zr9mQmotbLQ8xJk_OfMUwm_wqZ3M07Ge3DUE59M1j-AQ
+
+
 ## Questions this page answers
 
 ### How do I connect a PIR sensor to an Arduino?

@@ -20,6 +20,53 @@ An LDR is a resistor that changes with light: low resistance in bright light, hi
 - The DO pin is the module's own comparator: it switches when the light crosses the level set by the little screw. Use it with digitalRead if you only need light or dark.
 - Bare LDRs and some modules are wired the other way round; if your reading drops in the dark, swap 300 and 900 in the map().
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| VCC | 5V | power |
+| GND | GND | ground |
+| AO (analog out) | A0 | higher when darker |
+| Resistor → LED | pin 9 | the night light, a PWM pin |
+
+## The code
+
+```cpp
+// Night light: the darker it gets, the brighter the LED on pin 9.
+// Change the light level in the sensor's panel.
+const int SENSOR = A0;   // module AO pin: higher reading = darker
+const int LAMP = 9;      // PWM pin
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int reading = analogRead(SENSOR);   // 0 to 1023
+
+  // Below 300 it is bright: lamp off. Above 900 it is dark: full on.
+  int brightness = constrain(map(reading, 300, 900, 0, 255), 0, 255);
+  analogWrite(LAMP, brightness);
+
+  Serial.print("darkness:");
+  Serial.print(reading);
+  Serial.print(",lamp:");
+  Serial.println(brightness);
+  delay(100);
+}
+```
+
+## If it does not work
+
+- The reading barely changes: with a bare LDR, the fixed resistor does not suit the light level. 10 kΩ suits a room; use 1 kΩ for bright light, 100 kΩ for dim.
+- It works backwards: the divider is the other way round. Swap the numbers in map() or use 1023 - reading.
+- The LED flickers at the switching point: add a gap: turn on above 700, off below 600.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRPb-IwEMW_ysiXDVJEk1CQSLWHLK320n8qUntoejDEBWtdO3IcWITy3Xccp8FFhRVIwXnzfvM8idmTDUnjkBhuBCMpyXRRc6ng9voJBF-tDVRMVkpDUK6VUZpVvMLLgIRkyfWy5oake1JSbSqSvu4JLxBSS4W62ZWsX_wl6WUUkh1JkxFeqTEaDfumCTuPKHR8MOHKmUaRc116JiJqVJLoYPatnxGdfzxx_jj2ARsqaqxNfIZghR-AFQ4wmSQtYOL7l0pgg5TsmBBqS5rmLSRbjp0PM9haGP0czmGDJZe4eJ7NSBOShae7OTl5_GzVUnHZjvWtD7lNzlF_31-fo6I8TE6BR-fA2cM5bhadgl4eQX3X9Bjp9YtPAcdHQM-THPO6B9plPEWcHO_bd83-N87joAjGl6Owb9DFBdy3B6g9RimYNYOC6j9MAzewYqYK23sLbXW8axe3N9egJGADmA5ziYzZmsoVa0V3HgXbMAFYYG-5w_mjgpJKJtCxVLIyqBqY39zPH57gJ2TRFQAg6kMVtWCQPVh-CmvEYVvNaMHlCgtdOp9xm909ojC1AMd4fLmz7hw_G8ULDGDqMhjAPpcAc6Y5FcMFW3EZTCdRNLjKZdPXCqX6Uks_dKaSCrV6wnXgYg-6yBEYBXGUjCykvfOL4YkD_FuwU-RVN74UBP0oQb2_DyFbqA2DaV9ht5XCey0Ejnb42dz5JKsq7N_uWFNM_UHLoMsV2i6hBYWA32Q8HvQ_rizGpX7R3LDATir0oLbCG0mpsWeQE5vFymlOHOOL3jX-RslJaDf4rU3I4GtfgIIJugvi_gGQ5h8
+
+
 ## Questions this page answers
 
 ### How do I connect an LDR to an Arduino?

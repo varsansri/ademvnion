@@ -25,6 +25,12 @@ OUT = os.path.join(ROOT, 'arduino-simulator')
 UPDATED = '2026-12-14'
 
 
+def date_words(iso):
+    y, m, d = iso.split('-')
+    months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    return f'{int(d)} {months[int(m) - 1]} {y}'
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
@@ -152,6 +158,10 @@ nav .links .navcta{color:var(--fg);border:1px solid #2a2f3a;border-radius:999px;
 .btn.ghost:hover{border-color:var(--muted)}
 .btn:active{transform:scale(.97)}
 .free{color:var(--dim);font-size:14px;margin-top:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;height:auto;justify-content:flex-start;align-items:flex-start}
+.toc a{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--lift);color:var(--muted);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.toc a:hover{background:var(--lift2);color:var(--fg)}
+section[id]{scroll-margin-top:76px}
 
 .shot{display:block;margin-top:32px;border-radius:16px;overflow:hidden;background:#0d0f14;transition:transform 160ms var(--ease)}
 .shot img{display:block;width:100%;height:auto}
@@ -199,7 +209,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--fg)}
-@media (hover:none){.btn.primary:hover{background:var(--fg)}.more a:hover{background:var(--lift)}}
+@media (hover:none){.btn.primary:hover{background:var(--fg)}.more a:hover,.toc a:hover{background:var(--lift)}.toc a:hover{color:var(--muted)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.copy:active,.shot:active{transform:none}}
 '''
 
@@ -227,6 +237,28 @@ def code_html(code):
     return '\n'.join(out)
 
 
+PUBLISHED = '2026-12-14'
+
+
+def how_to(g, link, image):
+    """The page as steps: wire each connection, load the code, run it. Read by search engines and AI tools."""
+    steps = [{'@type': 'HowToStep', 'name': f'Connect {a}', 'text': f'Connect {a} to {p or "the next part"}' + (f' ({w}).' if w else '.')}
+             for a, p, w in g['wiring']]
+    steps += [{'@type': 'HowToStep', 'name': 'Add the code', 'url': g['url'] + '#code',
+               'text': 'Copy the sketch on this page into the Arduino IDE, or open it in the free Adem Circuit simulator.'},
+              {'@type': 'HowToStep', 'name': 'Run it', 'url': SITE + link,
+               'text': 'Upload it to the board, or press Run in the simulator, and watch the Serial Monitor.'}]
+    return {'@context': 'https://schema.org', '@type': 'HowTo', 'name': f"How to use a {g['short']} with an Arduino",
+            'description': g['description'], 'image': image,
+            'supply': [{'@type': 'HowToSupply', 'name': x} for x in g['parts']],
+            'tool': [{'@type': 'HowToTool', 'name': 'Adem Circuit, a free online Arduino simulator (optional)'}],
+            'step': steps}
+
+
+SECTIONS = [('need', 'What you need'), ('wiring', 'Wiring'), ('code', 'The code'), ('how', 'How it works'),
+            ('try', 'Try this next'), ('problems', 'If it does not work'), ('questions', 'Questions')]
+
+
 def page(g, link):
     url = g['url']
     shot_rel = f"/img/guides/{g['slug']}.webp"
@@ -237,7 +269,13 @@ def page(g, link):
          'url': url, 'image': image, 'dateModified': UPDATED, 'inLanguage': 'en',
          'author': {'@type': 'Organization', 'name': 'Adem', 'url': SITE + '/'},
          'publisher': {'@type': 'Organization', 'name': 'Adem', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/img/logo.png'}},
-         'about': 'Arduino', 'isAccessibleForFree': True},
+         'about': 'Arduino', 'isAccessibleForFree': True,
+         'datePublished': PUBLISHED, 'mainEntityOfPage': url, 'proficiencyLevel': 'Beginner',
+         'dependencies': 'Arduino Uno; free online simulator: Adem Circuit'},
+        how_to(g, link, image),
+        {'@context': 'https://schema.org', '@type': 'SoftwareSourceCode', 'name': f"{g['h1']} — example sketch",
+         'url': url + '#code', 'programmingLanguage': 'Arduino (C++)', 'runtimePlatform': 'Arduino Uno (ATmega328P)',
+         'codeSampleType': 'full solution', 'license': 'https://creativecommons.org/publicdomain/zero/1.0/', 'text': g['code']},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Ademvnion', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Arduino simulator', 'item': SITE + '/arduino-simulator/'},
@@ -252,22 +290,25 @@ def page(g, link):
          f'<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>{esc(g["short"])}</span></p>',
          '<div class="top">', f'<h1>{esc(g["h1"])}</h1>', f'<p class="lede">{g["lede"]}</p>',
          f'<div class="cta"><a class="btn primary" href="{link}">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>',
-         '<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>', '</div>']
+         '<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up. '
+         f'<time datetime="{UPDATED}">Updated {date_words(UPDATED)}</time>.</p>', '</div>']
     if has_shot:
-        b += [f'<a class="shot" href="{link}" aria-label="Run this circuit in the simulator"><img src="{shot_rel}" width="1200" height="675" loading="eager" '
+        b += [f'<a class="shot" href="{link}" aria-label="Run this circuit in the simulator"><img src="{shot_rel}" width="1200" height="675" loading="eager" fetchpriority="high" '
               f'alt="{esc(g["short"])} wired to an Arduino Uno in the Adem Circuit simulator, running."></a>',
               '<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>']
 
-    b += ['<section>', '<h2>What you need</h2>', '<div class="parts">' + ''.join(f'<span>{esc(p)}</span>' for p in g['parts']) + '</div>', '</section>']
+    toc = ''.join(f'<a href="#{i}">{t}</a>' for i, t in SECTIONS if i != 'wiring' or g['wiring'])
+    b += [f'<nav class="toc" aria-label="On this page">{toc}</nav>']
+    b += ['<section id="need">', '<h2>What you need</h2>', '<div class="parts">' + ''.join(f'<span>{esc(p)}</span>' for p in g['parts']) + '</div>', '</section>']
     if g['wiring']:
         rows = ''.join(f'<tr><td>{esc(a)}</td><td class="pin">{esc(p) if p else "—"}</td><td class="why">{esc(w)}</td></tr>' for a, p, w in g['wiring'])
-        b += ['<section>', '<h2>Wiring</h2>', f'<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody>{rows}</tbody></table>', '</section>']
+        b += ['<section id="wiring">', '<h2>Wiring</h2>', f'<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody>{rows}</tbody></table>', '</section>']
     b += ['<section id="code">', '<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>',
           f'<pre id="sketch">{code_html(g["code"])}</pre>',
           f'<div class="cta"><a class="btn primary" href="{link}">Run this code in the simulator</a></div>', '</section>',
-          '<section>', '<h2>How it works</h2>', '<ul class="list">' + ''.join(f'<li>{x}</li>' for x in g['how']) + '</ul>', '</section>',
-          '<section>', '<h2>Try this next</h2>', '<ul class="list diamond">' + ''.join(f'<li>{x}</li>' for x in g['try']) + '</ul>', '</section>',
-          '<section>', '<h2>If it does not work</h2>', '<ul class="list hollow">' + ''.join(f'<li>{x}</li>' for x in g['problems']) + '</ul>', '</section>']
+          '<section id="how">', '<h2>How it works</h2>', '<ul class="list">' + ''.join(f'<li>{x}</li>' for x in g['how']) + '</ul>', '</section>',
+          '<section id="try">', '<h2>Try this next</h2>', '<ul class="list diamond">' + ''.join(f'<li>{x}</li>' for x in g['try']) + '</ul>', '</section>',
+          '<section id="problems">', '<h2>If it does not work</h2>', '<ul class="list hollow">' + ''.join(f'<li>{x}</li>' for x in g['problems']) + '</ul>', '</section>']
     qs = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in g['questions'])
     b += ['<section class="qa" id="questions">', '<h2>Questions</h2>', qs,
           f'<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-{g["slug"]}.md">/ai/arduino-{g["slug"]}.md</a></p>', '</section>']
@@ -305,9 +346,12 @@ def main():
     # Sitemap: add any guide URL that is missing (build_teardowns.py reads guides.py too).
     sm_path = os.path.join(ROOT, 'sitemap.xml')
     sm = io.open(sm_path, encoding='utf-8').read()
-    add = ''.join(f'  <url>\n    <loc>{g["url"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n'
+    add = ''.join(f'  <url>\n    <loc>{g["url"]}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n'
+                  f'    <image:image>\n      <image:loc>{SITE}/img/guides/{g["slug"]}.webp</image:loc>\n    </image:image>\n  </url>\n'
                   for g in GUIDES if g['url'] not in sm)
-    if add:
+    if add and 'xmlns:image' not in sm:
+        print('sitemap: run inside-src/build_teardowns.py instead (it writes the image namespace)')
+    elif add:
         write(sm_path, sm.replace('</urlset>', add + '</urlset>'))
         print('sitemap: +', add.count('<url>'))
 

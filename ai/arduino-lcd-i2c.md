@@ -19,6 +19,52 @@ A 16×2 LCD with an I2C backpack needs only four wires: power, ground, SDA and S
 - LiquidCrystal_I2C lcd(0x27, 16, 2): the I2C address, 16 columns, 2 rows. init() and backlight() start it.
 - setCursor(column, row) counts from 0. Text you print stays until you overwrite it, so pad shorter numbers with spaces.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| GND | GND | ground |
+| VCC | 5V | power |
+| SDA | A4 | I2C data |
+| SCL | A5 | I2C clock |
+
+## The code
+
+```cpp
+// A 16x2 LCD on I2C: two wires for data, plus power.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// 0x27 is the usual address; some backpacks use 0x3F.
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);     // column 0, row 0
+  lcd.print("Hello, robot!");
+}
+
+void loop() {
+  lcd.setCursor(0, 1);     // column 0, row 1
+  lcd.print("Up ");
+  lcd.print(millis() / 1000);
+  lcd.print(" s");
+  delay(250);
+}
+```
+
+## If it does not work
+
+- Backlight on, no text: turn the contrast screw on the back of the backpack.
+- Blank screen: wrong address. Try 0x3F, or run an I2C scanner sketch to find it.
+- Leftover characters: a shorter value did not cover the old one. Print spaces after it, or call lcd.clear() (it flickers if done every loop).
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZLbitswEIZfZTq9ccAktpO01CmF4NADhN4s3b2ol-JYaiOqSK4krxOCn6MP1BfbUc6bEhuMNYf_m1-WtviEaRyiE05yTHFqWC2UhvjNv78JzLMZNMIt4UuSYYilMGUtHKZbrArjLKbftygYyWqlqe42FT8Fa0xHUYgbTJMhfQvnDAm2bRseNLJk8VlE0UGU7FWXIiwYM9zScviubR9DbASF5_GNBxVHX2d2JRQFn77OsA1xcVHfWzyV-7FvqLRQu009njw2SRf4Psu6wOP7W9RhF_VuNu2iTke3qKNOajbvpI6vqMTFUjN_NIMBTOlCrPf3QSt_G1JwjYbdMcBPbYAVrgihkrWFSjfc9HP1WqhS1ozD-wdq6y8_XKbm4k8tWGY21hXyBwF39VzRrGidvAVhwS051LYuJBxOfwJWrzgsivJ3Ra-lKqfu4Uca9h8PaPeBR4VkPYSkN_H4Jy0YWO7qKujBNlfg2_pCCRf4hn3oB0jxa3mZI01WG6tNEIUQ9SbgHzJbalmvFFDS6AaiY3tl6EcGOX7mUmpfW2j3KkfPa08-pNYvbLyYEd-aEV_P-FbBnnyZXgkphSX6AOIoiq7LOYI9ihiXxSZIxtHBHbbP
+
+
 ## Questions this page answers
 
 ### Which pins does an I2C LCD use on an Arduino Uno?

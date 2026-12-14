@@ -54,7 +54,7 @@ GUIDES = [
     # ------------------------------------------------------------------
     {
         'slug': 'ultrasonic-sensor',
-        'title': 'Arduino Ultrasonic Sensor (HC-SR04): Wiring, Code and a Free Simulator',
+        'title': 'Arduino Ultrasonic Sensor (HC-SR04): Code, Wiring, Simulator',
         'h1': 'Arduino ultrasonic sensor (HC-SR04)',
         'short': 'Ultrasonic sensor HC-SR04',
         'description': 'How to wire an HC-SR04 ultrasonic distance sensor to an Arduino, the code that reads it in centimetres, and a free simulator to run it in your browser.',
@@ -124,7 +124,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'push-button',
-        'title': 'Arduino Push Button: INPUT_PULLUP, Debounce and Code (Free Simulator)',
+        'title': 'Arduino Push Button: INPUT_PULLUP, Debounce & Free Simulator',
         'h1': 'Arduino push button',
         'short': 'Push button',
         'description': 'How to wire a push button to an Arduino with INPUT_PULLUP, read it with digitalRead, debounce it and toggle an LED, with a free simulator to try it.',
@@ -192,7 +192,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'potentiometer',
-        'title': 'Arduino Potentiometer and analogRead(): Wiring and Code (Free Simulator)',
+        'title': 'Arduino Potentiometer & analogRead: Code + Free Simulator',
         'h1': 'Arduino potentiometer and analogRead()',
         'short': 'Potentiometer and analogRead',
         'description': 'Wire a potentiometer to an Arduino, read it with analogRead (0 to 1023), convert it to volts and use it to dim an LED. Try it free in a browser simulator.',
@@ -310,7 +310,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'buzzer',
-        'title': 'Arduino Buzzer and tone(): Play Notes and Beeps (Free Simulator)',
+        'title': 'Arduino Buzzer and tone(): Play Notes, Beeps & Melodies',
         'h1': 'Arduino buzzer and tone()',
         'short': 'Buzzer and tone()',
         'description': 'Wire a piezo buzzer to an Arduino and play beeps and notes with tone() and noTone(), with a free simulator that plays the sound in your browser.',
@@ -370,7 +370,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'servo-motor',
-        'title': 'Arduino Servo Motor: Wiring, Servo Library Code and a Free Simulator',
+        'title': 'Arduino Servo Motor: Wiring, Code & Free Simulator',
         'h1': 'Arduino servo motor',
         'short': 'Servo motor',
         'description': 'How to wire a hobby servo to an Arduino, sweep it with the Servo library, and why it needs its own power on a real robot. Try it free in a browser simulator.',
@@ -431,10 +431,10 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'serial-monitor-plotter',
-        'title': 'Arduino Serial Monitor and Serial Plotter: Print and Graph Values Online',
+        'title': 'Arduino Serial Monitor & Plotter Online: Print and Graph',
         'h1': 'Arduino Serial Monitor and Serial Plotter',
         'short': 'Serial Monitor and Plotter',
-        'description': 'How Serial.begin, Serial.print and println work, the format the Serial Plotter needs to draw several labelled lines, and a free online monitor and plotter to try it.',
+        'description': 'How Serial.print and println work, the format the Serial Plotter needs for several labelled lines, and a free online monitor and plotter to try it.',
         'lede': 'Serial is how an Arduino talks back to you. print text to read it in the Serial Monitor; print numbers in the right format and the Serial Plotter draws them as live lines.',
         'parts': ['Arduino Uno', 'Potentiometer (to have something to plot)'],
         'wiring': [('Potentiometer, outer legs', '5V and GND', 'the range'), ('Potentiometer, middle leg', 'A0', 'the value to plot')],
@@ -554,7 +554,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'blink',
-        'title': 'Arduino Blink: Your First Sketch, Explained Line by Line (Free Simulator)',
+        'title': 'Arduino Blink Explained Line by Line (Free Simulator)',
         'h1': 'Arduino blink: your first sketch',
         'short': 'Blink an LED',
         'description': 'The Arduino blink sketch explained line by line: pinMode, digitalWrite, delay, and why the LED needs a resistor. Run it free in your browser, no board needed.',
@@ -602,7 +602,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'dc-motor-l298n',
-        'title': 'Arduino DC Motor with L298N: Speed and Direction Code (Free Simulator)',
+        'title': 'Arduino DC Motor with L298N: Speed & Direction Code',
         'h1': 'Arduino DC motor with an L298N driver',
         'short': 'DC motor with L298N',
         'description': 'How to drive a DC motor from an Arduino with an L298N motor driver: IN1 and IN2 for direction, ENA with analogWrite for speed. Try it free in a simulator.',
@@ -727,7 +727,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'rgb-led',
-        'title': 'Arduino RGB LED: Wiring and Code to Mix Any Colour (Free Simulator)',
+        'title': 'Arduino RGB LED: Wiring & Code to Mix Any Colour',
         'h1': 'Arduino RGB LED',
         'short': 'RGB LED',
         'description': 'How to wire a common-cathode RGB LED to an Arduino and mix colours with analogWrite on three PWM pins. Includes a free simulator that shows the colour live.',
@@ -788,7 +788,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'traffic-light',
-        'title': 'Arduino Traffic Light: Wiring and Code for Three LEDs (Free Simulator)',
+        'title': 'Arduino Traffic Light: 3-LED Code & Free Simulator',
         'h1': 'Arduino traffic light',
         'short': 'Traffic light',
         'description': 'Build an Arduino traffic light with red, yellow and green LEDs: the wiring, the code for the sequence, and a free simulator to run it in your browser.',
@@ -849,7 +849,7 @@ void loop() {
     # ------------------------------------------------------------------
     {
         'slug': 'online-editor',
-        'title': 'Arduino Online Editor and Compiler — Free, No Sign-Up, Runs the Code',
+        'title': 'Arduino Online Editor & Compiler: Free, No Sign-Up',
         'h1': 'Arduino online editor and compiler',
         'short': 'Online editor and compiler',
         'description': 'Write, compile and run Arduino code online for free with no account: the real Arduino compiler, errors marked on the line, a Serial Monitor and a simulated Uno.',

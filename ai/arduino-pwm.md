@@ -17,6 +17,49 @@ An Arduino pin can only be on or off. PWM fakes everything in between by switchi
 - On the Uno only pins 3, 5, 6, 9, 10 and 11 can do this (marked ~ on the board). Pins 5 and 6 run at about 980 Hz, the others at about 490 Hz.
 - analogWrite sets the pin to output by itself, so no pinMode is needed.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Resistor → LED long leg (A) | pin 9 | a PWM pin |
+| LED short leg (C) | GND | ground |
+
+## The code
+
+```cpp
+// PWM: the LED on pin 9 breathes in and out.
+// Watch D9 in the pin strip: the bar is the share of time the pin is on.
+const int LED = 9;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int level = 0; level <= 255; level += 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+  for (int level = 255; level >= 0; level -= 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+}
+```
+
+## If it does not work
+
+- LED only turns fully on or off: the pin has no PWM. Move it to 3, 5, 6, 9, 10 or 11.
+- PWM on pins 9 and 10 stops when a servo is attached: the Servo library takes timer 1. Use 3, 5, 6 or 11 for PWM instead.
+- Fade looks uneven: eyes are not linear; squaring the level (level * level / 255) looks smoother.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=tZJBb5tAEIX_ymhOWKEOxnVVSBwpqqte2qpSDz7UOSywiVfa7KLdxa6F-O-dBYwxao6RjLzj9943M2tqPGC6CNEJJzmm-GiKSigNv7Y_gKmCHib1y9YIx4MZhpgLk1fCYVpjyYyzmP6pURSUrJQm3Z1KPhR_Mf0YhXjCNF7SN3POUKBumrDPmMUlYrgV1mnT5ZZRF_w8yuGByYqscRxdEJIXIwhV575xmx_3xVxL4qeYeUzTPIV4FNT2ssPRo9h5uWGPUig6J9iEmI3EdvpOW3it1EK1N_I0THeMJ8BRJp7y-lU69fEt4nJCvEp9mTLHC3z7uZlPByUwXUvh7-721v_rKbg9h-9fN6AVUA4SyAxn9KMFqvw7oSs33ymyb5nL97BJvOBT3m6dEWUHyZgBYduj3TPDQT-DE6988JKoFaFyrawjiGv7riG526mdOmhRgOWuKoMZ1DsF8JsbweQ84y9CBcmnKJqRsRm8UuvB-qwNBJ4o-YFLYkZ3_fF-DfFqda5u1rDqI3D1stMkYefxTbzady8NYaUKrrSCS3YK4qirm_9OMOr6MJrnwztNQB9s_gE
+
+
 ## Questions this page answers
 
 ### Which Arduino Uno pins support PWM?

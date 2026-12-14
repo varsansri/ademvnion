@@ -112,6 +112,7 @@ def head(t):
 {ld(faq)}
 <!-- Umami. Every page needs its own copy: static builds, no shared include. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
 <link rel="icon" href="/img/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" href="/img/icon-48.png" sizes="48x48">
 <link rel="icon" type="image/png" href="/img/icon-96.png" sizes="96x96">
@@ -317,13 +318,21 @@ import sys as _sys  # noqa: E402
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'circuit-src'))
 from guides import GUIDES as _GUIDES  # noqa: E402
 FIXED += [(f"/arduino-simulator/{g['slug']}/", '2026-12-14', 'monthly', '0.7') for g in _GUIDES]
+# Pictures Google may show for a page in image search: path -> (image, caption).
+IMAGES = {'/arduino-simulator/': ('/img/circuit-app.webp', 'Adem Circuit, a free online Arduino simulator, running a sketch')}
+for _g in _GUIDES:
+    if os.path.exists(os.path.join(ROOT, 'img', 'guides', _g['slug'] + '.webp')):
+        IMAGES[f"/arduino-simulator/{_g['slug']}/"] = (f"/img/guides/{_g['slug']}.webp", f"{_g['short']} wired to an Arduino Uno, running in the simulator")
 urls = FIXED + [(f"/inside/{t['slug']}/", UPDATED, 'monthly', '0.8') for t in TEARDOWNS]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<!-- Written by inside-src/build_teardowns.py. Add hand-built pages to FIXED there. -->',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 for loc, mod, freq, pri in urls:
     sm += ['  <url>', f'    <loc>{SITE}{loc}</loc>', f'    <lastmod>{mod}</lastmod>',
-           f'    <changefreq>{freq}</changefreq>', f'    <priority>{pri}</priority>', '  </url>']
+           f'    <changefreq>{freq}</changefreq>', f'    <priority>{pri}</priority>']
+    if loc in IMAGES:
+        sm += ['    <image:image>', f'      <image:loc>{SITE}{IMAGES[loc][0]}</image:loc>', '    </image:image>']
+    sm.append('  </url>')
 sm.append('</urlset>')
 write(os.path.join(ROOT, 'sitemap.xml'), '\n'.join(sm) + '\n')
 print(f'sitemap.xml  {len(urls)} URLs')

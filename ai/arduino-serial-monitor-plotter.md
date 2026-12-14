@@ -17,6 +17,48 @@ Serial is how an Arduino talks back to you. print text to read it in the Serial 
 - print sends text and stays on the line; println adds a line break. The plotter treats each line as one moment in time.
 - Plotter format: label:value,label:value followed by a line break gives named lines. Plain numbers separated by spaces or commas also work.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| Potentiometer, outer legs | 5V and GND | the range |
+| Potentiometer, middle leg | A0 | the value to plot |
+
+## The code
+
+```cpp
+// Serial Monitor and Plotter. Turn the knob, then open the Plotter tab.
+const int KNOB = A0;
+
+void setup() {
+  Serial.begin(9600);            // the speed; the monitor must use the same
+  Serial.println("Starting");
+}
+
+void loop() {
+  int knob = analogRead(KNOB);
+  int wave = 512 + 400 * sin(millis() / 300.0);
+
+  // One line per reading: label:value pairs separated by commas.
+  Serial.print("knob:");
+  Serial.print(knob);
+  Serial.print(",wave:");
+  Serial.println(wave);
+  delay(30);
+}
+```
+
+## If it does not work
+
+- Garbage characters: the baud rate in the monitor does not match Serial.begin.
+- Plotter shows nothing: each reading needs to end with println, and the line must contain only numbers or label:number pairs.
+- Sketch slows down: at 9600 baud a 20-character line takes about 20 ms to send. Print less often or use 115200.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=fZJRb5swEMe_yumeyIYICW2lEe0h66RqmtZOy9SX0QcDVmbN2JYxySLEd98ZKEVRFh7Avr_vf7870-IB01WITjjJMcWtLRuhNOy4FUzCN62E0xaYKl9D36V2jlsMsRC2aITDtEXDrKsx_dWiKMmlUZp0dzJ82vzF9CYO8YTpOqEvc85SQtt14ZhjtFu9JdFuSEruhqy7WRIemGy4j8Vd9xLiUVg-q370PuwV683aCEWbh8fP2IWYz_SBcJKjtT9gtFB9Ty8T4nF9zfj5_v6a8e3z_1yTa667Lw_XXLfxmSv5YqFLP8Pl8tI1jvcXwc_GKnC_OfxROg_9SoE2fIiNp8CxPMpUoVXtgGrA18enT_ARtvEmU5k6aFFCzV1jggW0mYKxYJTzvVDBB7qgxQZmDyF599pwXm76ZTWiVQ1VaGo-6KziMzdjqbRUQYY7RyMQap_hggC6iUFqPSF4TN8SYTLFpN7_4KwMPLjPGfQjO3DSb1dreA83cQzvoCbgSkgpajJaQhLHUbzou-yxnxQHKehlaCqWHIkiBclyLtP-dwTDhK1pGnRLzPES8hMUuqpYHZ23Qo14wHTo4kzzyoVwhqGHvphDo_HaIJRcslOQxOOAsPsH
+
+
 ## Questions this page answers
 
 ### How do I plot multiple values in the Arduino Serial Plotter?

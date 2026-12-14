@@ -42,6 +42,10 @@ nav .links .navcta{color:var(--fg);border:1px solid #2a2f3a;border-radius:999px;
 .btn.ghost:hover{border-color:var(--muted)}
 .btn:active{transform:scale(.97)}
 .free{color:var(--dim);font-size:14px;margin-top:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;height:auto;justify-content:flex-start;align-items:flex-start}
+.toc a{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--lift);color:var(--muted);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.toc a:hover{background:var(--lift2);color:var(--fg)}
+section[id]{scroll-margin-top:76px}
 
 .shot{display:block;margin-top:32px;border-radius:16px;overflow:hidden;background:#0d0f14;transition:transform 160ms var(--ease)}
 .shot img{display:block;width:100%;height:auto}
@@ -89,5 +93,5 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--fg)}
-@media (hover:none){.btn.primary:hover{background:var(--fg)}.more a:hover{background:var(--lift)}}
+@media (hover:none){.btn.primary:hover{background:var(--fg)}.more a:hover,.toc a:hover{background:var(--lift)}.toc a:hover{color:var(--muted)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.copy:active,.shot:active{transform:none}}

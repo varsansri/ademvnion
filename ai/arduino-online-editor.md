@@ -15,6 +15,41 @@ Write Arduino code in the browser, press Run, and it is compiled with the real A
 - The compiled program then runs on an ATmega328P emulated in your browser, with the Serial Monitor and Serial Plotter built in.
 - Libraries included: Servo, Stepper, Wire, LiquidCrystal, LiquidCrystal I2C, Keypad, DHT sensor library, Adafruit SSD1306 and Adafruit GFX. Projects save in your browser and can be shared as a link.
 
+## The code
+
+```cpp
+// Write code here and press Run (or Ctrl+Enter).
+// Errors are underlined on the line they are on.
+int count = 0;
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Compiled and running");
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(300);
+  digitalWrite(13, LOW);
+  delay(300);
+  count++;
+  Serial.print("blinks: ");
+  Serial.println(count);
+}
+```
+
+## If it does not work
+
+- "expected ';' before…": the line above the marked one is missing a semicolon.
+- "was not declared in this scope": a typo in a name, or a missing #include.
+- A library is missing: only the libraries listed above are installed for now.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=dVJfb5swEP8qp3siCkoJTNNG1YcqrdpJ2zp1rfow-kBiK7Xq2egwySLEd-9hEkLJ-gLYd79_x9W4wXQeolNOS0zxkkSljAVrtDISpFDOEuRGwMr-LZSWhCGuFK0q5TCtscjJlZj-qVEJhlfGct3tCtkf_mH6KQpxh2mc8Dt3jhhQN024x9D8CCFZqpIVO1wSdcAvAxxucl1xaxxHRwotxYCETwfd2OOHuriymvlbKYFN8xziVrHqMcK2ZcoP2foYhTL8PU-wCXE5qHr3-2JbK6wyfiLPvbttPGIcYOIx3z5KV738iDEZMb5DLcacwwQ3P69mY6NMzGMR7ezOzuCJlJPQnuFFkvQ_v-ARlXBfGQh4HRaO9PTaOEmTWWYYck1kqYScuysjJLW7I3iHwL1I8IvEHztft4YhrMwCFT8vIDrPTGY2VgkopauKYAJ1ZgDY7g_2EMyTEO4eH349PkzO2_vfklSuZ0u5Vib4-jmK3l0XxNzaBBkuun0V3j9VhkXXGbbNTS-ore31hForl2uf3ovefru57biF1PkuSA5SJ53f757-2-gjTqcn_tjdkqfyWqbQOTqx75F7r9i8AQ
+
+
 ## Questions this page answers
 
 ### Can I compile Arduino code online for free?

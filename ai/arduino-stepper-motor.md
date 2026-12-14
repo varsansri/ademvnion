@@ -22,6 +22,56 @@ A stepper motor turns in exact steps instead of spinning freely, so you can say 
 - motor.step(n) turns n steps and waits until it is done; a negative number turns the other way. 512 steps is a quarter turn, 90°.
 - setSpeed(rpm) sets turns per minute. The 28BYJ-48 is geared down a lot, so it is slow but strong; above about 15 rpm it starts skipping steps.
 
+## Wiring
+
+| Part | Arduino | Why |
+| --- | --- | --- |
+| IN1 | pin 8 | coil 1 |
+| IN2 | pin 9 | coil 2 |
+| IN3 | pin 10 | coil 3 |
+| IN4 | pin 11 | coil 4 |
+| + (5–12 V) | 5V | motor power; a separate supply on real hardware |
+| − | GND | ground, shared with the Arduino |
+
+## The code
+
+```cpp
+// A 28BYJ-48 stepper on a ULN2003 board: one turn forward, half a turn back.
+#include <Stepper.h>
+
+const int STEPS_PER_TURN = 2048;  // 28BYJ-48, full steps
+
+// Note the pin order: IN1, IN3, IN2, IN4. That is what makes it turn smoothly.
+Stepper motor(STEPS_PER_TURN, 8, 10, 9, 11);
+
+void setup() {
+  motor.setSpeed(12);   // turns per minute; about 15 is the most this motor manages
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println("one turn forward");
+  motor.step(STEPS_PER_TURN);
+  delay(500);
+
+  Serial.println("half a turn back");
+  motor.step(-STEPS_PER_TURN / 2);
+  delay(500);
+}
+```
+
+## If it does not work
+
+- It buzzes but does not turn: the pin order is wrong. In the code it must be IN1, IN3, IN2, IN4 (8, 10, 9, 11 here).
+- It turns, then skips or stalls: too fast. Lower setSpeed to 10–12.
+- The Arduino resets: the motor draws up to 240 mA. Power the ULN2003 from its own 5 V supply and join the grounds.
+- Nothing else runs while it moves: step() waits until it is done. Step one at a time inside loop(), or use the AccelStepper library.
+
+## Try it without the hardware
+
+Open this exact circuit and sketch in the free Adem Circuit simulator (no sign-up): https://ademvnion.com/circuit/#p=hZRta9swEMe_yqG9cZjr-ikhcbZB15WxMUKp08KYS1FspRZ1JCPLzULId98pTrwk5OGNhO_0_93_rLOX5J1Enk001wUjEblRWc2FhEqzsmQKZlJLBZbf__r751XYh4_w-Gvku27QITZJuUprrkm0JCVVuiLRnyXhGWJqITGvFyVrH_6SKHRtsiCRH-BOtVYoWK5W9kazKen9F24ijTjobdR74mebzLliO6XnBkC3nva5JRcY-DHyyMomk50zjcUm3TfJUnKxbui59Tf3L4P9c-DBKXBwGRycA3vuKXJ4mRyeJXunyN1L5Kfb23Pk7tMpcu8S-fvo2zkyph3_AI54ksrMDNX1NdxAO8_bOZcC6Ha0YSKpyiKMMdC1EjCVao4RG3JaTPHcOjih6ZuTiA9cpEWdMfgUNygn_5KIRKRSVBrQAMTju_v45f7u4WX8-DCCz-C7YX8IgEa2NmyY1kWxNlMZMaZGUmP1nAE2BVJlTEWAg2vjEpjFN0vowDinWKaCudln9I1VwHXjsJpJqfNigS7j3c_Z2ndkA9b3XBsGuHmdoTHwLnkGFdN1aXVgmQholA6G4pKxzPL8DrZgejClKljDuag1GwKdyFqD1zW2TAcziW9C5_jU_E1mVNBXVhlqzBSnhTNhr1xYg57rmvKr1kEhZWtgc7RU-E4LYSXk8HoSYsStU-z4oNEmnbGCLqxuU-oo-PCWj4CvDi4Vr_IIHRshq38
+
+
 ## Questions this page answers
 
 ### How many steps per revolution is a 28BYJ-48?

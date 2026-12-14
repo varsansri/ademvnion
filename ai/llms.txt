@@ -1,6 +1,6 @@
 # Ademvnion — AI reference index
 
-> Adem builds Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: Adem Forge for designing robots against real physics, and interactive teardowns of real open-source robots.
+> Adem builds Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: Adem Forge for designing robots against real physics, Adem Circuit, an Arduino simulator with a guide for each common part, and interactive teardowns of real robots.
 
 Updated 2026-12-14. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
 
