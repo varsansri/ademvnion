@@ -138,6 +138,11 @@ class Machine {
     for (let ch = 0; ch < 6; ch++) this.adc.channelValues[ch] = inputs.analog[ch] ?? 0
   }
 
+  readBits(): number {
+    const d = this.cpu.data
+    return d[portDConfig.PIN] | (d[portBConfig.PIN] & 0x3f) << 8 | (d[portCConfig.PIN] & 0x3f) << 14
+  }
+
   report(): FromWorker {
     const now = this.cpu.cycles
     const span = Math.max(1, now - this.windowStart)
@@ -157,7 +162,7 @@ class Machine {
     this.windowStart = now
     const msg: FromWorker = {
       type: 'tick', cycles: now, serial: this.serial, speed: 1,
-      pins: this.pins, duty, pulseUs, freq,
+      pins: this.pins, read: this.readBits(), duty, pulseUs, freq,
       lcd: this.inputs.lcd !== null && this.lcd.changed ? this.lcd.state() : undefined,
     }
     this.serial = ''

@@ -1,7 +1,20 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Toaster } from 'sonner'
 import { useCircuit, type Status } from './store'
 import { Canvas } from './canvas/Canvas'
 import { Palette } from './ui/Palette'
+import { CodeEditor } from './ui/CodeEditor'
+import { PinStrip } from './ui/PinStrip'
+
+// Loaded after first paint: the menu and chart libraries are large and not needed to see the board.
+const ExamplesMenu = lazy(() => import('./ui/ExamplesMenu').then((m) => ({ default: m.ExamplesMenu })))
+const Plotter = lazy(() => import('./ui/Plotter').then((m) => ({ default: m.Plotter })))
+const ExamplesPlaceholder = () => (
+  <button className="text-btn" disabled>
+    Examples
+    <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+  </button>
+)
 
 const STATUS_TEXT: Record<Status, string> = {
   stopped: 'Stopped',
@@ -45,16 +58,20 @@ const typing = (e: KeyboardEvent) => {
 }
 
 export default function App() {
-  const code = useCircuit((s) => s.code)
+  const title = useCircuit((s) => s.title)
+  const [tab, setTab] = useState<'serial' | 'plot'>('serial')
   const status = useCircuit((s) => s.status)
   const seconds = useCircuit((s) => s.seconds)
   const serial = useCircuit((s) => s.serial)
   const log = useCircuit((s) => s.log)
   const canUndo = useCircuit((s) => s.past.length > 0)
   const canRedo = useCircuit((s) => s.future.length > 0)
-  const { setCode, run, stop, clearSerial, undo, redo, removeSelected, select } = useCircuit.getState()
+  const { run, stop, clearSerial, undo, redo, removeSelected, select } = useCircuit.getState()
   const serialRef = useRef<HTMLPreElement>(null)
   const busy = status === 'running' || status === 'compiling'
+
+  // A failed compile shows its message on the Serial tab.
+  useEffect(() => { if (status === 'failed') setTab('serial') }, [status])
 
   useEffect(() => {
     const el = serialRef.current
@@ -89,13 +106,15 @@ export default function App() {
         <Mark />
         <h1 className="product">Adem Circuit</h1>
         <span className="sep" aria-hidden="true" />
-        <span className="project">Arduino Uno</span>
+        <span className="project" data-testid="title">{title}</span>
         <span className={`status status-${status}`} data-testid="status">
           <StatusShape status={status} />
           {STATUS_TEXT[status]}
           {status === 'running' && <span className="num"> {clock(seconds)}</span>}
         </span>
         <span className="grow" />
+        <Suspense fallback={<ExamplesPlaceholder />}><ExamplesMenu /></Suspense>
+        <span className="divider" aria-hidden="true" />
         <div className="tools">
           <button className="icon-btn" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl Z)">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 3 7l3 3M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
@@ -115,22 +134,28 @@ export default function App() {
         <Palette />
 
         <section className="panel canvas" aria-label="Circuit">
-          <Canvas />
+          <div className="board-area"><Canvas /></div>
+          <PinStrip />
         </section>
 
         <section className="panel code" aria-label="Code">
           <div className="panel-head"><span className="tab on">sketch.ino</span></div>
-          <textarea spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} aria-label="Sketch code" />
+          <CodeEditor />
         </section>
 
         <section className="panel serial" aria-label="Serial monitor">
           <div className="panel-head">
-            <span className="tab on">Serial</span>
+            <div role="tablist" className="tabs">
+              <button role="tab" aria-selected={tab === 'serial'} className={`tab${tab === 'serial' ? ' on' : ''}`} onClick={() => setTab('serial')}>Serial</button>
+              <button role="tab" aria-selected={tab === 'plot'} className={`tab${tab === 'plot' ? ' on' : ''}`} onClick={() => setTab('plot')} data-testid="plot-tab">Plotter</button>
+            </div>
             <span className="grow" />
-            <button className="ghost" onClick={clearSerial}>Clear</button>
+            {tab === 'serial' && <button className="ghost" onClick={clearSerial}>Clear</button>}
           </div>
           {status === 'failed' ? (
             <pre className="log failed" data-testid="log">{log}</pre>
+          ) : tab === 'plot' ? (
+            <Suspense fallback={<div className="plot-empty">Loading the plotter…</div>}><Plotter /></Suspense>
           ) : (
             <pre className="log" ref={serialRef} data-testid="serial">
               {serial || <span className="empty">Press Run. Anything the sketch prints shows here.</span>}
@@ -138,6 +163,12 @@ export default function App() {
           )}
         </section>
       </main>
+      <Toaster
+        theme="dark"
+        position="top-center"
+        offset={56}
+        toastOptions={{ className: 'toast', duration: 6000 }}
+      />
     </div>
   )
 }

@@ -37,6 +37,8 @@ export type LcdState = {
 export type PinStats = {
   /** bit n = pin n is HIGH right now */
   pins: number
+  /** bit n = pin n reads HIGH (inputs included), from the PIN registers */
+  read: number
   /** share of time each pin was HIGH during the last report (0-1) */
   duty: number[]
   /** last HIGH pulse width per pin, microseconds (servo signal) */

@@ -3,37 +3,35 @@ import { BLINK_CIRCUIT, type Circuit, type Part, type PartType, type PinRef, typ
 import { PART } from './circuit/parts'
 import { buildNets, inputsFor, type Nets } from './circuit/nets'
 import { compileSketch } from './sim/compile'
+import { BLINK_CODE } from './circuit/examples'
+import { feedPlot, resetPlot } from './sim/plot'
 import { silenceAll, unlockAudio } from './sim/audio'
 import { CLOCK_HZ, type FromWorker, type LcdState, type PinStats, type ToWorker } from './sim/protocol'
 import SimWorker from './sim/worker?worker'
 
 export type Status = 'stopped' | 'compiling' | 'running' | 'failed'
 export type Selection = { kind: 'part' | 'wire'; id: string } | null
+export type Diagnostic = { line: number; col: number; severity: 'error' | 'warning'; message: string }
+
+/** "sketch.ino:5:3: error: expected ';'" -> line 5, column 3. */
+export function parseDiagnostics(log: string): Diagnostic[] {
+  const out: Diagnostic[] = []
+  for (const m of log.matchAll(/^sketch\.ino:(\d+):(\d+): (error|warning): (.*)$/gm)) {
+    out.push({ line: Number(m[1]), col: Number(m[2]), severity: m[3] as 'error' | 'warning', message: m[4] })
+  }
+  return out
+}
 
 const SERIAL_MAX = 20_000
 const SAVE_KEY = 'adem-circuit:v1'
 const HISTORY_MAX = 100
 
-export const BLINK = `// Blink: the LED on pin 13 turns on for half a second, then off.
-void setup() {
-  pinMode(13, OUTPUT);
-  Serial.begin(9600);
-  Serial.println("Hello from Adem Circuit");
-}
-
-void loop() {
-  digitalWrite(13, HIGH);
-  Serial.println("on");
-  delay(500);
-  digitalWrite(13, LOW);
-  Serial.println("off");
-  delay(500);
-}
-`
+export const BLINK = BLINK_CODE
 
 type State = {
   circuit: Circuit
   code: string
+  title: string
   selection: Selection
   past: Circuit[]
   future: Circuit[]
@@ -42,6 +40,7 @@ type State = {
   seconds: number
   serial: string
   log: string
+  errors: Diagnostic[]
   stats: PinStats | null
   lcd: LcdState | null
   pressed: Record<string, boolean>
@@ -59,7 +58,7 @@ type State = {
   removeSelected: () => void
   undo: () => void
   redo: () => void
-  loadProject: (circuit: Circuit, code: string) => void
+  loadProject: (circuit: Circuit, code: string, title?: string) => void
 
   run: () => Promise<void>
   stop: () => void
@@ -71,7 +70,7 @@ let worker: Worker | null = null
 let abort: AbortController | null = null
 const send = (msg: ToWorker) => worker?.postMessage(msg)
 
-function loadSaved(): { circuit: Circuit; code: string } | null {
+function loadSaved(): { circuit: Circuit; code: string; title?: string } | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY)
     if (!raw) return null
@@ -93,6 +92,7 @@ function nextId(parts: Part[], type: PartType) {
 export const useCircuit = create<State>((set, get) => ({
   circuit: saved?.circuit ?? BLINK_CIRCUIT,
   code: saved?.code ?? BLINK,
+  title: saved?.title ?? 'Blink an LED',
   selection: null,
   past: [],
   future: [],
@@ -101,6 +101,7 @@ export const useCircuit = create<State>((set, get) => ({
   seconds: 0,
   serial: '',
   log: '',
+  errors: [],
   stats: null,
   lcd: null,
   pressed: {},
@@ -177,32 +178,36 @@ export const useCircuit = create<State>((set, get) => ({
     set({ circuit: future[0], future: future.slice(1), past: [...past, circuit], selection: null })
   },
 
-  loadProject: (circuit, code) => {
+  loadProject: (circuit, code, title) => {
     get().stop()
     get().checkpoint()
-    set((s) => ({ circuit, code, selection: null, serial: '', log: '', fitToken: s.fitToken + 1 }))
+    resetPlot()
+    set((s) => ({ circuit, code, title: title ?? s.title, selection: null, serial: '', log: '', errors: [], status: 'stopped', fitToken: s.fitToken + 1 }))
   },
 
   run: async () => {
     get().stop()
     unlockAudio()
     abort = new AbortController()
-    set({ status: 'compiling', log: '', serial: '', stats: null, lcd: null, seconds: 0 })
+    resetPlot()
+    set({ status: 'compiling', log: '', errors: [], serial: '', stats: null, lcd: null, seconds: 0 })
     const result = await compileSketch(get().code, abort.signal)
     if (abort.signal.aborted) return
     if (!result.ok) {
-      set({ status: 'failed', log: result.log || result.error || 'Compile failed' })
+      const log = result.log || result.error || 'Compile failed'
+      set({ status: 'failed', log, errors: parseDiagnostics(log) })
       return
     }
-    set({ log: result.log })
+    set({ log: result.log, errors: parseDiagnostics(result.log) })
     worker = new SimWorker()
     worker.onmessage = (e: MessageEvent<FromWorker>) => {
       const msg = e.data
       if (msg.type === 'started') set({ status: 'running' })
       else if (msg.type === 'tick') {
+        if (msg.serial) feedPlot(msg.serial)
         set((s) => ({
           seconds: msg.cycles / CLOCK_HZ,
-          stats: { pins: msg.pins, duty: msg.duty, pulseUs: msg.pulseUs, freq: msg.freq },
+          stats: { pins: msg.pins, read: msg.read, duty: msg.duty, pulseUs: msg.pulseUs, freq: msg.freq },
           serial: msg.serial ? (s.serial + msg.serial).slice(-SERIAL_MAX) : s.serial,
           lcd: msg.lcd ?? s.lcd,
         }))
@@ -247,10 +252,10 @@ useCircuit.subscribe((s, prev) => {
 // Keep the project in this browser between visits.
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 useCircuit.subscribe((s, prev) => {
-  if (s.circuit === prev.circuit && s.code === prev.code) return
+  if (s.circuit === prev.circuit && s.code === prev.code && s.title === prev.title) return
   if (saveTimer) clearTimeout(saveTimer)
   saveTimer = setTimeout(() => {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ circuit: s.circuit, code: s.code })) } catch { /* storage full or off */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ circuit: s.circuit, code: s.code, title: s.title })) } catch { /* storage full or off */ }
   }, 400)
 })
 
