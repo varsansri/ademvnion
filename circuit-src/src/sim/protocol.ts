@@ -1,18 +1,53 @@
 // Messages between the page and the simulator worker.
 
-/** Uno pin numbering: D0-D7 = PORTD, D8-D13 = PORTB0-5, A0-A5 (D14-D19) = PORTC0-5. */
+/** Uno pin numbering: D0-D7 = PORTD, D8-D13 = PORTB0-5, A0-A5 (14-19) = PORTC0-5. */
 export type PortName = 'B' | 'C' | 'D'
+export const PIN_COUNT = 20
+
+/** What the circuit does to an Arduino pin from outside. */
+export type Level = 'high' | 'low' | 'float'
+
+export type Sonar = { trig: number; echo: number; cm: number }
+
+export type Inputs = {
+  /** pin -> level; pins not listed float */
+  levels: Record<number, Level>
+  /** analog channel 0-5 -> volts */
+  analog: Record<number, number>
+  sonars: Sonar[]
+  /** I2C address of the LCD, or null when none is wired */
+  lcd: number | null
+}
 
 export type ToWorker =
-  | { type: 'start'; hex: string }
+  | { type: 'start'; hex: string; inputs: Inputs }
   | { type: 'stop' }
-  | { type: 'input'; pin: number; high: boolean }
+  | { type: 'inputs'; inputs: Inputs }
 
-export type PinChange = { cycle: number; pin: number; high: boolean }
+export type LcdState = {
+  chars: number[] // 32: row 0 then row 1
+  backlight: boolean
+  display: boolean
+  cursor: boolean
+  blink: boolean
+  cx: number
+  cy: number
+}
+
+export type PinStats = {
+  /** bit n = pin n is HIGH right now */
+  pins: number
+  /** share of time each pin was HIGH during the last report (0-1) */
+  duty: number[]
+  /** last HIGH pulse width per pin, microseconds (servo signal) */
+  pulseUs: number[]
+  /** rising edges per second per pin (tone frequency) */
+  freq: number[]
+}
 
 export type FromWorker =
   | { type: 'started' }
-  | { type: 'tick'; cycles: number; pins: number; changes: PinChange[]; serial: string; speed: number }
+  | ({ type: 'tick'; cycles: number; serial: string; speed: number; lcd?: LcdState } & PinStats)
   | { type: 'stopped' }
   | { type: 'error'; message: string }
 
@@ -23,3 +58,5 @@ export function pinToPort(pin: number): { port: PortName; bit: number } {
   if (pin < 14) return { port: 'B', bit: pin - 8 }
   return { port: 'C', bit: pin - 14 }
 }
+
+export const NO_INPUTS: Inputs = { levels: {}, analog: {}, sonars: [], lcd: null }

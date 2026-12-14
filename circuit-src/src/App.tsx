@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useCircuit, type Status } from './store'
+import { Canvas } from './canvas/Canvas'
+import { Palette } from './ui/Palette'
 
 const STATUS_TEXT: Record<Status, string> = {
   stopped: 'Stopped',
@@ -14,8 +16,20 @@ function clock(seconds: number) {
   return `${m}:${s.toFixed(1).padStart(4, '0')}`
 }
 
+/** Status told apart by shape: hollow square stopped, filled square running, open ring compiling, cross failed. */
+function StatusShape({ status }: { status: Status }) {
+  return (
+    <svg className="status-shape" viewBox="0 0 10 10" aria-hidden="true">
+      {status === 'stopped' && <rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" />}
+      {status === 'running' && <rect x="1" y="1" width="8" height="8" fill="currentColor" />}
+      {status === 'compiling' && <path d="M5 1a4 4 0 1 1-4 4" fill="none" stroke="currentColor" strokeWidth="1.3" />}
+      {status === 'failed' && <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" strokeWidth="1.3" />}
+    </svg>
+  )
+}
+
 function Mark() {
-  // The Adem mark for Circuit: a chip outline with one pin lit.
+  // The Adem Circuit mark: a chip outline with one pin lit.
   return (
     <svg className="mark" viewBox="0 0 20 20" aria-hidden="true">
       <rect x="4.5" y="4.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" />
@@ -25,10 +39,21 @@ function Mark() {
   )
 }
 
+const typing = (e: KeyboardEvent) => {
+  const t = e.target as HTMLElement | null
+  return !!t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.isContentEditable)
+}
+
 export default function App() {
-  const { code, status, pins, seconds, serial, log, setCode, run, stop, clearSerial } = useCircuit()
+  const code = useCircuit((s) => s.code)
+  const status = useCircuit((s) => s.status)
+  const seconds = useCircuit((s) => s.seconds)
+  const serial = useCircuit((s) => s.serial)
+  const log = useCircuit((s) => s.log)
+  const canUndo = useCircuit((s) => s.past.length > 0)
+  const canRedo = useCircuit((s) => s.future.length > 0)
+  const { setCode, run, stop, clearSerial, undo, redo, removeSelected, select } = useCircuit.getState()
   const serialRef = useRef<HTMLPreElement>(null)
-  const pin13 = ((pins >> 13) & 1) === 1
   const busy = status === 'running' || status === 'compiling'
 
   useEffect(() => {
@@ -38,15 +63,22 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      const mod = e.ctrlKey || e.metaKey
+      if (mod && e.key === 'Enter') {
         e.preventDefault()
         if (busy) stop()
         else run()
+        return
       }
+      if (typing(e)) return
+      if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo() }
+      else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo() }
+      else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeSelected() }
+      else if (e.key === 'Escape') select(null)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [busy, run, stop])
+  }, [busy, run, stop, undo, redo, removeSelected, select])
 
   return (
     <div className="app">
@@ -55,15 +87,24 @@ export default function App() {
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
         </a>
         <Mark />
-        <span className="product">Adem Circuit</span>
+        <h1 className="product">Adem Circuit</h1>
         <span className="sep" aria-hidden="true" />
-        <span className="project">Blink</span>
+        <span className="project">Arduino Uno</span>
         <span className={`status status-${status}`} data-testid="status">
-          <i aria-hidden="true" />
+          <StatusShape status={status} />
           {STATUS_TEXT[status]}
           {status === 'running' && <span className="num"> {clock(seconds)}</span>}
         </span>
         <span className="grow" />
+        <div className="tools">
+          <button className="icon-btn" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl Z)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 3 7l3 3M3 7h6.5a3.5 3.5 0 0 1 0 7H8" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
+          </button>
+          <button className="icon-btn" onClick={redo} disabled={!canRedo} aria-label="Redo" title="Redo (Ctrl Shift Z)">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4 3 3-3 3M13 7H6.5a3.5 3.5 0 0 0 0 7H8" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
+          </button>
+        </div>
+        <span className="divider" aria-hidden="true" />
         <span className="hint">Ctrl Enter</span>
         <button className="primary" data-testid="run" onClick={() => (busy ? stop() : run())}>
           {busy ? 'Stop' : 'Run'}
@@ -71,23 +112,15 @@ export default function App() {
       </header>
 
       <main className="body">
-        <section className="panel code" aria-label="Code">
-          <div className="panel-head"><span className="tab on">sketch.ino</span></div>
-          <textarea
-            spellCheck={false}
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            aria-label="Sketch code"
-          />
-        </section>
+        <Palette />
 
         <section className="panel canvas" aria-label="Circuit">
-          <div className="board">
-            <wokwi-arduino-uno led13={pin13} ledPower={status === 'running'} />
-            <div className="part">
-              <wokwi-led color="red" value={pin13} label="13" data-testid="led13" data-on={pin13 ? '1' : '0'} />
-            </div>
-          </div>
+          <Canvas />
+        </section>
+
+        <section className="panel code" aria-label="Code">
+          <div className="panel-head"><span className="tab on">sketch.ino</span></div>
+          <textarea spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)} aria-label="Sketch code" />
         </section>
 
         <section className="panel serial" aria-label="Serial monitor">
