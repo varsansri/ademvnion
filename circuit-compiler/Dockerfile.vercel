@@ -1,0 +1,30 @@
+# Adem Circuit compile service: arduino-cli + the Arduino AVR core (Uno) + common libraries.
+FROM node:24-bookworm-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_64bit.tar.gz \
+  | tar -xz -C /usr/local/bin arduino-cli
+
+ENV ARDUINO_DIRECTORIES_DATA=/opt/arduino/data \
+    ARDUINO_DIRECTORIES_DOWNLOADS=/opt/arduino/staging \
+    ARDUINO_DIRECTORIES_USER=/opt/arduino/user \
+    ARDUINO_BUILD_CACHE_PATH=/opt/arduino/cache \
+    ARDUINO_UPDATER_ENABLE_NOTIFICATION=false
+
+RUN arduino-cli core update-index \
+ && arduino-cli core install arduino:avr \
+ && arduino-cli lib install Servo LiquidCrystal "LiquidCrystal I2C" Stepper \
+ && rm -rf /opt/arduino/staging \
+ && arduino-cli version
+
+WORKDIR /app
+COPY server.mjs .
+# Compile Blink once so the core is already built in the cache.
+RUN node server.mjs --warm && chmod -R a+rwX /opt/arduino
+
+ENV PORT=80
+EXPOSE 80
+CMD ["node", "server.mjs"]

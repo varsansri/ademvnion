@@ -1,3 +1,5 @@
 node_modules/
 forge/node_modules/
 .DS_Store
+circuit-src/node_modules/
+circuit-compiler/.vercel/

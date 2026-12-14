@@ -5,3 +5,5 @@ inside-src/
 .assetsignore
 # No blanket *.md rule: every tracked .md is an /ai/ reference meant to be
 # fetched by AI crawlers. Keep notes out of this repo instead.
+circuit-compiler/
+circuit-src/
