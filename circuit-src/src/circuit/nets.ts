@@ -98,6 +98,21 @@ function arduinoPin(n: Nets, id: number | undefined): number | null {
   return n.nets[id].arduino[0] ?? null
 }
 
+/** Analog pins (14-19) held at a voltage by a potentiometer: pin -> volts. */
+export function analogSources(circuit: Circuit, n: Nets): Record<number, number> {
+  const out: Record<number, number> = {}
+  for (const part of circuit.parts) {
+    if (part.type !== 'pot') continue
+    const lo = driveOf(n, netFor(n, part, 'GND'), null)
+    const hi = driveOf(n, netFor(n, part, 'VCC'), null)
+    const pin = arduinoPin(n, netFor(n, part, 'SIG'))
+    if (lo === null || hi === null || pin === null || pin < 14) continue
+    const value = Number(part.attrs.value ?? 0) / 1023
+    out[pin] = 5 * (lo + (hi - lo) * value)
+  }
+  return out
+}
+
 export function inputsFor(circuit: Circuit, n: Nets): Inputs {
   const levels: Record<number, Level> = {}
   for (const net of n.nets) {
@@ -117,15 +132,7 @@ export function inputsFor(circuit: Circuit, n: Nets): Inputs {
 
   const analog: Record<number, number> = {}
   for (let ch = 0; ch < 6; ch++) analog[ch] = levels[14 + ch] === 'high' ? 5 : 0
-  for (const part of circuit.parts) {
-    if (part.type !== 'pot') continue
-    const lo = driveOf(n, netFor(n, part, 'GND'), null)
-    const hi = driveOf(n, netFor(n, part, 'VCC'), null)
-    const pin = arduinoPin(n, netFor(n, part, 'SIG'))
-    if (lo === null || hi === null || pin === null || pin < 14) continue
-    const value = Number(part.attrs.value ?? 0) / 1023
-    analog[pin - 14] = 5 * (lo + (hi - lo) * value)
-  }
+  for (const [pin, volts] of Object.entries(analogSources(circuit, n))) analog[Number(pin) - 14] = volts
 
   const sonars: Inputs['sonars'] = []
   let lcd: number | null = null

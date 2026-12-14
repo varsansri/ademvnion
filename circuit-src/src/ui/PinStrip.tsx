@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { unoPinNumber } from '../circuit/parts'
-import { useCircuit } from '../store'
+import { currentNets, useCircuit } from '../store'
+import { analogSources } from '../circuit/nets'
 
 const SAMPLES = 240 // ~7 s at one sample per report
 const ROW = 16
@@ -25,6 +26,11 @@ export function PinStrip() {
     }
     return [...set].sort((a, b) => a - b)
   }, [circuit.wires])
+
+  // Pins a knob holds at a voltage: shown as the number analogRead would return, not HIGH/LOW.
+  const analog = useMemo(() => analogSources(circuit, currentNets()), [circuit])
+  const analogRef = useRef(analog)
+  analogRef.current = analog
 
   const canvas = useRef<HTMLCanvasElement>(null)
   const values = useRef<HTMLDivElement>(null)
@@ -75,6 +81,14 @@ export function PinStrip() {
       const labels: string[] = []
       for (const pin of pins) {
         // A pin that pulses fast (PWM, servo, tone) shows its duty; any other shows its level now.
+        const volts = analogRef.current[pin]
+        if (volts !== undefined) {
+          const v = Math.min(1, Math.max(0, volts / 5))
+          const hist = history.current.get(pin)
+          if (hist) { hist.push(v); if (hist.length > SAMPLES) hist.shift() }
+          labels.push(String(Math.round(v * 1023)))
+          continue
+        }
         const pulsing = freq[pin] > 40 && duty[pin] > 0.001 && duty[pin] < 0.999
         const v = pulsing ? duty[pin] : ((high | read) >> pin) & 1
         const hist = history.current.get(pin)

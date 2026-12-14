@@ -15,6 +15,20 @@ Updated 2026-12-14. Each reference below is a plain-text twin of a canonical HTM
 - [What's inside the Unitree G1 humanoid](https://ademvnion.com/inside/unitree-g1/) — reference: https://ademvnion.com/ai/unitree-g1.md
 - [What's inside the Unitree Go1 robot dog](https://ademvnion.com/inside/unitree-go1/) — reference: https://ademvnion.com/ai/unitree-go1.md
 - [Inside real robots — interactive teardowns](https://ademvnion.com/inside/) — reference: https://ademvnion.com/ai/inside.md
+- [Arduino ultrasonic sensor (HC-SR04) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/ultrasonic-sensor/) — reference: https://ademvnion.com/ai/arduino-ultrasonic-sensor.md
+- [Arduino push button — Adem Circuit guide](https://ademvnion.com/arduino-simulator/push-button/) — reference: https://ademvnion.com/ai/arduino-push-button.md
+- [Arduino potentiometer and analogRead() — Adem Circuit guide](https://ademvnion.com/arduino-simulator/potentiometer/) — reference: https://ademvnion.com/ai/arduino-potentiometer.md
+- [Arduino PWM and analogWrite() — Adem Circuit guide](https://ademvnion.com/arduino-simulator/pwm/) — reference: https://ademvnion.com/ai/arduino-pwm.md
+- [Arduino buzzer and tone() — Adem Circuit guide](https://ademvnion.com/arduino-simulator/buzzer/) — reference: https://ademvnion.com/ai/arduino-buzzer.md
+- [Arduino servo motor — Adem Circuit guide](https://ademvnion.com/arduino-simulator/servo-motor/) — reference: https://ademvnion.com/ai/arduino-servo-motor.md
+- [Arduino Serial Monitor and Serial Plotter — Adem Circuit guide](https://ademvnion.com/arduino-simulator/serial-monitor-plotter/) — reference: https://ademvnion.com/ai/arduino-serial-monitor-plotter.md
+- [Arduino millis() instead of delay() — Adem Circuit guide](https://ademvnion.com/arduino-simulator/millis/) — reference: https://ademvnion.com/ai/arduino-millis.md
+- [Arduino blink: your first sketch — Adem Circuit guide](https://ademvnion.com/arduino-simulator/blink/) — reference: https://ademvnion.com/ai/arduino-blink.md
+- [Arduino DC motor with an L298N driver — Adem Circuit guide](https://ademvnion.com/arduino-simulator/dc-motor-l298n/) — reference: https://ademvnion.com/ai/arduino-dc-motor-l298n.md
+- [Arduino 16×2 LCD with I2C — Adem Circuit guide](https://ademvnion.com/arduino-simulator/lcd-i2c/) — reference: https://ademvnion.com/ai/arduino-lcd-i2c.md
+- [Arduino RGB LED — Adem Circuit guide](https://ademvnion.com/arduino-simulator/rgb-led/) — reference: https://ademvnion.com/ai/arduino-rgb-led.md
+- [Arduino traffic light — Adem Circuit guide](https://ademvnion.com/arduino-simulator/traffic-light/) — reference: https://ademvnion.com/ai/arduino-traffic-light.md
+- [Arduino online editor and compiler — Adem Circuit guide](https://ademvnion.com/arduino-simulator/online-editor/) — reference: https://ademvnion.com/ai/arduino-online-editor.md
 - [Ademvnion — wearable human enhancement](https://ademvnion.com/) — reference: https://ademvnion.com/ai/home.md
 
 ## Supporting files

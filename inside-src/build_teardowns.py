@@ -312,6 +312,11 @@ FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly',
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
          ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
          ('/inside/so-arm101/', '2026-09-22', 'monthly', '0.7')]
+# The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'circuit-src'))
+from guides import GUIDES as _GUIDES  # noqa: E402
+FIXED += [(f"/arduino-simulator/{g['slug']}/", '2026-12-14', 'monthly', '0.7') for g in _GUIDES]
 urls = FIXED + [(f"/inside/{t['slug']}/", UPDATED, 'monthly', '0.8') for t in TEARDOWNS]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<!-- Written by inside-src/build_teardowns.py. Add hand-built pages to FIXED there. -->',

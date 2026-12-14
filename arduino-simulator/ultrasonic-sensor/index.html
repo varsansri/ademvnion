@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Ultrasonic Sensor (HC-SR04): Wiring, Code and a Free Simulator</title>
+<meta name="description" content="How to wire an HC-SR04 ultrasonic distance sensor to an Arduino, the code that reads it in centimetres, and a free simulator to run it in your browser.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/ultrasonic-sensor/">
+<meta property="og:title" content="Arduino Ultrasonic Sensor (HC-SR04): Wiring, Code and a Free Simulator">
+<meta property="og:description" content="How to wire an HC-SR04 ultrasonic distance sensor to an Arduino, the code that reads it in centimetres, and a free simulator to run it in your browser.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/ultrasonic-sensor/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/ultrasonic-sensor.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Ultrasonic Sensor (HC-SR04): Wiring, Code and a Free Simulator">
+<meta name="twitter:description" content="How to wire an HC-SR04 ultrasonic distance sensor to an Arduino, the code that reads it in centimetres, and a free simulator to run it in your browser.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/ultrasonic-sensor.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino ultrasonic sensor (HC-SR04)","description":"How to wire an HC-SR04 ultrasonic distance sensor to an Arduino, the code that reads it in centimetres, and a free simulator to run it in your browser.","url":"https://ademvnion.com/arduino-simulator/ultrasonic-sensor/","image":"https://ademvnion.com/img/guides/ultrasonic-sensor.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Ultrasonic sensor HC-SR04","item":"https://ademvnion.com/arduino-simulator/ultrasonic-sensor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert the HC-SR04 echo time to centimetres?","acceptedAnswer":{"@type":"Answer","text":"Divide the echo time in microseconds by 58. Sound travels about 1 cm every 29 µs and the echo covers the distance twice, there and back, so 29 × 2 = 58. For inches, divide by 148."}},{"@type":"Question","name":"What is the range of the HC-SR04?","acceptedAnswer":{"@type":"Answer","text":"About 2 cm to 4 m. Closer than 2 cm the echo returns before the sensor is ready to listen; past 4 m it is too faint. Hard, flat surfaces facing the sensor give the steadiest readings."}},{"@type":"Question","name":"Can I test an ultrasonic sensor sketch without the sensor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adem Circuit simulates the HC-SR04 in the browser: you set the distance with a slider and your code reads it through pulseIn() exactly as it would on a real Uno. It is free and needs no sign-up."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Ultrasonic sensor HC-SR04</span></p>
+<div class="top">
+<h1>Arduino ultrasonic sensor (HC-SR04)</h1>
+<p class="lede">The HC-SR04 measures distance with sound: it sends a click you cannot hear and times the echo. Wire four pins, send a 10 µs pulse, read the echo time, divide by 58 and you have centimetres.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=fZNtb9owEMe_yslvFrQMwmPXVLyo2FSQ1lL18cWoJuMYZjWxI9uBIpTvvnMS0mwd8ALwXf4_3__usicbEnZ9YoWNOQnJpY4yIRVksdXUKCkYGC6N0uBNJ1_u74JBi_iECc0yYUm4JynV1pDw556ICPWZVJi3u5TXhzcSDgKf7EjY6-MvtVajYJ_nfqXBa6juvsuKcyns90rloCEkLCHh2TDPX3yyFZo3bt86Cj2U1USnQuLxaTIhuU-WjSfKGsv08MllUyVkYemlrnDbO829uvl2iovpdu8Yun8a_XA3uzrFPjvGHZzmfp9M56e4o3-4SCZMRW4-nQ5UuwCRMJZKxqslacM85RLsbw63sbKWa7B06buAhERtuPu3kAh4F8YiwsdEqSoxnwykVPK4vZBMSWMxa8E1AsZwdtEMOhcYHGFwITdKREiwWeq1YL-QAGjlGmv2nNaH-ePD7eND66KZcQAfZjd14p5rQeP2kq-F9M5HQeDCeY2PlarpaOMSugEkgmllOFYVQZrFhoOSZbnoEd8OPHJIODWZ5gmXtu3EkVgLS-NnLeyhvh_z57KGiMd0d_1ONV6vSnwUTWdX02OqbnBUVt1V2SjaiMXuTMGDFb7v1KBZuXa_xWRUhvasUq_4BWsFKrNAMbSk7LVwVDwdZZpagf7HZStmsmqx4_rQDwLX0eLStcB9yFKgK7cnfeyjqTEsQYBXwz5D77wFHRh-Relfn44LQoYLgwyW-KBdnTwqrYlVAzIeQ1BNrh5zqnGLYuktiLOjVqCpXPMFKfuWA3fT_I8EBYcN_sWS8CD4wGVJRaoHhEM5rBTJ_wA">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=fZNtb9owEMe_yslvFrQMwmPXVLyo2FSQ1lL18cWoJuMYZjWxI9uBIpTvvnMS0mwd8ALwXf4_3__usicbEnZ9YoWNOQnJpY4yIRVksdXUKCkYGC6N0uBNJ1_u74JBi_iECc0yYUm4JynV1pDw556ICPWZVJi3u5TXhzcSDgKf7EjY6-MvtVajYJ_nfqXBa6juvsuKcyns90rloCEkLCHh2TDPX3yyFZo3bt86Cj2U1USnQuLxaTIhuU-WjSfKGsv08MllUyVkYemlrnDbO829uvl2iovpdu8Yun8a_XA3uzrFPjvGHZzmfp9M56e4o3-4SCZMRW4-nQ5UuwCRMJZKxqslacM85RLsbw63sbKWa7B06buAhERtuPu3kAh4F8YiwsdEqSoxnwykVPK4vZBMSWMxa8E1AsZwdtEMOhcYHGFwITdKREiwWeq1YL-QAGjlGmv2nNaH-ePD7eND66KZcQAfZjd14p5rQeP2kq-F9M5HQeDCeY2PlarpaOMSugEkgmllOFYVQZrFhoOSZbnoEd8OPHJIODWZ5gmXtu3EkVgLS-NnLeyhvh_z57KGiMd0d_1ONV6vSnwUTWdX02OqbnBUVt1V2SjaiMXuTMGDFb7v1KBZuXa_xWRUhvasUq_4BWsFKrNAMbSk7LVwVDwdZZpagf7HZStmsmqx4_rQDwLX0eLStcB9yFKgK7cnfeyjqTEsQYBXwz5D77wFHRh-Relfn44LQoYLgwyW-KBdnTwqrYlVAzIeQ1BNrh5zqnGLYuktiLOjVqCpXPMFKfuWA3fT_I8EBYcN_sWS8CD4wGVJRaoHhEM5rBTJ_wA" aria-label="Run this circuit in the simulator"><img src="/img/guides/ultrasonic-sensor.webp" width="1200" height="675" loading="eager" alt="Ultrasonic sensor HC-SR04 wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>HC-SR04 ultrasonic sensor</span><span>4 jumper wires</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>VCC</td><td class="pin">5V</td><td class="why">power</td></tr><tr><td>GND</td><td class="pin">GND</td><td class="why">ground</td></tr><tr><td>TRIG</td><td class="pin">pin 7</td><td class="why">the Arduino starts a measurement here</td></tr><tr><td>ECHO</td><td class="pin">pin 6</td><td class="why">the sensor answers here with a pulse as long as the echo took</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// HC-SR04 distance sensor. Open the Plotter tab, then move the</span>
+<span class="c">// distance slider in the sensor&#x27;s panel.</span>
+const int TRIG = 7;
+const int ECHO = 6;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  <span class="c">// A 10 microsecond pulse on TRIG starts one measurement.</span>
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  <span class="c">// ECHO stays HIGH for as long as the sound took to go out and back.</span>
+  long duration = pulseIn(ECHO, HIGH, 30000);  <span class="c">// give up after 30 ms</span>
+  long cm = (duration + 29) / 58;               <span class="c">// 58 us per cm, rounded</span>
+
+  if (duration == 0) {
+    Serial.println(&quot;out of range&quot;);
+  } else {
+    Serial.print(&quot;distance_cm:&quot;);
+    Serial.println(cm);
+  }
+  delay(100);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=fZNtb9owEMe_yslvFrQMwmPXVLyo2FSQ1lL18cWoJuMYZjWxI9uBIpTvvnMS0mwd8ALwXf4_3__usicbEnZ9YoWNOQnJpY4yIRVksdXUKCkYGC6N0uBNJ1_u74JBi_iECc0yYUm4JynV1pDw556ICPWZVJi3u5TXhzcSDgKf7EjY6-MvtVajYJ_nfqXBa6juvsuKcyns90rloCEkLCHh2TDPX3yyFZo3bt86Cj2U1USnQuLxaTIhuU-WjSfKGsv08MllUyVkYemlrnDbO829uvl2iovpdu8Yun8a_XA3uzrFPjvGHZzmfp9M56e4o3-4SCZMRW4-nQ5UuwCRMJZKxqslacM85RLsbw63sbKWa7B06buAhERtuPu3kAh4F8YiwsdEqSoxnwykVPK4vZBMSWMxa8E1AsZwdtEMOhcYHGFwITdKREiwWeq1YL-QAGjlGmv2nNaH-ePD7eND66KZcQAfZjd14p5rQeP2kq-F9M5HQeDCeY2PlarpaOMSugEkgmllOFYVQZrFhoOSZbnoEd8OPHJIODWZ5gmXtu3EkVgLS-NnLeyhvh_z57KGiMd0d_1ONV6vSnwUTWdX02OqbnBUVt1V2SjaiMXuTMGDFb7v1KBZuXa_xWRUhvasUq_4BWsFKrNAMbSk7LVwVDwdZZpagf7HZStmsmqx4_rQDwLX0eLStcB9yFKgK7cnfeyjqTEsQYBXwz5D77wFHRh-Relfn44LQoYLgwyW-KBdnTwqrYlVAzIeQ1BNrh5zqnGLYuktiLOjVqCpXPMFKfuWA3fT_I8EBYcN_sWS8CD4wGVJRaoHhEM5rBTJ_wA">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li><code>pulseIn(ECHO, HIGH, 30000)</code> waits for the echo pin to go HIGH and returns how many microseconds it stayed HIGH. That is the round trip of the sound.</li><li>Sound covers about 1 cm in 29 µs, and the pulse covers the distance twice (there and back), so microseconds ÷ 58 = centimetres. Divide by 148 for inches.</li><li>The 30000 at the end is a timeout: with nothing in range, <code>pulseIn</code> returns 0 after 30 ms instead of waiting a full second.</li><li>Printing <code>distance_cm:42</code> (a label, a colon, the number) is what lets the Serial Plotter draw it as a named line.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Drag the distance slider below 20 cm and watch the plot drop.</li><li>Add a buzzer on pin 8 and call <code>tone(8, 880, 50)</code> when <code>cm &lt; 30</code>: that is a parking sensor. The <a href="/circuit/#ex=obstacle-alarm">obstacle alarm example</a> does exactly this.</li><li>Show the reading on a screen with the <a href="/arduino-simulator/lcd-i2c/">LCD I2C guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Always 0:</strong> TRIG and ECHO are swapped, or the object is further than about 4 m.</li><li><strong>Numbers jump around:</strong> soft or angled surfaces scatter the sound. Take three readings and use the middle one.</li><li><strong>Readings freeze the rest of the sketch:</strong> lower the timeout in <code>pulseIn</code>; the default waits up to one second.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I convert the HC-SR04 echo time to centimetres?</summary><p>Divide the echo time in microseconds by 58. Sound travels about 1 cm every 29 µs and the echo covers the distance twice, there and back, so 29 × 2 = 58. For inches, divide by 148.</p></details><details><summary>What is the range of the HC-SR04?</summary><p>About 2 cm to 4 m. Closer than 2 cm the echo returns before the sensor is ready to listen; past 4 m it is too faint. Hard, flat surfaces facing the sensor give the steadiest readings.</p></details><details><summary>Can I test an ultrasonic sensor sketch without the sensor?</summary><p>Yes. Adem Circuit simulates the HC-SR04 in the browser: you set the distance with a slider and your code reads it through pulseIn() exactly as it would on a real Uno. It is free and needs no sign-up.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-ultrasonic-sensor.md">/ai/arduino-ultrasonic-sensor.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

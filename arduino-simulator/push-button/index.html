@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Push Button: INPUT_PULLUP, Debounce and Code (Free Simulator)</title>
+<meta name="description" content="How to wire a push button to an Arduino with INPUT_PULLUP, read it with digitalRead, debounce it and toggle an LED, with a free simulator to try it.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/push-button/">
+<meta property="og:title" content="Arduino Push Button: INPUT_PULLUP, Debounce and Code (Free Simulator)">
+<meta property="og:description" content="How to wire a push button to an Arduino with INPUT_PULLUP, read it with digitalRead, debounce it and toggle an LED, with a free simulator to try it.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/push-button/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/push-button.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Push Button: INPUT_PULLUP, Debounce and Code (Free Simulator)">
+<meta name="twitter:description" content="How to wire a push button to an Arduino with INPUT_PULLUP, read it with digitalRead, debounce it and toggle an LED, with a free simulator to try it.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/push-button.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino push button","description":"How to wire a push button to an Arduino with INPUT_PULLUP, read it with digitalRead, debounce it and toggle an LED, with a free simulator to try it.","url":"https://ademvnion.com/arduino-simulator/push-button/","image":"https://ademvnion.com/img/guides/push-button.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Push button","item":"https://ademvnion.com/arduino-simulator/push-button/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my Arduino button read LOW when pressed?","acceptedAnswer":{"@type":"Answer","text":"Because it is wired with a pull-up. INPUT_PULLUP holds the pin HIGH through an internal resistor, and the button connects it to ground when pressed, so pressed reads LOW and released reads HIGH."}},{"@type":"Question","name":"Do I need a resistor for a push button on Arduino?","acceptedAnswer":{"@type":"Answer","text":"Not if you use pinMode(pin, INPUT_PULLUP): the Uno has a pull-up resistor of about 20–50 kΩ inside each pin. Without it, you need an external 10 kΩ resistor, or the pin floats and reads random values."}},{"@type":"Question","name":"What is button debouncing?","acceptedAnswer":{"@type":"Answer","text":"The metal contacts in a button bounce for a few milliseconds when pressed, which the Arduino can read as several presses. Debouncing ignores changes that come too soon after the last one, usually 20–50 ms."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Push button</span></p>
+<div class="top">
+<h1>Arduino push button</h1>
+<p class="lede">A push button is the simplest input there is, and it still catches people out twice: the pin floats if nothing holds it, and the contacts bounce. INPUT_PULLUP fixes the first, a 30 ms check fixes the second.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=lVJhb5swEP0rV3-oEomlQNpNI8qmrq3aSlkTbYn6YakmAg6x5trINkmriP--AxMgbJ20T-Dze-_e3fOebEngOcQwwykJyKWKMyYkpJnewCozRgrikIipKGOGBHuShspoEvzYExYjPhMS781rSuvDCwnOXYe8ksAf4jc0RiFhn-dOxbGyXsOr-yB16FruhxaVRJJLhUBFY9LoqJaEopppgyDb37cintdW2YY8Q6zvu40Gp3FLBU9W4KISOP-bi0RRKtDHk0N2DBs329gVWuFhTfVGUibw3ye5Q1aty2YPFuANVAFJJRPlip9qlzu_o9ul-gPeVW-3vn24HnhvaQ__4dkbdmVVy-9biucdxRbnjyVUAdjby7cULzqKR6yr_x0dhTHMuEj87AxuwmgDKeaoQa7BbGj17kHvmIk2VJe1yc01YE0qBK0HSxFJoQ2gJHxZzOfTBxiDP2qXC8IYvCEWl2IlJQc0PRVYW4dc09GhGGozK5rTuHWVCc0SgSUuRVJirjahSChC3FJwK1kMmpos7fVhvxQAOO5XnKln7Thw_zBbzH_OFpPJYtYfAeCkd_e3d7DbUAFZ6sBk-mgPqW3fFkHzDkwXc5Toj4qL71SxkA9WNGGi9_G96x6VU4UTc9FbkivOol-tJS5JAcxry1zK2nE5f1rPHrOEmZB_o2FcDdGH8biwWU5cTnAZRTQ1EEJk1yEFfwVmUyu2hAUKuxCT3FIFQxeeNYSJhF5MVzITEe0PCiVk9A6NT8ZHGZyewjPjnGl0-a69-U8oVxmH40QO-FFz1yRatanuWo1rLagfxkn5MzqUq4U8KmaqRCzwsw0yKFbTr9GdKA7QJbEvd0mQUB3WaxtLQcuLT15GRPLf">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=lVJhb5swEP0rV3-oEomlQNpNI8qmrq3aSlkTbYn6YakmAg6x5trINkmriP--AxMgbJ20T-Dze-_e3fOebEngOcQwwykJyKWKMyYkpJnewCozRgrikIipKGOGBHuShspoEvzYExYjPhMS781rSuvDCwnOXYe8ksAf4jc0RiFhn-dOxbGyXsOr-yB16FruhxaVRJJLhUBFY9LoqJaEopppgyDb37cintdW2YY8Q6zvu40Gp3FLBU9W4KISOP-bi0RRKtDHk0N2DBs329gVWuFhTfVGUibw3ye5Q1aty2YPFuANVAFJJRPlip9qlzu_o9ul-gPeVW-3vn24HnhvaQ__4dkbdmVVy-9biucdxRbnjyVUAdjby7cULzqKR6yr_x0dhTHMuEj87AxuwmgDKeaoQa7BbGj17kHvmIk2VJe1yc01YE0qBK0HSxFJoQ2gJHxZzOfTBxiDP2qXC8IYvCEWl2IlJQc0PRVYW4dc09GhGGozK5rTuHWVCc0SgSUuRVJirjahSChC3FJwK1kMmpos7fVhvxQAOO5XnKln7Thw_zBbzH_OFpPJYtYfAeCkd_e3d7DbUAFZ6sBk-mgPqW3fFkHzDkwXc5Toj4qL71SxkA9WNGGi9_G96x6VU4UTc9FbkivOol-tJS5JAcxry1zK2nE5f1rPHrOEmZB_o2FcDdGH8biwWU5cTnAZRTQ1EEJk1yEFfwVmUyu2hAUKuxCT3FIFQxeeNYSJhF5MVzITEe0PCiVk9A6NT8ZHGZyewjPjnGl0-a69-U8oVxmH40QO-FFz1yRatanuWo1rLagfxkn5MzqUq4U8KmaqRCzwsw0yKFbTr9GdKA7QJbEvd0mQUB3WaxtLQcuLT15GRPLf" aria-label="Run this circuit in the simulator"><img src="/img/guides/push-button.webp" width="1200" height="675" loading="eager" alt="Push button wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>Push button</span><span>LED</span><span>220 Ω resistor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Button, one side</td><td class="pin">pin 2</td><td class="why">the input</td></tr><tr><td>Button, other side</td><td class="pin">GND</td><td class="why">pressing pulls pin 2 to LOW</td></tr><tr><td>Resistor → LED long leg (A)</td><td class="pin">pin 13</td><td class="why">the output</td></tr><tr><td>LED short leg (C)</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// Each press of the button switches the LED on or off.</span>
+const int BUTTON = 2;
+const int LED = 13;
+
+bool ledOn = false;
+bool lastPressed = false;
+unsigned long lastChange = 0;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);  <span class="c">// HIGH when up, LOW when pressed</span>
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+  Serial.println(&quot;Click the button&quot;);
+}
+
+void loop() {
+  bool pressed = digitalRead(BUTTON) == LOW;
+
+  <span class="c">// Accept a change only if the last one was over 30 ms ago (debounce).</span>
+  if (pressed != lastPressed &amp;&amp; millis() - lastChange &gt; 30) {
+    lastChange = millis();
+    lastPressed = pressed;
+    if (pressed) {
+      ledOn = !ledOn;
+      digitalWrite(LED, ledOn ? HIGH : LOW);
+      Serial.println(ledOn ? &quot;LED on&quot; : &quot;LED off&quot;);
+    }
+  }
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=lVJhb5swEP0rV3-oEomlQNpNI8qmrq3aSlkTbYn6YakmAg6x5trINkmriP--AxMgbJ20T-Dze-_e3fOebEngOcQwwykJyKWKMyYkpJnewCozRgrikIipKGOGBHuShspoEvzYExYjPhMS781rSuvDCwnOXYe8ksAf4jc0RiFhn-dOxbGyXsOr-yB16FruhxaVRJJLhUBFY9LoqJaEopppgyDb37cintdW2YY8Q6zvu40Gp3FLBU9W4KISOP-bi0RRKtDHk0N2DBs329gVWuFhTfVGUibw3ye5Q1aty2YPFuANVAFJJRPlip9qlzu_o9ul-gPeVW-3vn24HnhvaQ__4dkbdmVVy-9biucdxRbnjyVUAdjby7cULzqKR6yr_x0dhTHMuEj87AxuwmgDKeaoQa7BbGj17kHvmIk2VJe1yc01YE0qBK0HSxFJoQ2gJHxZzOfTBxiDP2qXC8IYvCEWl2IlJQc0PRVYW4dc09GhGGozK5rTuHWVCc0SgSUuRVJirjahSChC3FJwK1kMmpos7fVhvxQAOO5XnKln7Thw_zBbzH_OFpPJYtYfAeCkd_e3d7DbUAFZ6sBk-mgPqW3fFkHzDkwXc5Toj4qL71SxkA9WNGGi9_G96x6VU4UTc9FbkivOol-tJS5JAcxry1zK2nE5f1rPHrOEmZB_o2FcDdGH8biwWU5cTnAZRTQ1EEJk1yEFfwVmUyu2hAUKuxCT3FIFQxeeNYSJhF5MVzITEe0PCiVk9A6NT8ZHGZyewjPjnGl0-a69-U8oVxmH40QO-FFz1yRatanuWo1rLagfxkn5MzqUq4U8KmaqRCzwsw0yKFbTr9GdKA7QJbEvd0mQUB3WaxtLQcuLT15GRPLf">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li><code>INPUT_PULLUP</code> turns on a resistor inside the chip that holds pin 2 HIGH. Pressing the button connects the pin to GND, so <strong>pressed reads LOW</strong>. No external resistor needed.</li><li>The sketch acts on the <em>change</em> from released to pressed, not on the button being held, so one press flips the LED once.</li><li>Real button contacts bounce for a few milliseconds and look like several presses. Ignoring changes that come less than 30 ms apart is the simplest debounce.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Click the button in the simulator and watch D2 drop to LOW in the pin strip.</li><li>Count presses: add <code>int presses = 0;</code> and <code>presses++</code> inside <code>if (pressed)</code>, then print it.</li><li>Remove the debounce check and see why it matters on a real board (in the simulator the button never bounces).</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Reads random HIGH and LOW:</strong> the pin is floating. Use <code>INPUT_PULLUP</code> or add a 10 kΩ resistor to GND (and wire the button to 5V).</li><li><strong>Logic feels backwards:</strong> with a pull-up, pressed is LOW. Compare with <code>== LOW</code>.</li><li><strong>One press counts several times:</strong> add the debounce check above.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>Why does my Arduino button read LOW when pressed?</summary><p>Because it is wired with a pull-up. INPUT_PULLUP holds the pin HIGH through an internal resistor, and the button connects it to ground when pressed, so pressed reads LOW and released reads HIGH.</p></details><details><summary>Do I need a resistor for a push button on Arduino?</summary><p>Not if you use pinMode(pin, INPUT_PULLUP): the Uno has a pull-up resistor of about 20–50 kΩ inside each pin. Without it, you need an external 10 kΩ resistor, or the pin floats and reads random values.</p></details><details><summary>What is button debouncing?</summary><p>The metal contacts in a button bounce for a few milliseconds when pressed, which the Arduino can read as several presses. Debouncing ignores changes that come too soon after the last one, usually 20–50 ms.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-push-button.md">/ai/arduino-push-button.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

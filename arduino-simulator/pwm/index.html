@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino PWM and analogWrite(): How It Works, with a Live Demo</title>
+<meta name="description" content="What PWM is, which Arduino Uno pins support analogWrite, and how to fade an LED, with a free simulator that shows the duty cycle of each pin live.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/pwm/">
+<meta property="og:title" content="Arduino PWM and analogWrite(): How It Works, with a Live Demo">
+<meta property="og:description" content="What PWM is, which Arduino Uno pins support analogWrite, and how to fade an LED, with a free simulator that shows the duty cycle of each pin live.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/pwm/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/pwm.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino PWM and analogWrite(): How It Works, with a Live Demo">
+<meta name="twitter:description" content="What PWM is, which Arduino Uno pins support analogWrite, and how to fade an LED, with a free simulator that shows the duty cycle of each pin live.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/pwm.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino PWM and analogWrite()","description":"What PWM is, which Arduino Uno pins support analogWrite, and how to fade an LED, with a free simulator that shows the duty cycle of each pin live.","url":"https://ademvnion.com/arduino-simulator/pwm/","image":"https://ademvnion.com/img/guides/pwm.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"PWM and analogWrite","item":"https://ademvnion.com/arduino-simulator/pwm/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Arduino Uno pins support PWM?","acceptedAnswer":{"@type":"Answer","text":"Pins 3, 5, 6, 9, 10 and 11, marked with a ~ on the board. Pins 5 and 6 run at about 980 Hz and the others at about 490 Hz."}},{"@type":"Question","name":"What is the range of analogWrite?","acceptedAnswer":{"@type":"Answer","text":"0 to 255. 0 keeps the pin off, 255 keeps it on, and 128 turns it on about half the time. It is a duty cycle, not a real voltage: the pin is always either 0 V or 5 V."}},{"@type":"Question","name":"Does analogWrite output a real analog voltage?","acceptedAnswer":{"@type":"Answer","text":"No. On the Uno it switches the pin fully on and off very fast (PWM). An LED or motor averages the pulses, so it behaves as if the voltage were lower. For a true steady voltage you need a filter or a DAC."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>PWM and analogWrite</span></p>
+<div class="top">
+<h1>Arduino PWM and analogWrite()</h1>
+<p class="lede">An Arduino pin can only be on or off. PWM fakes everything in between by switching very fast: on 25% of the time looks like a quarter-bright LED. analogWrite(pin, 0–255) sets that share.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=tZJBb5tAEIX_ymhOWKEOxnVVSBwpqqte2qpSDz7UOSywiVfa7KLdxa6F-O-dBYwxao6RjLzj9943M2tqPGC6CNEJJzmm-GiKSigNv7Y_gKmCHib1y9YIx4MZhpgLk1fCYVpjyYyzmP6pURSUrJQm3Z1KPhR_Mf0YhXjCNF7SN3POUKBumrDPmMUlYrgV1mnT5ZZRF_w8yuGByYqscRxdEJIXIwhV575xmx_3xVxL4qeYeUzTPIV4FNT2ssPRo9h5uWGPUig6J9iEmI3EdvpOW3it1EK1N_I0THeMJ8BRJp7y-lU69fEt4nJCvEp9mTLHC3z7uZlPByUwXUvh7-721v_rKbg9h-9fN6AVUA4SyAxn9KMFqvw7oSs33ymyb5nL97BJvOBT3m6dEWUHyZgBYduj3TPDQT-DE6988JKoFaFyrawjiGv7riG526mdOmhRgOWuKoMZ1DsF8JsbweQ84y9CBcmnKJqRsRm8UuvB-qwNBJ4o-YFLYkZ3_fF-DfFqda5u1rDqI3D1stMkYefxTbzady8NYaUKrrSCS3YK4qirm_9OMOr6MJrnwztNQB9s_gE">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=tZJBb5tAEIX_ymhOWKEOxnVVSBwpqqte2qpSDz7UOSywiVfa7KLdxa6F-O-dBYwxao6RjLzj9943M2tqPGC6CNEJJzmm-GiKSigNv7Y_gKmCHib1y9YIx4MZhpgLk1fCYVpjyYyzmP6pURSUrJQm3Z1KPhR_Mf0YhXjCNF7SN3POUKBumrDPmMUlYrgV1mnT5ZZRF_w8yuGByYqscRxdEJIXIwhV575xmx_3xVxL4qeYeUzTPIV4FNT2ssPRo9h5uWGPUig6J9iEmI3EdvpOW3it1EK1N_I0THeMJ8BRJp7y-lU69fEt4nJCvEp9mTLHC3z7uZlPByUwXUvh7-721v_rKbg9h-9fN6AVUA4SyAxn9KMFqvw7oSs33ymyb5nL97BJvOBT3m6dEWUHyZgBYduj3TPDQT-DE6988JKoFaFyrawjiGv7riG526mdOmhRgOWuKoMZ1DsF8JsbweQ84y9CBcmnKJqRsRm8UuvB-qwNBJ4o-YFLYkZ3_fF-DfFqda5u1rDqI3D1stMkYefxTbzady8NYaUKrrSCS3YK4qirm_9OMOr6MJrnwztNQB9s_gE" aria-label="Run this circuit in the simulator"><img src="/img/guides/pwm.webp" width="1200" height="675" loading="eager" alt="PWM and analogWrite wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>LED</span><span>220 Ω resistor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Resistor → LED long leg (A)</td><td class="pin">pin 9</td><td class="why">a PWM pin</td></tr><tr><td>LED short leg (C)</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// PWM: the LED on pin 9 breathes in and out.</span>
+<span class="c">// Watch D9 in the pin strip: the bar is the share of time the pin is on.</span>
+const int LED = 9;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int level = 0; level &lt;= 255; level += 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+  for (int level = 255; level &gt;= 0; level -= 5) {
+    analogWrite(LED, level);
+    Serial.println(level);
+    delay(20);
+  }
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=tZJBb5tAEIX_ymhOWKEOxnVVSBwpqqte2qpSDz7UOSywiVfa7KLdxa6F-O-dBYwxao6RjLzj9943M2tqPGC6CNEJJzmm-GiKSigNv7Y_gKmCHib1y9YIx4MZhpgLk1fCYVpjyYyzmP6pURSUrJQm3Z1KPhR_Mf0YhXjCNF7SN3POUKBumrDPmMUlYrgV1mnT5ZZRF_w8yuGByYqscRxdEJIXIwhV575xmx_3xVxL4qeYeUzTPIV4FNT2ssPRo9h5uWGPUig6J9iEmI3EdvpOW3it1EK1N_I0THeMJ8BRJp7y-lU69fEt4nJCvEp9mTLHC3z7uZlPByUwXUvh7-721v_rKbg9h-9fN6AVUA4SyAxn9KMFqvw7oSs33ymyb5nL97BJvOBT3m6dEWUHyZgBYduj3TPDQT-DE6988JKoFaFyrawjiGv7riG526mdOmhRgOWuKoMZ1DsF8JsbweQ84y9CBcmnKJqRsRm8UuvB-qwNBJ4o-YFLYkZ3_fF-DfFqda5u1rDqI3D1stMkYefxTbzady8NYaUKrrSCS3YK4qirm_9OMOr6MJrnwztNQB9s_gE">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li><code>analogWrite(9, 64)</code> keeps pin 9 on for 64/255 ≈ 25% of each cycle. The LED blinks hundreds of times a second, so your eye sees it dim.</li><li>On the Uno only pins <strong>3, 5, 6, 9, 10 and 11</strong> can do this (marked ~ on the board). Pins 5 and 6 run at about 980 Hz, the others at about 490 Hz.</li><li><code>analogWrite</code> sets the pin to output by itself, so no <code>pinMode</code> is needed.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Watch the D9 row of the pin strip: the bar grows and shrinks with the duty cycle.</li><li>Change <code>delay(20)</code> to <code>delay(5)</code> for a faster breath.</li><li>Drive a motor speed the same way: the <a href="/arduino-simulator/dc-motor-l298n/">DC motor guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>LED only turns fully on or off:</strong> the pin has no PWM. Move it to 3, 5, 6, 9, 10 or 11.</li><li><strong>PWM on pins 9 and 10 stops when a servo is attached:</strong> the Servo library takes timer 1. Use 3, 5, 6 or 11 for PWM instead.</li><li><strong>Fade looks uneven:</strong> eyes are not linear; squaring the level (<code>level * level / 255</code>) looks smoother.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>Which Arduino Uno pins support PWM?</summary><p>Pins 3, 5, 6, 9, 10 and 11, marked with a ~ on the board. Pins 5 and 6 run at about 980 Hz and the others at about 490 Hz.</p></details><details><summary>What is the range of analogWrite?</summary><p>0 to 255. 0 keeps the pin off, 255 keeps it on, and 128 turns it on about half the time. It is a duty cycle, not a real voltage: the pin is always either 0 V or 5 V.</p></details><details><summary>Does analogWrite output a real analog voltage?</summary><p>No. On the Uno it switches the pin fully on and off very fast (PWM). An LED or motor averages the pulses, so it behaves as if the voltage were lower. For a true steady voltage you need a filter or a DAC.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-pwm.md">/ai/arduino-pwm.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

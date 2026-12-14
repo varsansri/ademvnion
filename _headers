@@ -47,6 +47,76 @@
   Link: <https://ademvnion.com/inside/>; rel="canonical"
   Cache-Control: public, max-age=3600
 
+/ai/arduino-ultrasonic-sensor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/ultrasonic-sensor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-push-button.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/push-button/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-potentiometer.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/potentiometer/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-pwm.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/pwm/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-buzzer.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/buzzer/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-servo-motor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/servo-motor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-serial-monitor-plotter.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/serial-monitor-plotter/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-millis.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/millis/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-blink.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/blink/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-dc-motor-l298n.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/dc-motor-l298n/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-lcd-i2c.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/lcd-i2c/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-rgb-led.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/rgb-led/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-traffic-light.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/traffic-light/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-online-editor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/online-editor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
 /ai/home.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://ademvnion.com/>; rel="canonical"

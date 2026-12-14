@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Buzzer and tone(): Play Notes and Beeps (Free Simulator)</title>
+<meta name="description" content="Wire a piezo buzzer to an Arduino and play beeps and notes with tone() and noTone(), with a free simulator that plays the sound in your browser.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/buzzer/">
+<meta property="og:title" content="Arduino Buzzer and tone(): Play Notes and Beeps (Free Simulator)">
+<meta property="og:description" content="Wire a piezo buzzer to an Arduino and play beeps and notes with tone() and noTone(), with a free simulator that plays the sound in your browser.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/buzzer/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/buzzer.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Buzzer and tone(): Play Notes and Beeps (Free Simulator)">
+<meta name="twitter:description" content="Wire a piezo buzzer to an Arduino and play beeps and notes with tone() and noTone(), with a free simulator that plays the sound in your browser.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/buzzer.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino buzzer and tone()","description":"Wire a piezo buzzer to an Arduino and play beeps and notes with tone() and noTone(), with a free simulator that plays the sound in your browser.","url":"https://ademvnion.com/arduino-simulator/buzzer/","image":"https://ademvnion.com/img/guides/buzzer.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Buzzer and tone()","item":"https://ademvnion.com/arduino-simulator/buzzer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a buzzer beep with Arduino?","acceptedAnswer":{"@type":"Answer","text":"Connect the buzzer between a digital pin and GND and call tone(pin, frequency), for example tone(8, 1000) for a 1 kHz beep, then noTone(8) to stop. tone(8, 1000, 200) beeps for 200 ms on its own."}},{"@type":"Question","name":"What is the difference between an active and a passive buzzer?","acceptedAnswer":{"@type":"Answer","text":"An active buzzer has a built-in oscillator and beeps at one fixed pitch when you apply power, so digitalWrite is enough. A passive buzzer needs a changing signal, so tone() can play any note on it."}},{"@type":"Question","name":"Can Arduino play two tones at once?","acceptedAnswer":{"@type":"Answer","text":"Not with the built-in tone() function on an Uno: it drives one pin at a time. Calling tone() on a second pin does nothing until noTone() stops the first."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Buzzer and tone()</span></p>
+<div class="top">
+<h1>Arduino buzzer and tone()</h1>
+<p class="lede">A passive piezo buzzer clicks every time its pin changes. tone(pin, frequency) makes the pin change that many times a second, and the clicks become a note. 440 is the A above middle C.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hVHBbtswDP2VB50cVEhtN0kTZz1s2LBbMXTdpU0OTqzWAjzJkORmieF_H2U7ThoUmw8mRL73-EjW7I0lEWdOukKwhH02WSWVxqY6HIRBqjI4rUQwYpxtpdlW0rGkZmVqnGXJc81kRqxKaaq7fSmGxx-WTELO9iyJbyimzhki1E3De07XITrxukRPjTvu7B11zdlOGnHWeOf56dHRO9VSKnrHrOFscwbo3HXFuS-WWqp2lvVgbRf_RzX6l-r3-6_j6EKZtNlWZ37M6-t-oyiLdG-RQmknoBVcLvq9j_GDxrR4qBR20uXY68rA6orOodV4pbZaWQeSx5dfT0_fHnCH-XKlVorU70nOUg25MO6AIIT0XUjQjdqD5nqHQqtXiHSbo0its9zjf1tS9prekH1ew393qKfxDcd0fssxmy7ot5hz3M4nHGEf2zShmmXHzyqTOkkWSYP4cUjAi9_kg9wsDJt2iDctM1jhqpK2VK8U8FMYmRbjjXiVKlgQcETAZsAWWg_QF20QeBeSeodLCp-woHB11QMA-YKgm1GSQUINFdDsj_463Vp9F59sIAorTiB3gnAclQZwF3rLpSEvhQouUZmg6wenTR0rLfsDEx0-mp6Nzpq_">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=hVHBbtswDP2VB50cVEhtN0kTZz1s2LBbMXTdpU0OTqzWAjzJkORmieF_H2U7ThoUmw8mRL73-EjW7I0lEWdOukKwhH02WSWVxqY6HIRBqjI4rUQwYpxtpdlW0rGkZmVqnGXJc81kRqxKaaq7fSmGxx-WTELO9iyJbyimzhki1E3De07XITrxukRPjTvu7B11zdlOGnHWeOf56dHRO9VSKnrHrOFscwbo3HXFuS-WWqp2lvVgbRf_RzX6l-r3-6_j6EKZtNlWZ37M6-t-oyiLdG-RQmknoBVcLvq9j_GDxrR4qBR20uXY68rA6orOodV4pbZaWQeSx5dfT0_fHnCH-XKlVorU70nOUg25MO6AIIT0XUjQjdqD5nqHQqtXiHSbo0its9zjf1tS9prekH1ew393qKfxDcd0fssxmy7ot5hz3M4nHGEf2zShmmXHzyqTOkkWSYP4cUjAi9_kg9wsDJt2iDctM1jhqpK2VK8U8FMYmRbjjXiVKlgQcETAZsAWWg_QF20QeBeSeodLCp-woHB11QMA-YKgm1GSQUINFdDsj_463Vp9F59sIAorTiB3gnAclQZwF3rLpSEvhQouUZmg6wenTR0rLfsDEx0-mp6Nzpq_" aria-label="Run this circuit in the simulator"><img src="/img/guides/buzzer.webp" width="1200" height="675" loading="eager" alt="Buzzer and tone() wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>Passive piezo buzzer</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Buzzer +</td><td class="pin">pin 8</td><td class="why">the note</td></tr><tr><td>Buzzer −</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// tone() plays a note on the buzzer. Press Run with your sound on.</span>
+const int BUZZER = 8;
+
+<span class="c">// Notes in hertz (0 is a rest) and how long each lasts, in ms.</span>
+int notes[]     = {523, 587, 659, 698, 784, 0, 784, 659, 523};
+int durations[] = {200, 200, 200, 200, 400, 200, 200, 200, 600};
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int i = 0; i &lt; 9; i++) {
+    if (notes[i] == 0) {
+      noTone(BUZZER);
+    } else {
+      tone(BUZZER, notes[i]);
+    }
+    Serial.println(notes[i]);
+    delay(durations[i]);
+  }
+  noTone(BUZZER);
+  delay(1500);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hVHBbtswDP2VB50cVEhtN0kTZz1s2LBbMXTdpU0OTqzWAjzJkORmieF_H2U7ThoUmw8mRL73-EjW7I0lEWdOukKwhH02WSWVxqY6HIRBqjI4rUQwYpxtpdlW0rGkZmVqnGXJc81kRqxKaaq7fSmGxx-WTELO9iyJbyimzhki1E3De07XITrxukRPjTvu7B11zdlOGnHWeOf56dHRO9VSKnrHrOFscwbo3HXFuS-WWqp2lvVgbRf_RzX6l-r3-6_j6EKZtNlWZ37M6-t-oyiLdG-RQmknoBVcLvq9j_GDxrR4qBR20uXY68rA6orOodV4pbZaWQeSx5dfT0_fHnCH-XKlVorU70nOUg25MO6AIIT0XUjQjdqD5nqHQqtXiHSbo0its9zjf1tS9prekH1ew393qKfxDcd0fssxmy7ot5hz3M4nHGEf2zShmmXHzyqTOkkWSYP4cUjAi9_kg9wsDJt2iDctM1jhqpK2VK8U8FMYmRbjjXiVKlgQcETAZsAWWg_QF20QeBeSeodLCp-woHB11QMA-YKgm1GSQUINFdDsj_463Vp9F59sIAorTiB3gnAclQZwF3rLpSEvhQouUZmg6wenTR0rLfsDEx0-mp6Nzpq_">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li><code>tone(8, 523)</code> starts a square wave of 523 Hz (a C) on pin 8 and returns straight away; the note keeps playing until <code>noTone(8)</code> or the next <code>tone</code>.</li><li><code>tone(pin, frequency, duration)</code> stops by itself after the duration, but the sketch does not wait for it: add a <code>delay</code> if the next line should wait.</li><li>Only one tone can play at a time on the Uno, and while it plays, PWM on pins 3 and 11 does not work (they share the timer).</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Change a number in <code>notes[]</code>: 440 is A, 880 is the A an octave up.</li><li>Make a beep that speeds up as something gets closer: the <a href="/circuit/#ex=obstacle-alarm">obstacle alarm example</a>.</li><li>Play a short beep on each button press with the <a href="/arduino-simulator/push-button/">push button guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Only a click, no note:</strong> you have an active buzzer (it has its own oscillator). It beeps with <code>digitalWrite(pin, HIGH)</code> and cannot play notes; use a passive one for <code>tone</code>.</li><li><strong>Very quiet:</strong> piezos are loudest near 2–4 kHz.</li><li><strong>Another pin stopped dimming:</strong> <code>tone()</code> borrows timer 2, used by PWM on pins 3 and 11.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I make a buzzer beep with Arduino?</summary><p>Connect the buzzer between a digital pin and GND and call tone(pin, frequency), for example tone(8, 1000) for a 1 kHz beep, then noTone(8) to stop. tone(8, 1000, 200) beeps for 200 ms on its own.</p></details><details><summary>What is the difference between an active and a passive buzzer?</summary><p>An active buzzer has a built-in oscillator and beeps at one fixed pitch when you apply power, so digitalWrite is enough. A passive buzzer needs a changing signal, so tone() can play any note on it.</p></details><details><summary>Can Arduino play two tones at once?</summary><p>Not with the built-in tone() function on an Uno: it drives one pin at a time. Calling tone() on a second pin does nothing until noTone() stops the first.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-buzzer.md">/ai/arduino-buzzer.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

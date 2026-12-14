@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino millis() Instead of delay(): Do Two Things at Once</title>
+<meta name="description" content="Why delay() stops your whole sketch, and how to use millis() to blink two LEDs at different speeds and still read sensors. With a free simulator to run it.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/millis/">
+<meta property="og:title" content="Arduino millis() Instead of delay(): Do Two Things at Once">
+<meta property="og:description" content="Why delay() stops your whole sketch, and how to use millis() to blink two LEDs at different speeds and still read sensors. With a free simulator to run it.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/millis/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/millis.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino millis() Instead of delay(): Do Two Things at Once">
+<meta name="twitter:description" content="Why delay() stops your whole sketch, and how to use millis() to blink two LEDs at different speeds and still read sensors. With a free simulator to run it.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/millis.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino millis() instead of delay()","description":"Why delay() stops your whole sketch, and how to use millis() to blink two LEDs at different speeds and still read sensors. With a free simulator to run it.","url":"https://ademvnion.com/arduino-simulator/millis/","image":"https://ademvnion.com/img/guides/millis.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"millis() instead of delay()","item":"https://ademvnion.com/arduino-simulator/millis/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between millis() and delay() on Arduino?","acceptedAnswer":{"@type":"Answer","text":"delay(ms) stops the sketch for that long and nothing else runs. millis() just returns the time since start-up, so the sketch can check whether enough time has passed and keep doing other work in between."}},{"@type":"Question","name":"Does millis() overflow?","acceptedAnswer":{"@type":"Answer","text":"Yes, after about 49.7 days it wraps back to 0. Comparisons written as millis() - start >= interval with unsigned long variables still work across the wrap."}},{"@type":"Question","name":"How do I blink two LEDs at different rates on Arduino?","acceptedAnswer":{"@type":"Answer","text":"Give each LED its own last-changed time and interval, and in loop() toggle each one when millis() minus its last time reaches its interval. No delay() is used, so both run independently."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>millis() instead of delay()</span></p>
+<div class="top">
+<h1>Arduino millis() instead of delay()</h1>
+<p class="lede">delay(500) freezes the whole Arduino for half a second: no buttons, no sensors. millis() tells you how long the board has been running, so you can check the time and act when it is due, without ever waiting.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=nVTdb9owEP9Xbn4CKWvBNNMU1ElknfayrweqPYxqMtiANdeObIcMIf73npM0hBSoNnhIcuffx53P3pENSYYR8dIrQRIysTyX2sCjVEq6Xh-kdl4wDmYJXCi27fVJRBbSLnLpSbIjGbPekeTXjkiO-FwbzPttJpqPvyS5GURkSxI6wifz3iJgt99HNcYODxArnHTe2ApH4wr4voUjG6ZyXErp4EChBG-R4FeFH8W0xLd1ycIo5A9SnLRM0HMmbv7BBD1hIr5kYmWF0GjjISKFRN1DJ4tQEHtucdPNTGp8H47IPiLzVrZsYp0MucxIXW7MQ-OvoB3GFoZ2-eqOVtnJOcZRh_EI9bHL2a7g87e7q7NGby6V_sJquXWvlB53S6cXS6evl_7uZen0_0tHYpwJHgbn-hqmhYEvn-4czJXUf4B54HK5FFZoDy4TgrsICunXgCe1PpXA9LZY45KrmV4YPLR4cn0g-T2BWxiOxt1wGsIUwzOdaydXWnBQRq9AMecDZjA-lUnrzNwYBUaHhUumnDiE0lZopjdGcnDC5xl63M00ADbhK1baK71F8P1--uN-2h93U2k7tW-olDEN07E7bQpUfr64xgCAnXx04KReCPBrAXPDLJrxuCWCB0YAuYReAL6ty_5wC_FggPxQ_ZBCbITdhiiSBQg0HULguIpUjXiDjzrA5Up6pn5a6ZtKMVuVuT-lnQbtYXxKG6NH2mlHO62003PaadBOG-2Sue6jDgpQMOlxpJwBiQPiYIm3EngDNtz889x7nBwcsLCR2hnrIAxavSvhT_ZP">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=nVTdb9owEP9Xbn4CKWvBNNMU1ElknfayrweqPYxqMtiANdeObIcMIf73npM0hBSoNnhIcuffx53P3pENSYYR8dIrQRIysTyX2sCjVEq6Xh-kdl4wDmYJXCi27fVJRBbSLnLpSbIjGbPekeTXjkiO-FwbzPttJpqPvyS5GURkSxI6wifz3iJgt99HNcYODxArnHTe2ApH4wr4voUjG6ZyXErp4EChBG-R4FeFH8W0xLd1ycIo5A9SnLRM0HMmbv7BBD1hIr5kYmWF0GjjISKFRN1DJ4tQEHtucdPNTGp8H47IPiLzVrZsYp0MucxIXW7MQ-OvoB3GFoZ2-eqOVtnJOcZRh_EI9bHL2a7g87e7q7NGby6V_sJquXWvlB53S6cXS6evl_7uZen0_0tHYpwJHgbn-hqmhYEvn-4czJXUf4B54HK5FFZoDy4TgrsICunXgCe1PpXA9LZY45KrmV4YPLR4cn0g-T2BWxiOxt1wGsIUwzOdaydXWnBQRq9AMecDZjA-lUnrzNwYBUaHhUumnDiE0lZopjdGcnDC5xl63M00ADbhK1baK71F8P1--uN-2h93U2k7tW-olDEN07E7bQpUfr64xgCAnXx04KReCPBrAXPDLJrxuCWCB0YAuYReAL6ty_5wC_FggPxQ_ZBCbITdhiiSBQg0HULguIpUjXiDjzrA5Up6pn5a6ZtKMVuVuT-lnQbtYXxKG6NH2mlHO62003PaadBOG-2Sue6jDgpQMOlxpJwBiQPiYIm3EngDNtz889x7nBwcsLCR2hnrIAxavSvhT_ZP" aria-label="Run this circuit in the simulator"><img src="/img/guides/millis.webp" width="1200" height="675" loading="eager" alt="millis() instead of delay() wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>2 LEDs</span><span>2 × 220 Ω resistors</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Resistor → red LED</td><td class="pin">pin 13</td><td class="why">blinks every 500 ms</td></tr><tr><td>Resistor → green LED</td><td class="pin">pin 12</td><td class="why">blinks every 150 ms</td></tr><tr><td>Both LED short legs</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// Two LEDs blink at different speeds, with no delay() anywhere.</span>
+const int LED_A = 13;
+const int LED_B = 12;
+
+unsigned long lastA = 0;
+unsigned long lastB = 0;
+bool onA = false;
+bool onB = false;
+
+void setup() {
+  pinMode(LED_A, OUTPUT);
+  pinMode(LED_B, OUTPUT);
+}
+
+void loop() {
+  unsigned long now = millis();   <span class="c">// ms since the board started</span>
+
+  if (now - lastA &gt;= 500) {       <span class="c">// every 500 ms</span>
+    lastA = now;
+    onA = !onA;
+    digitalWrite(LED_A, onA);
+  }
+
+  if (now - lastB &gt;= 150) {       <span class="c">// every 150 ms</span>
+    lastB = now;
+    onB = !onB;
+    digitalWrite(LED_B, onB);
+  }
+  <span class="c">// loop() never waits, so it is free to read buttons and sensors here</span>
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=nVTdb9owEP9Xbn4CKWvBNNMU1ElknfayrweqPYxqMtiANdeObIcMIf73npM0hBSoNnhIcuffx53P3pENSYYR8dIrQRIysTyX2sCjVEq6Xh-kdl4wDmYJXCi27fVJRBbSLnLpSbIjGbPekeTXjkiO-FwbzPttJpqPvyS5GURkSxI6wifz3iJgt99HNcYODxArnHTe2ApH4wr4voUjG6ZyXErp4EChBG-R4FeFH8W0xLd1ycIo5A9SnLRM0HMmbv7BBD1hIr5kYmWF0GjjISKFRN1DJ4tQEHtucdPNTGp8H47IPiLzVrZsYp0MucxIXW7MQ-OvoB3GFoZ2-eqOVtnJOcZRh_EI9bHL2a7g87e7q7NGby6V_sJquXWvlB53S6cXS6evl_7uZen0_0tHYpwJHgbn-hqmhYEvn-4czJXUf4B54HK5FFZoDy4TgrsICunXgCe1PpXA9LZY45KrmV4YPLR4cn0g-T2BWxiOxt1wGsIUwzOdaydXWnBQRq9AMecDZjA-lUnrzNwYBUaHhUumnDiE0lZopjdGcnDC5xl63M00ADbhK1baK71F8P1--uN-2h93U2k7tW-olDEN07E7bQpUfr64xgCAnXx04KReCPBrAXPDLJrxuCWCB0YAuYReAL6ty_5wC_FggPxQ_ZBCbITdhiiSBQg0HULguIpUjXiDjzrA5Up6pn5a6ZtKMVuVuT-lnQbtYXxKG6NH2mlHO62003PaadBOG-2Sue6jDgpQMOlxpJwBiQPiYIm3EngDNtz889x7nBwcsLCR2hnrIAxavSvhT_ZP">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li><code>millis()</code> returns the milliseconds since the board started, as an <code>unsigned long</code>.</li><li>Each LED remembers when it last changed. When <code>now - last</code> reaches its interval, it toggles and records the time.</li><li>Write it as <code>now - last &gt;= interval</code>, not <code>now &gt;= last + interval</code>: the subtraction keeps working when millis() wraps back to 0 after about 49.7 days.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Watch D12 and D13 in the pin strip: two independent rhythms.</li><li>Add a third LED on pin 11 with its own interval.</li><li>Add a button from the <a href="/arduino-simulator/push-button/">push button guide</a>: it reacts instantly, because nothing ever waits.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Timing goes wrong after a while:</strong> the time variables are <code>int</code>. Use <code>unsigned long</code>.</li><li><strong>Nothing happens:</strong> <code>last = now</code> is missing, so the condition is always true or never resets.</li><li><strong>Still sluggish:</strong> a <code>delay()</code> is hiding somewhere else in <code>loop()</code>, or in a function it calls.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>What is the difference between millis() and delay() on Arduino?</summary><p>delay(ms) stops the sketch for that long and nothing else runs. millis() just returns the time since start-up, so the sketch can check whether enough time has passed and keep doing other work in between.</p></details><details><summary>Does millis() overflow?</summary><p>Yes, after about 49.7 days it wraps back to 0. Comparisons written as millis() - start &gt;= interval with unsigned long variables still work across the wrap.</p></details><details><summary>How do I blink two LEDs at different rates on Arduino?</summary><p>Give each LED its own last-changed time and interval, and in loop() toggle each one when millis() minus its last time reaches its interval. No delay() is used, so both run independently.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-millis.md">/ai/arduino-millis.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

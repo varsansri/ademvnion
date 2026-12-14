@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Traffic Light: Wiring and Code for Three LEDs (Free Simulator)</title>
+<meta name="description" content="Build an Arduino traffic light with red, yellow and green LEDs: the wiring, the code for the sequence, and a free simulator to run it in your browser.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/traffic-light/">
+<meta property="og:title" content="Arduino Traffic Light: Wiring and Code for Three LEDs (Free Simulator)">
+<meta property="og:description" content="Build an Arduino traffic light with red, yellow and green LEDs: the wiring, the code for the sequence, and a free simulator to run it in your browser.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/traffic-light/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/traffic-light.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Traffic Light: Wiring and Code for Three LEDs (Free Simulator)">
+<meta name="twitter:description" content="Build an Arduino traffic light with red, yellow and green LEDs: the wiring, the code for the sequence, and a free simulator to run it in your browser.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/traffic-light.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino traffic light","description":"Build an Arduino traffic light with red, yellow and green LEDs: the wiring, the code for the sequence, and a free simulator to run it in your browser.","url":"https://ademvnion.com/arduino-simulator/traffic-light/","image":"https://ademvnion.com/img/guides/traffic-light.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Traffic light","item":"https://ademvnion.com/arduino-simulator/traffic-light/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a traffic light with Arduino?","acceptedAnswer":{"@type":"Answer","text":"Wire a red, a yellow and a green LED, each through a 220 Ω resistor, to three digital pins, set them as outputs, then in loop() switch them in sequence with digitalWrite and hold each step with delay."}},{"@type":"Question","name":"What is the traffic light sequence?","acceptedAnswer":{"@type":"Answer","text":"In the US: green, yellow, red, then back to green. In the UK and much of Europe there is an extra red-and-yellow step before green."}},{"@type":"Question","name":"How do I add a pedestrian button to an Arduino traffic light?","acceptedAnswer":{"@type":"Answer","text":"Wire a button to a pin with INPUT_PULLUP, and rewrite the sequence with millis() instead of delay() so the button is checked all the time. When it is pressed, jump to the red step at the end of the current one."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Traffic light</span></p>
+<div class="top">
+<h1>Arduino traffic light</h1>
+<p class="lede">A traffic light is three LEDs and a fixed sequence, which makes it the classic second project: more outputs than blink, and a reason to write your first function.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=rVRdb9owFP0rlp9AstrEAboF7QGtiE7q2qlqVU2jDylxqSXPRo6BIZT_vhs7BJNAqKblIf6495x7jm-cLV7hOCTYcCMYjvFIp0suFTI6eXvjMyT4_N1ggmdcz5bc4HiLF4k2GY5_bTFPAbGUCuJms2DV4g-OewHBGxzTCMbEGA2AbZ6TEqPDPUSzjGdGaYejAwcceDi8SsQSUikN9hSCpR4JrBw-GlCLD338TAngL0ql2BNBT4no9T8ugh4R0e-3iNgwIdTa1xGd0jHofVxHdETHVa9Fx1wzJkHGC8FrDnX3HV0XB5vsWl11dcElzEOKc4JfvahtZhksYgvFpf1AXip9a1pj9DANvrKzLjo6xRjVGA9QX-ucvoPJ3fXFSaG9Nuthwzo9b71ft05brdPz1gdN6_Q_WL9qsx40rEfnrX-qW49arUfnrX9uWo_-3ToQw3VIiztzeYlGhz-9GNkbQpC7sATB34Mg885kMUOJTKuI3bTZF1M5UzIzCGqgh_E1-oJCOvQ3f45vb--fi_3wYH_yMB7fFdsBbE_lSvHU6cg6r0oJpAmy46Yc58TCfmddtJ1KhFI-5yYRz5ob1oHKoLc7bARcdfB0JGYVEDQvQ0wkmw7QwyqvFGXMLBedsiQc7Hc4PVft_unxx9Ojw-4Cu2rHYmW1fWhfRChV1SiPwNLY1823yQ1BURAE3SGCBxpnT76e7PLsNPSTXc-8bC_Rvg6oodON1GPMLtX7KKwfnP8F">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=rVRdb9owFP0rlp9AstrEAboF7QGtiE7q2qlqVU2jDylxqSXPRo6BIZT_vhs7BJNAqKblIf6495x7jm-cLV7hOCTYcCMYjvFIp0suFTI6eXvjMyT4_N1ggmdcz5bc4HiLF4k2GY5_bTFPAbGUCuJms2DV4g-OewHBGxzTCMbEGA2AbZ6TEqPDPUSzjGdGaYejAwcceDi8SsQSUikN9hSCpR4JrBw-GlCLD338TAngL0ql2BNBT4no9T8ugh4R0e-3iNgwIdTa1xGd0jHofVxHdETHVa9Fx1wzJkHGC8FrDnX3HV0XB5vsWl11dcElzEOKc4JfvahtZhksYgvFpf1AXip9a1pj9DANvrKzLjo6xRjVGA9QX-ucvoPJ3fXFSaG9Nuthwzo9b71ft05brdPz1gdN6_Q_WL9qsx40rEfnrX-qW49arUfnrX9uWo_-3ToQw3VIiztzeYlGhz-9GNkbQpC7sATB34Mg885kMUOJTKuI3bTZF1M5UzIzCGqgh_E1-oJCOvQ3f45vb--fi_3wYH_yMB7fFdsBbE_lSvHU6cg6r0oJpAmy46Yc58TCfmddtJ1KhFI-5yYRz5ob1oHKoLc7bARcdfB0JGYVEDQvQ0wkmw7QwyqvFGXMLBedsiQc7Hc4PVft_unxx9Ojw-4Cu2rHYmW1fWhfRChV1SiPwNLY1823yQ1BURAE3SGCBxpnT76e7PLsNPSTXc-8bC_Rvg6oodON1GPMLtX7KKwfnP8F" aria-label="Run this circuit in the simulator"><img src="/img/guides/traffic-light.webp" width="1200" height="675" loading="eager" alt="Traffic light wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>Red, yellow and green LEDs</span><span>3 × 220 Ω resistors</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Resistor → red LED</td><td class="pin">pin 12</td><td class="why"></td></tr><tr><td>Resistor → yellow LED</td><td class="pin">pin 11</td><td class="why"></td></tr><tr><td>Resistor → green LED</td><td class="pin">pin 10</td><td class="why"></td></tr><tr><td>All LED short legs</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// A traffic light: green, yellow, red, then red and yellow, then green.</span>
+const int RED = 12;
+const int YELLOW = 11;
+const int GREEN = 10;
+
+void lights(bool r, bool y, bool g, int ms) {
+  digitalWrite(RED, r);
+  digitalWrite(YELLOW, y);
+  digitalWrite(GREEN, g);
+  delay(ms);
+}
+
+void setup() {
+  pinMode(RED, OUTPUT);
+  pinMode(YELLOW, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+}
+
+void loop() {
+  lights(LOW, LOW, HIGH, 3000);    <span class="c">// green</span>
+  lights(LOW, HIGH, LOW, 1000);    <span class="c">// yellow</span>
+  lights(HIGH, LOW, LOW, 3000);    <span class="c">// red</span>
+  lights(HIGH, HIGH, LOW, 1000);   <span class="c">// red and yellow</span>
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=rVRdb9owFP0rlp9AstrEAboF7QGtiE7q2qlqVU2jDylxqSXPRo6BIZT_vhs7BJNAqKblIf6495x7jm-cLV7hOCTYcCMYjvFIp0suFTI6eXvjMyT4_N1ggmdcz5bc4HiLF4k2GY5_bTFPAbGUCuJms2DV4g-OewHBGxzTCMbEGA2AbZ6TEqPDPUSzjGdGaYejAwcceDi8SsQSUikN9hSCpR4JrBw-GlCLD338TAngL0ql2BNBT4no9T8ugh4R0e-3iNgwIdTa1xGd0jHofVxHdETHVa9Fx1wzJkHGC8FrDnX3HV0XB5vsWl11dcElzEOKc4JfvahtZhksYgvFpf1AXip9a1pj9DANvrKzLjo6xRjVGA9QX-ucvoPJ3fXFSaG9Nuthwzo9b71ft05brdPz1gdN6_Q_WL9qsx40rEfnrX-qW49arUfnrX9uWo_-3ToQw3VIiztzeYlGhz-9GNkbQpC7sATB34Mg885kMUOJTKuI3bTZF1M5UzIzCGqgh_E1-oJCOvQ3f45vb--fi_3wYH_yMB7fFdsBbE_lSvHU6cg6r0oJpAmy46Yc58TCfmddtJ1KhFI-5yYRz5ob1oHKoLc7bARcdfB0JGYVEDQvQ0wkmw7QwyqvFGXMLBedsiQc7Hc4PVft_unxx9Ojw-4Cu2rHYmW1fWhfRChV1SiPwNLY1823yQ1BURAE3SGCBxpnT76e7PLsNPSTXc-8bC_Rvg6oodON1GPMLtX7KKwfnP8F">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The function <code>lights(r, y, g, ms)</code> sets all three LEDs and holds them, so each step of the sequence is one line.</li><li>The red-and-yellow step is the UK and European sequence. For the US sequence delete that line: green, yellow, red, repeat.</li><li>Each LED has its own resistor; sharing one makes the brightness change with how many are on.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Change the timings: a long green, a short yellow.</li><li>Add a pedestrian button with the <a href="/arduino-simulator/push-button/">push button guide</a>, and use <a href="/arduino-simulator/millis/">millis()</a> so the button is read even mid-sequence.</li><li>Add a beep for the crossing with the <a href="/arduino-simulator/buzzer/">buzzer guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>One LED never lights:</strong> it is in backwards, or its pin number in the code does not match the wiring.</li><li><strong>Button is ignored:</strong> <code>delay()</code> blocks it. Rewrite the sequence with <code>millis()</code>.</li><li><strong>LEDs look uneven:</strong> colours differ in brightness; a bigger resistor on the brightest evens them out.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I make a traffic light with Arduino?</summary><p>Wire a red, a yellow and a green LED, each through a 220 Ω resistor, to three digital pins, set them as outputs, then in loop() switch them in sequence with digitalWrite and hold each step with delay.</p></details><details><summary>What is the traffic light sequence?</summary><p>In the US: green, yellow, red, then back to green. In the UK and much of Europe there is an extra red-and-yellow step before green.</p></details><details><summary>How do I add a pedestrian button to an Arduino traffic light?</summary><p>Wire a button to a pin with INPUT_PULLUP, and rewrite the sequence with millis() instead of delay() so the button is checked all the time. When it is pressed, jump to the red step at the end of the current one.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-traffic-light.md">/ai/arduino-traffic-light.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

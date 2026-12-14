@@ -1,0 +1,93 @@
+/* Arduino guide pages. One sheet: no borders or divider lines except buttons;
+   grouping comes from space and a faint lift in tone. Built by circuit-src/build_guides.py. */
+:root{--bg:#07080b;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#7f8899;--accent:#7dd3fc;
+  --lift:rgba(255,255,255,.028);--lift2:rgba(255,255,255,.05);
+  --max:1080px;--gutter:clamp(16px,5vw,48px);--ease:cubic-bezier(.23,1,.32,1)}
+@font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(/fonts/space-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(/fonts/space-mono-700.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p a,li a,td a{color:var(--accent)}
+p a:hover,li a:hover{color:var(--fg)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.narrow{max-width:760px}
+h1,h2,h3,.eyebrow,.btn,.logo,.qa summary,nav .links,.crumbs{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+h1,h2{font-weight:700;letter-spacing:-.045em}
+h1{font-size:clamp(28px,5vw,52px);line-height:1.08;max-width:22ch}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin-bottom:16px}
+h3{font-weight:700;letter-spacing:-.02em;font-size:16px;line-height:1.3}
+code{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--lift2);padding:1px 5px;border-radius:5px}
+
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(7,8,11,.75)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
+.logo img{width:30px;height:30px;display:block}
+.logo em{color:var(--muted);font-style:normal}
+nav .links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+nav .links a{transition:color 120ms var(--ease)}
+nav .links a:hover{color:var(--fg)}
+nav .links .navcta{color:var(--fg);border:1px solid #2a2f3a;border-radius:999px;padding:5px 12px}
+@media(max-width:700px){nav .links .hide-s{display:none}}
+
+.crumbs{font-size:13px;color:var(--dim);padding-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--fg)}
+.top{padding-top:18px}
+.lede{color:var(--muted);font-size:clamp(17px,2vw,19px);max-width:60ch;margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid #2a2f3a;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
+.btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.primary:hover{background:#fff}
+.btn.ghost:hover{border-color:var(--muted)}
+.btn:active{transform:scale(.97)}
+.free{color:var(--dim);font-size:14px;margin-top:12px}
+
+.shot{display:block;margin-top:32px;border-radius:16px;overflow:hidden;background:#0d0f14;transition:transform 160ms var(--ease)}
+.shot img{display:block;width:100%;height:auto}
+.shot:active{transform:scale(.99)}
+.shotcap{color:var(--dim);font-size:14px;margin-top:10px}
+
+section{padding-top:clamp(44px,6vw,72px)}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.list li{padding-left:22px;position:relative;color:var(--muted)}
+.list li strong{color:var(--fg);font-weight:500}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--fg)}
+.list.hollow li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--muted);border-radius:50%}
+.list.diamond li::before{width:7px;height:7px;transform:rotate(45deg);background:var(--accent)}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.parts span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--lift2)}
+
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px}
+th{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.06em;color:var(--dim);text-align:left;font-weight:400;padding:0 14px}
+td{background:var(--lift);padding:10px 14px;color:var(--muted);vertical-align:top}
+td:first-child{border-radius:10px 0 0 10px;color:var(--fg)}
+td:last-child{border-radius:0 10px 10px 0}
+td.pin{font-family:"Space Mono",monospace;color:var(--fg);white-space:nowrap}
+@media(max-width:560px){td.why,th.why{display:none}td.pin{border-radius:0 10px 10px 0}}
+
+pre{background:#0d0f14;border-radius:14px;padding:18px 20px;overflow-x:auto;font:13.5px/1.6 "Space Mono",ui-monospace,Menlo,Consolas,monospace;color:#dfe3ea;tab-size:2}
+pre .c{color:#8b93a3;font-style:italic}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.copy{font-family:"Space Mono",monospace;font-size:13px;color:var(--muted);background:none;border:1px solid #2a2f3a;border-radius:8px;padding:5px 10px;cursor:pointer;transition:color 120ms var(--ease),transform 120ms var(--ease)}
+.copy:hover{color:var(--fg)}
+.copy:active{transform:scale(.97)}
+
+.qa details{padding:14px 18px;border-radius:14px;margin:0 -18px;transition:background-color .2s}
+.qa details:hover,.qa details[open]{background:rgba(255,255,255,.03)}
+.qa summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa details p{color:var(--muted);margin-top:10px;max-width:70ch}
+.qanote{color:var(--dim);font-size:14px;margin-top:16px}
+.qanote a{color:var(--accent)}
+
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.more a{padding:14px 16px;border-radius:12px;background:var(--lift);font-size:15px;transition:background-color 160ms var(--ease)}
+.more a:hover{background:var(--lift2)}
+.end{padding-bottom:clamp(48px,7vw,88px)}
+footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--fg)}
+@media (hover:none){.btn.primary:hover{background:var(--fg)}.more a:hover{background:var(--lift)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.copy:active,.shot:active{transform:none}}

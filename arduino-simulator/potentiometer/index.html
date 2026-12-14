@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Potentiometer and analogRead(): Wiring and Code (Free Simulator)</title>
+<meta name="description" content="Wire a potentiometer to an Arduino, read it with analogRead (0 to 1023), convert it to volts and use it to dim an LED. Try it free in a browser simulator.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/potentiometer/">
+<meta property="og:title" content="Arduino Potentiometer and analogRead(): Wiring and Code (Free Simulator)">
+<meta property="og:description" content="Wire a potentiometer to an Arduino, read it with analogRead (0 to 1023), convert it to volts and use it to dim an LED. Try it free in a browser simulator.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/potentiometer/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/potentiometer.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Potentiometer and analogRead(): Wiring and Code (Free Simulator)">
+<meta name="twitter:description" content="Wire a potentiometer to an Arduino, read it with analogRead (0 to 1023), convert it to volts and use it to dim an LED. Try it free in a browser simulator.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/potentiometer.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino potentiometer and analogRead()","description":"Wire a potentiometer to an Arduino, read it with analogRead (0 to 1023), convert it to volts and use it to dim an LED. Try it free in a browser simulator.","url":"https://ademvnion.com/arduino-simulator/potentiometer/","image":"https://ademvnion.com/img/guides/potentiometer.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Potentiometer and analogRead","item":"https://ademvnion.com/arduino-simulator/potentiometer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What range does analogRead return on an Arduino Uno?","acceptedAnswer":{"@type":"Answer","text":"0 to 1023. The Uno has a 10-bit analog-to-digital converter, so 0 V reads 0 and 5 V reads 1023, about 4.9 mV per step."}},{"@type":"Question","name":"How do I wire a potentiometer to an Arduino?","acceptedAnswer":{"@type":"Answer","text":"The two outer legs go to 5V and GND, and the middle leg (the wiper) goes to an analog pin such as A0. Turning the knob moves the wiper voltage between 0 and 5 V, which analogRead(A0) reports as 0 to 1023."}},{"@type":"Question","name":"How do I convert analogRead to volts?","acceptedAnswer":{"@type":"Answer","text":"Multiply the reading by 5.0 and divide by 1023: float volts = analogRead(A0) * (5.0 / 1023.0). Use a decimal number like 5.0 so the maths is not done in whole numbers."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Potentiometer and analogRead</span></p>
+<div class="top">
+<h1>Arduino potentiometer and analogRead()</h1>
+<p class="lede">A potentiometer is a knob that divides the voltage between 0 and 5 V. analogRead() turns that voltage into a number from 0 to 1023, and map() turns the number into whatever you need: brightness, an angle, a speed.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRdb9owFIb_ypGvwhRBCE0rUvWia6dq2vqhlbYXSy8MMdSqsSPHgSGU_77jBIjJgCEhbJ_zPuf1sc2aLEjc94nhRjASk2udFlwqyJRh0nA1Z4ZpoDLFLxVq9ovR1OsQn0y4nhTckHhNMqpNTuLfa8JTRBRSYdysMrab_CHxWeCTFYnDAf5SYzQK1mXpbzRYrt-IcFaLorBWnTsisqCiwKyLIGj02lFrlvPcKF0jwqhGXBxAhKGDECx1IDir9YMorI27-okSyI_JigmhlqQs332y5Fi46cLSwui2Pc0WMy5xcvdwS0qfjJ143alduBvahExxWfX2fedzGZ4Cv97cnAJHr8eog1PU5-93p6jXwTHqWYvqqoZtpG4K9o8BoxbQ0YRt3uZENx6PEc9bxD3Vzf9OqW0UwXg7UnuFej0YFVqC-WDwKdU4rkYaHxCXM1ASnpnmVFSPy0Z-fruFseazDyNZnsNU2bsF3HQTOVEyN4BF4MfD41e4guvg0l210isYXgIAVqXw9HYP6NGHXG3e7ZvmhsGESkj5HKGJTORC8RRyZorM68A6kWA192jeQ54Pjy-jp5dR59IGaqvdMZtx6Q3Pg8AulzuIUGrHsH40XaIf5x_D2u5Ye60Pug3AKOgH4WArdnpwBXOaeUjzIfCrpGoQRpGF2a06mzP0k-U1DhMsbSoUNbBQwliUNfUFvKgbQK9idatd2EQHU--98bBN2XQg02jRSwjC4oTsNacOYeDAakL8BnlYuF_yX321jYNSIb0qeKjB2y6bpYKUTficihzGKxxPaSGMRaVM0JUXbY-UlH8B">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=hZRdb9owFIb_ypGvwhRBCE0rUvWia6dq2vqhlbYXSy8MMdSqsSPHgSGU_77jBIjJgCEhbJ_zPuf1sc2aLEjc94nhRjASk2udFlwqyJRh0nA1Z4ZpoDLFLxVq9ovR1OsQn0y4nhTckHhNMqpNTuLfa8JTRBRSYdysMrab_CHxWeCTFYnDAf5SYzQK1mXpbzRYrt-IcFaLorBWnTsisqCiwKyLIGj02lFrlvPcKF0jwqhGXBxAhKGDECx1IDir9YMorI27-okSyI_JigmhlqQs332y5Fi46cLSwui2Pc0WMy5xcvdwS0qfjJ143alduBvahExxWfX2fedzGZ4Cv97cnAJHr8eog1PU5-93p6jXwTHqWYvqqoZtpG4K9o8BoxbQ0YRt3uZENx6PEc9bxD3Vzf9OqW0UwXg7UnuFej0YFVqC-WDwKdU4rkYaHxCXM1ASnpnmVFSPy0Z-fruFseazDyNZnsNU2bsF3HQTOVEyN4BF4MfD41e4guvg0l210isYXgIAVqXw9HYP6NGHXG3e7ZvmhsGESkj5HKGJTORC8RRyZorM68A6kWA192jeQ54Pjy-jp5dR59IGaqvdMZtx6Q3Pg8AulzuIUGrHsH40XaIf5x_D2u5Ye60Pug3AKOgH4WArdnpwBXOaeUjzIfCrpGoQRpGF2a06mzP0k-U1DhMsbSoUNbBQwliUNfUFvKgbQK9idatd2EQHU--98bBN2XQg02jRSwjC4oTsNacOYeDAakL8BnlYuF_yX321jYNSIb0qeKjB2y6bpYKUTficihzGKxxPaSGMRaVM0JUXbY-UlH8B" aria-label="Run this circuit in the simulator"><img src="/img/guides/potentiometer.webp" width="1200" height="675" loading="eager" alt="Potentiometer and analogRead wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>10 kΩ potentiometer</span><span>LED</span><span>220 Ω resistor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Potentiometer, outer leg</td><td class="pin">5V</td><td class="why">top of the range</td></tr><tr><td>Potentiometer, other outer leg</td><td class="pin">GND</td><td class="why">bottom of the range</td></tr><tr><td>Potentiometer, middle leg (wiper)</td><td class="pin">A0</td><td class="why">the voltage the knob sets</td></tr><tr><td>Resistor → LED</td><td class="pin">pin 9</td><td class="why">a PWM pin, so it can dim</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// Turn the knob: the reading on Serial and the LED brightness follow it.</span>
+const int KNOB = A0;
+const int LED = 9;   <span class="c">// a PWM pin, so analogWrite can dim it</span>
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(KNOB);                  <span class="c">// 0 to 1023</span>
+  int brightness = map(raw, 0, 1023, 0, 255);  <span class="c">// analogWrite takes 0 to 255</span>
+  float volts = raw * (5.0 / 1023.0);
+
+  analogWrite(LED, brightness);
+
+  Serial.print(&quot;raw:&quot;);
+  Serial.print(raw);
+  Serial.print(&quot;,brightness:&quot;);
+  Serial.print(brightness);
+  Serial.print(&quot;,volts:&quot;);
+  Serial.println(volts);                       <span class="c">// two decimals by default</span>
+  delay(50);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRdb9owFIb_ypGvwhRBCE0rUvWia6dq2vqhlbYXSy8MMdSqsSPHgSGU_77jBIjJgCEhbJ_zPuf1sc2aLEjc94nhRjASk2udFlwqyJRh0nA1Z4ZpoDLFLxVq9ovR1OsQn0y4nhTckHhNMqpNTuLfa8JTRBRSYdysMrab_CHxWeCTFYnDAf5SYzQK1mXpbzRYrt-IcFaLorBWnTsisqCiwKyLIGj02lFrlvPcKF0jwqhGXBxAhKGDECx1IDir9YMorI27-okSyI_JigmhlqQs332y5Fi46cLSwui2Pc0WMy5xcvdwS0qfjJ143alduBvahExxWfX2fedzGZ4Cv97cnAJHr8eog1PU5-93p6jXwTHqWYvqqoZtpG4K9o8BoxbQ0YRt3uZENx6PEc9bxD3Vzf9OqW0UwXg7UnuFej0YFVqC-WDwKdU4rkYaHxCXM1ASnpnmVFSPy0Z-fruFseazDyNZnsNU2bsF3HQTOVEyN4BF4MfD41e4guvg0l210isYXgIAVqXw9HYP6NGHXG3e7ZvmhsGESkj5HKGJTORC8RRyZorM68A6kWA192jeQ54Pjy-jp5dR59IGaqvdMZtx6Q3Pg8AulzuIUGrHsH40XaIf5x_D2u5Ye60Pug3AKOgH4WArdnpwBXOaeUjzIfCrpGoQRpGF2a06mzP0k-U1DhMsbSoUNbBQwliUNfUFvKgbQK9idatd2EQHU--98bBN2XQg02jRSwjC4oTsNacOYeDAakL8BnlYuF_yX321jYNSIb0qeKjB2y6bpYKUTficihzGKxxPaSGMRaVM0JUXbY-UlH8B">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The Uno reads analog pins A0–A5 with a 10-bit converter: 0 V gives 0, 5 V gives 1023.</li><li><code>map(raw, 0, 1023, 0, 255)</code> rescales the reading to the 0–255 range that <code>analogWrite</code> expects.</li><li>Volts = reading × 5.0 ÷ 1023. Use 5.0, not 5, or integer maths rounds everything to 0.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Drag the knob (or its slider in the panel) and watch the LED and the Plotter.</li><li>Steer a servo with it instead: the <a href="/circuit/#ex=knob-servo">knob steers a servo example</a>.</li><li>Swap the two outer legs and the knob works backwards.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Reading stuck at 0 or 1023:</strong> the wiper (middle leg) is not on the analog pin, or one outer leg is not connected.</li><li><strong>LED does not dim, only on or off:</strong> it is on a pin without PWM. Use 3, 5, 6, 9, 10 or 11.</li><li><strong>Reading jitters by a few counts:</strong> normal on real hardware; average several readings.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>What range does analogRead return on an Arduino Uno?</summary><p>0 to 1023. The Uno has a 10-bit analog-to-digital converter, so 0 V reads 0 and 5 V reads 1023, about 4.9 mV per step.</p></details><details><summary>How do I wire a potentiometer to an Arduino?</summary><p>The two outer legs go to 5V and GND, and the middle leg (the wiper) goes to an analog pin such as A0. Turning the knob moves the wiper voltage between 0 and 5 V, which analogRead(A0) reports as 0 to 1023.</p></details><details><summary>How do I convert analogRead to volts?</summary><p>Multiply the reading by 5.0 and divide by 1023: float volts = analogRead(A0) * (5.0 / 1023.0). Use a decimal number like 5.0 so the maths is not done in whole numbers.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-potentiometer.md">/ai/arduino-potentiometer.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
