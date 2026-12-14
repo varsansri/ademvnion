@@ -8,8 +8,20 @@ import { PinStrip } from './ui/PinStrip'
 import { ProjectTitle, ShareButton, useOpenSharedLink } from './ui/ProjectBar'
 
 // Loaded after first paint: the menu and chart libraries are large and not needed to see the board.
-const ExamplesMenu = lazy(() => import('./ui/ExamplesMenu').then((m) => ({ default: m.ExamplesMenu })))
-const Plotter = lazy(() => import('./ui/Plotter').then((m) => ({ default: m.Plotter })))
+// After a new release the old file names are gone; a page left open reloads once
+// (the project is autosaved) instead of breaking.
+function freshImport<T>(load: () => Promise<T>): Promise<T> {
+  return load().then((m) => { sessionStorage.removeItem('adem-circuit:reloaded'); return m }, (err) => {
+    if (!sessionStorage.getItem('adem-circuit:reloaded')) {
+      sessionStorage.setItem('adem-circuit:reloaded', '1')
+      location.reload()
+      return new Promise<T>(() => {})
+    }
+    throw err
+  })
+}
+const ExamplesMenu = lazy(() => freshImport(() => import('./ui/ExamplesMenu')).then((m) => ({ default: m.ExamplesMenu })))
+const Plotter = lazy(() => freshImport(() => import('./ui/Plotter')).then((m) => ({ default: m.Plotter })))
 const ExamplesPlaceholder = () => (
   <button className="text-btn" disabled>
     Examples

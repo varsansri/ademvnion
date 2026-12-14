@@ -24,6 +24,7 @@ async function newPage(width = 1440, height = 900) {
   const page = await browser.newPage()
   await page.setViewport({ width, height })
   page.on('pageerror', (e) => errors.push(e.message))
+  page.on('response', (r) => { if (r.status() >= 400 && r.status() !== 429) console.log('   (', r.status(), r.url().slice(0, 120), ')') })
   page.on('console', (m) => { if (m.type() === 'error' && !/umami|hb\.js|hanubees|net::ERR|429/i.test(m.text())) errors.push(m.text()) })
   // Capture what Share copies.
   await page.evaluateOnNewDocument(() => {
