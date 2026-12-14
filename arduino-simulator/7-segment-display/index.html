@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino 7 Segment Display: Wiring and Code to Count 0-9 (Free Simulator)</title>
+<meta name="description" content="Wire a single-digit 7-segment display to an Arduino, light the segments that make each digit, and count from 0 to 9. Common cathode and common anode explained, with a free simulator.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/7-segment-display/">
+<meta property="og:title" content="Arduino 7 Segment Display: Wiring and Code to Count 0-9 (Free Simulator)">
+<meta property="og:description" content="Wire a single-digit 7-segment display to an Arduino, light the segments that make each digit, and count from 0 to 9. Common cathode and common anode explained, with a free simulator.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/7-segment-display/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/7-segment-display.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino 7 Segment Display: Wiring and Code to Count 0-9 (Free Simulator)">
+<meta name="twitter:description" content="Wire a single-digit 7-segment display to an Arduino, light the segments that make each digit, and count from 0 to 9. Common cathode and common anode explained, with a free simulator.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/7-segment-display.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino 7-segment display","description":"Wire a single-digit 7-segment display to an Arduino, light the segments that make each digit, and count from 0 to 9. Common cathode and common anode explained, with a free simulator.","url":"https://ademvnion.com/arduino-simulator/7-segment-display/","image":"https://ademvnion.com/img/guides/7-segment-display.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"7-segment display","item":"https://ademvnion.com/arduino-simulator/7-segment-display/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect a 7 segment display to an Arduino?","acceptedAnswer":{"@type":"Answer","text":"Connect segments a-g and DP to eight digital pins, each through a 220 Ω resistor, and the common pin to GND (common cathode) or 5V (common anode). Then set the pins HIGH or LOW for each digit."}},{"@type":"Question","name":"How do I know if my 7 segment display is common anode or common cathode?","acceptedAnswer":{"@type":"Answer","text":"Connect the common pin to GND and touch one segment pin to 5V through a 220 Ω resistor. If it lights, it is common cathode. If not, try the common pin on 5V and the segment on GND: then it is common anode."}},{"@type":"Question","name":"What is the binary code for each digit on a 7 segment display?","acceptedAnswer":{"@type":"Answer","text":"With bit 0 as segment a up to bit 6 as g: 0 = 0b0111111, 1 = 0b0000110, 2 = 0b1011011, 3 = 0b1001111, 4 = 0b1100110, 5 = 0b1101101, 6 = 0b1111101, 7 = 0b0000111, 8 = 0b1111111, 9 = 0b1101111."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>7-segment display</span></p>
+<div class="top">
+<h1>Arduino 7-segment display</h1>
+<p class="lede">A 7-segment display is eight LEDs in the shape of a digit: segments a to g and a dot. Light the right ones and you get any number from 0 to 9. A table of ten bytes holds which segments each digit needs.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRvb6JAEMa_ymSTSzBdLaBVwfZFr71rfNE_qTb3opoLyJ5ugrsE1nrG8N1vYEHpNQAhbnh2nt8Mw6xH8kFcixLFVciIS27jYMeFhFE3YestEwoCnkShdyCUrHi82nFF3COJvFglxH0_Eh6gayck7qtDxE4Pf4k7MCk5ENfu4-opFaPhmKa08BR862wslMLc1-5BxUxWcruVAkNXntrIgGVFyVDGqMQsIGm6pGTPY1YpbZ8l8MqaP-eNeMa6JSklfiVCv4DetLPNSHKRv-7yVP3ebsN-b8L267D9NuxdE3ZQhx20Ye-bsFd12Ks27I8m7LAOO2zD_mzCjuqwozbsQxN2XIcdt_b2pYnr1HGd1lF4fuxZTeiHp3sdUMFjAjwzQXbeLi_hTu7wiJtdB6QAD_T56han6-ufAMUwhg9rrjA6YSspgt5CIGimAxPwuuuMhQUkYHfHFNQGHVIVIjgYj7ZEAZYEP6evs_nvl-kT3IA9WYic9Yw5_INiELFYJ3PBx4wmBpUFedDr9XJ1WFHXJ3juv58-TOezd8tcYsxxIQBM37TyiwJgJrPQ8LIsU2uW1qxMKePsUjPP3n6hWRXv4KRlt9auSs06a8Nq3kIbVeJKbVzhWRbkmrMQad6pD8kDSDZyb_D8C2GfKPhShlm7O_p9_8gY8u0EO2BOcLmGES4XF0UAaKMX_oq5Ysb5e1xAQrP-vjIvMIpG5qFLCkmnM8nMafZT6x_RvBCMTM_lMrWLjP-Li7C4k3OCj9dQBY1RygrG8XnEsTQiCs9v85e3ua5ixmLuhT2frbkwnKFpfk4ZSvk1o9DtEHB9Aw6ulX7kHRUU976B3ZnoppdDHPL1BoccZ1kGAYjd1mdxon1FGVGM_FAYQheH_WF4cAycEvPUNLxJ-g8">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=hZRvb6JAEMa_ymSTSzBdLaBVwfZFr71rfNE_qTb3opoLyJ5ugrsE1nrG8N1vYEHpNQAhbnh2nt8Mw6xH8kFcixLFVciIS27jYMeFhFE3YestEwoCnkShdyCUrHi82nFF3COJvFglxH0_Eh6gayck7qtDxE4Pf4k7MCk5ENfu4-opFaPhmKa08BR862wslMLc1-5BxUxWcruVAkNXntrIgGVFyVDGqMQsIGm6pGTPY1YpbZ8l8MqaP-eNeMa6JSklfiVCv4DetLPNSHKRv-7yVP3ebsN-b8L267D9NuxdE3ZQhx20Ye-bsFd12Ks27I8m7LAOO2zD_mzCjuqwozbsQxN2XIcdt_b2pYnr1HGd1lF4fuxZTeiHp3sdUMFjAjwzQXbeLi_hTu7wiJtdB6QAD_T56han6-ufAMUwhg9rrjA6YSspgt5CIGimAxPwuuuMhQUkYHfHFNQGHVIVIjgYj7ZEAZYEP6evs_nvl-kT3IA9WYic9Yw5_INiELFYJ3PBx4wmBpUFedDr9XJ1WFHXJ3juv58-TOezd8tcYsxxIQBM37TyiwJgJrPQ8LIsU2uW1qxMKePsUjPP3n6hWRXv4KRlt9auSs06a8Nq3kIbVeJKbVzhWRbkmrMQad6pD8kDSDZyb_D8C2GfKPhShlm7O_p9_8gY8u0EO2BOcLmGES4XF0UAaKMX_oq5Ysb5e1xAQrP-vjIvMIpG5qFLCkmnM8nMafZT6x_RvBCMTM_lMrWLjP-Li7C4k3OCj9dQBY1RygrG8XnEsTQiCs9v85e3ua5ixmLuhT2frbkwnKFpfk4ZSvk1o9DtEHB9Aw6ulX7kHRUU976B3ZnoppdDHPL1BoccZ1kGAYjd1mdxon1FGVGM_FAYQheH_WF4cAycEvPUNLxJ-g8" aria-label="Run this circuit in the simulator"><img src="/img/guides/7-segment-display.webp" width="1200" height="675" loading="eager" alt="7-segment display wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>Single-digit 7-segment display (common cathode)</span><span>8 × 220 Ω resistors on real hardware</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>Segments a–g</td><td class="pin">pins 2–8</td><td class="why">through a 220 Ω resistor each</td></tr><tr><td>DP (dot)</td><td class="pin">pin 9</td><td class="why"></td></tr><tr><td>COM</td><td class="pin">GND</td><td class="why">common cathode; 5V for common anode</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// Count 0-9 on a common-cathode 7-segment display, one digit a second.</span>
+<span class="c">// Segments a-g on pins 2-8, the dot on pin 9.</span>
+const int FIRST_PIN = 2;
+
+<span class="c">// One byte per digit: bit 0 = segment a ... bit 6 = segment g.</span>
+const byte DIGITS[10] = {
+  0b0111111,  <span class="c">// 0</span>
+  0b0000110,  <span class="c">// 1</span>
+  0b1011011,  <span class="c">// 2</span>
+  0b1001111,  <span class="c">// 3</span>
+  0b1100110,  <span class="c">// 4</span>
+  0b1101101,  <span class="c">// 5</span>
+  0b1111101,  <span class="c">// 6</span>
+  0b0000111,  <span class="c">// 7</span>
+  0b1111111,  <span class="c">// 8</span>
+  0b1101111   <span class="c">// 9</span>
+};
+
+void show(int digit, bool dot) {
+  for (int s = 0; s &lt; 7; s++) {
+    digitalWrite(FIRST_PIN + s, bitRead(DIGITS[digit], s));
+  }
+  digitalWrite(FIRST_PIN + 7, dot);
+}
+
+void setup() {
+  for (int p = FIRST_PIN; p &lt; FIRST_PIN + 8; p++) pinMode(p, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  for (int n = 0; n &lt;= 9; n++) {
+    show(n, n % 2);   <span class="c">// the dot lights on odd numbers</span>
+    Serial.println(n);
+    delay(1000);
+  }
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRvb6JAEMa_ymSTSzBdLaBVwfZFr71rfNE_qTb3opoLyJ5ugrsE1nrG8N1vYEHpNQAhbnh2nt8Mw6xH8kFcixLFVciIS27jYMeFhFE3YestEwoCnkShdyCUrHi82nFF3COJvFglxH0_Eh6gayck7qtDxE4Pf4k7MCk5ENfu4-opFaPhmKa08BR862wslMLc1-5BxUxWcruVAkNXntrIgGVFyVDGqMQsIGm6pGTPY1YpbZ8l8MqaP-eNeMa6JSklfiVCv4DetLPNSHKRv-7yVP3ebsN-b8L267D9NuxdE3ZQhx20Ye-bsFd12Ks27I8m7LAOO2zD_mzCjuqwozbsQxN2XIcdt_b2pYnr1HGd1lF4fuxZTeiHp3sdUMFjAjwzQXbeLi_hTu7wiJtdB6QAD_T56han6-ufAMUwhg9rrjA6YSspgt5CIGimAxPwuuuMhQUkYHfHFNQGHVIVIjgYj7ZEAZYEP6evs_nvl-kT3IA9WYic9Yw5_INiELFYJ3PBx4wmBpUFedDr9XJ1WFHXJ3juv58-TOezd8tcYsxxIQBM37TyiwJgJrPQ8LIsU2uW1qxMKePsUjPP3n6hWRXv4KRlt9auSs06a8Nq3kIbVeJKbVzhWRbkmrMQad6pD8kDSDZyb_D8C2GfKPhShlm7O_p9_8gY8u0EO2BOcLmGES4XF0UAaKMX_oq5Ysb5e1xAQrP-vjIvMIpG5qFLCkmnM8nMafZT6x_RvBCMTM_lMrWLjP-Li7C4k3OCj9dQBY1RygrG8XnEsTQiCs9v85e3ua5ixmLuhT2frbkwnKFpfk4ZSvk1o9DtEHB9Aw6ulX7kHRUU976B3ZnoppdDHPL1BoccZ1kGAYjd1mdxon1FGVGM_FAYQheH_WF4cAycEvPUNLxJ-g8">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>Segments are named a (top) clockwise to f (top left), g is the middle bar and DP the dot. Each one is an LED with its own pin.</li><li>Each digit is a byte in <code>DIGITS</code>; <code>bitRead(byte, s)</code> says whether segment s is on. 3 is <code>0b1001111</code>: a, b, c, d and g.</li><li>In a <strong>common cathode</strong> display all the LEDs share GND, so HIGH lights a segment. In a <strong>common anode</strong> one they share 5V and LOW lights it: write <code>!bitRead(...)</code> instead.</li><li>Each segment needs its own resistor on real hardware. One resistor on COM makes the 8 look dimmer than the 1.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Show your own letters: <code>0b1110111</code> is A, <code>0b1111100</code> is b.</li><li>Count button presses with the <a href="/arduino-simulator/push-button/">push button guide</a> and show the count.</li><li>Switch the display to common anode in its panel, wire COM to 5V and invert the writes.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Everything is lit except the digit you want:</strong> it is common anode. Connect COM to 5V and write the inverse.</li><li><strong>Wrong shapes:</strong> the segments are on different pins than the code expects. Check a-g against the display's pinout.</li><li><strong>Some segments dimmer than others:</strong> resistors missing or shared. Use one 220 Ω per segment.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I connect a 7 segment display to an Arduino?</summary><p>Connect segments a-g and DP to eight digital pins, each through a 220 Ω resistor, and the common pin to GND (common cathode) or 5V (common anode). Then set the pins HIGH or LOW for each digit.</p></details><details><summary>How do I know if my 7 segment display is common anode or common cathode?</summary><p>Connect the common pin to GND and touch one segment pin to 5V through a 220 Ω resistor. If it lights, it is common cathode. If not, try the common pin on 5V and the segment on GND: then it is common anode.</p></details><details><summary>What is the binary code for each digit on a 7 segment display?</summary><p>With bit 0 as segment a up to bit 6 as g: 0 = 0b0111111, 1 = 0b0000110, 2 = 0b1011011, 3 = 0b1001111, 4 = 0b1100110, 5 = 0b1101101, 6 = 0b1111101, 7 = 0b0000111, 8 = 0b1111111, 9 = 0b1101111.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-7-segment-display.md">/ai/arduino-7-segment-display.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/stepper-motor/">Stepper motor 28BYJ-48</a><a href="/arduino-simulator/dht11-dht22-temperature-sensor/">Temperature sensor DHT11 / DHT22</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/keypad/">Keypad 4×4</a><a href="/arduino-simulator/pir-motion-sensor/">PIR motion sensor</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a><a href="/arduino-simulator/ldr-light-sensor/">LDR light sensor</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

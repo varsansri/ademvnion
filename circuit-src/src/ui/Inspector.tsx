@@ -6,6 +6,13 @@ const LED_COLOURS = ['red', 'green', 'blue', 'yellow', 'orange', 'white']
 const BUTTON_COLOURS = ['red', 'green', 'blue', 'yellow', 'black']
 const RESISTORS = [220, 330, 470, 1000, 4700, 10000]
 
+/** The light slider is logarithmic: 0-400 -> 1 to 10,000 lux, rounded to two figures. */
+function luxOf(v: number) {
+  const lux = Math.pow(10, v / 100)
+  const mag = Math.pow(10, Math.floor(Math.log10(lux)) - 1)
+  return Math.max(1, Math.round(lux / mag) * mag)
+}
+
 function ohms(v: number) {
   return v >= 1000 ? `${v / 1000} kΩ` : `${v} Ω`
 }
@@ -95,6 +102,89 @@ export function Inspector() {
             <option value={0x3f}>0x3F</option>
           </select>
         </label>
+      )}
+
+      {part.type === 'oled' && (
+        <label className="field">
+          <span>I2C address</span>
+          <select value={Number(part.attrs.address)} onChange={(e) => setAttr(part.id, 'address', Number(e.target.value))}>
+            <option value={0x3c}>0x3C</option>
+            <option value={0x3d}>0x3D</option>
+          </select>
+        </label>
+      )}
+
+      {part.type === 'segment' && (
+        <>
+          <label className="field">
+            <span>Type</span>
+            <select value={String(part.attrs.common)} onChange={(e) => setAttr(part.id, 'common', e.target.value)}>
+              <option value="cathode">Common cathode (COM to GND)</option>
+              <option value="anode">Common anode (COM to 5V)</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Colour</span>
+            <select value={String(part.attrs.color)} onChange={(e) => setAttr(part.id, 'color', e.target.value)}>
+              {['red', 'green', 'blue', 'yellow', 'white'].map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </label>
+        </>
+      )}
+
+      {part.type === 'dht' && (
+        <>
+          <label className="field">
+            <span>Model</span>
+            <select value={String(part.attrs.model)} onChange={(e) => setAttr(part.id, 'model', e.target.value)}>
+              <option value="DHT22">DHT22</option>
+              <option value="DHT11">DHT11</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Temperature <b className="num">{part.attrs.temp} °C</b></span>
+            <input type="range" min={part.attrs.model === 'DHT11' ? 0 : -40} max={part.attrs.model === 'DHT11' ? 50 : 80} step={0.5}
+              value={Number(part.attrs.temp)} data-testid="dht-temp"
+              onPointerDown={() => checkpoint()}
+              onChange={(e) => setAttr(part.id, 'temp', Number(e.target.value), false)} />
+          </label>
+          <label className="field">
+            <span>Humidity <b className="num">{part.attrs.hum}%</b></span>
+            <input type="range" min={0} max={100} value={Number(part.attrs.hum)} data-testid="dht-hum"
+              onPointerDown={() => checkpoint()}
+              onChange={(e) => setAttr(part.id, 'hum', Number(e.target.value), false)} />
+          </label>
+        </>
+      )}
+
+      {part.type === 'joystick' && (['x', 'y'] as const).map((axis) => (
+        <label className="field" key={axis}>
+          <span>{axis === 'x' ? 'Left / right' : 'Down / up'} <b className="num">{part.attrs[axis]}</b></span>
+          <input type="range" min={-100} max={100} value={Number(part.attrs[axis] ?? 0)}
+            onPointerDown={() => checkpoint()}
+            onChange={(e) => setAttr(part.id, axis, Number(e.target.value), false)} />
+        </label>
+      ))}
+
+      {part.type === 'ldr' && (
+        <label className="field">
+          <span>Light <b className="num">{part.attrs.lux} lux</b></span>
+          <input type="range" min={0} max={400} value={Math.round(Math.log10(Math.max(1, Number(part.attrs.lux))) * 100)} data-testid="ldr-lux"
+            onPointerDown={() => checkpoint()}
+            onChange={(e) => setAttr(part.id, 'lux', luxOf(Number(e.target.value)), false)} />
+        </label>
+      )}
+
+      {part.type === 'pir' && (
+        <>
+          <label className="field">
+            <span>Stays on for</span>
+            <select value={Number(part.attrs.hold)} onChange={(e) => setAttr(part.id, 'hold', Number(e.target.value))}>
+              {[1, 3, 5, 10].map((v) => <option key={v} value={v}>{v} s after motion</option>)}
+            </select>
+          </label>
+          <button className="ghost" onClick={() => useCircuit.getState().motion(part.id)}>Make motion</button>
+        </>
       )}
 
       {part.type !== 'uno' && (

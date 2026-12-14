@@ -880,7 +880,7 @@ void loop() {
         'how': [
             'Your sketch is compiled by the official Arduino toolchain for the Uno, the same one the Arduino IDE uses, so error messages read exactly as they would there.',
             'The compiled program then runs on an ATmega328P emulated in your browser, with the Serial Monitor and Serial Plotter built in.',
-            'Libraries included: Servo, Wire, LiquidCrystal and LiquidCrystal I2C. Projects save in your browser and can be shared as a link.',
+            'Libraries included: Servo, Stepper, Wire, LiquidCrystal, LiquidCrystal I2C, Keypad, DHT sensor library, Adafruit SSD1306 and Adafruit GFX. Projects save in your browser and can be shared as a link.',
         ],
         'try': [
             'Delete a semicolon and press Run to see an error underlined on its line.',
@@ -902,6 +902,9 @@ void loop() {
         ],
     },
 ]
+
+from guides_batch2 import batch2  # noqa: E402
+GUIDES += batch2(circuit, part)
 
 SITE = 'https://ademvnion.com'
 for g in GUIDES:

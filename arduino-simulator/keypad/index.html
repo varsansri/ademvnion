@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino 4x4 Keypad: Wiring, Keypad Library Code and a Password Lock</title>
+<meta name="description" content="Wire a 4x4 membrane keypad to an Arduino, read keys with the Keypad library, and build a simple code lock. Free simulator included: click the keys to try it.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/keypad/">
+<meta property="og:title" content="Arduino 4x4 Keypad: Wiring, Keypad Library Code and a Password Lock">
+<meta property="og:description" content="Wire a 4x4 membrane keypad to an Arduino, read keys with the Keypad library, and build a simple code lock. Free simulator included: click the keys to try it.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/keypad/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/keypad.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino 4x4 Keypad: Wiring, Keypad Library Code and a Password Lock">
+<meta name="twitter:description" content="Wire a 4x4 membrane keypad to an Arduino, read keys with the Keypad library, and build a simple code lock. Free simulator included: click the keys to try it.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/keypad.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino 4×4 keypad","description":"Wire a 4x4 membrane keypad to an Arduino, read keys with the Keypad library, and build a simple code lock. Free simulator included: click the keys to try it.","url":"https://ademvnion.com/arduino-simulator/keypad/","image":"https://ademvnion.com/img/guides/keypad.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Keypad 4×4","item":"https://ademvnion.com/arduino-simulator/keypad/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect a 4x4 keypad to an Arduino?","acceptedAnswer":{"@type":"Answer","text":"The 8 wires go to 8 digital pins: the first 4 are the rows (R1-R4), the last 4 the columns (C1-C4). List them in rowPins and colPins in the same order and pass them to the Keypad library."}},{"@type":"Question","name":"Does a membrane keypad need resistors?","acceptedAnswer":{"@type":"Answer","text":"No. The Keypad library turns on the Arduino's internal pull-up resistors on the row pins, so the keypad wires go straight to the pins."}},{"@type":"Question","name":"How do I make a password lock with a keypad on Arduino?","acceptedAnswer":{"@type":"Answer","text":"Collect key presses into a small buffer, and when # is pressed compare it with the stored code using strcmp. On a match, move a servo or switch a relay; * clears the entry."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Keypad 4×4</span></p>
+<div class="top">
+<h1>Arduino 4×4 keypad</h1>
+<p class="lede">A 4×4 keypad is 16 buttons on 8 wires: 4 rows and 4 columns. The Keypad library scans them for you and hands back the key that was pressed, so a code lock takes a few lines.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=jVTbctpIEP2V3vEDwh4TBAIDjncrS1ybrXUKFyblB8SDLE1gyvKMajSEuCh9Rz4oP7bdutm4AoSHRtOX092ne2bLvrGRy5mVNhZsxD6YaC2VBu_nDw8exXMSRIyzUJpwLS0bbVkSGJuy0XzLZIT-a6XRbp8TUR--s5HX5uyZjTpd_A-sNRiwzTJexhSw7ktcnYdCO0XsudvbCV5wtpFGvEq9IYSgqmkHN5EKz1OXZZw9vPIoCiysQzImWqq8nUVd3aZzDLZzCHawD7Z7DLZ7CPZiH6x3DNY7BNvfB9s7Ajs-yG1vH2z_GOxBbr19sBfHYA9y290HOzgGe5DbzhtYBGahjmjh370D73t1v4CUEOvwsQXjWIaPYFeCbOkI6IKA2-l6pFNw0vIVxp5CGIvApC2YoecN3Fx_BK0A04LbhXSlN2mOJyLQBnQiFMadSBXGa8z0_r88bWv1p698FWqVWnh4tgKmk_s7uALvckc7ntzU2lVg8sLm5LqYk2mBtq2vALYNt8Gh0SHRJfGhkfHC4NGxR6JP4u_acEHHAYkhiXFtOKVjm8QJiY-NzFcZVpBXZPTmVqqyCEo_5DDgcMGhn10CIEFT93zqld6hjnPvutgeB49Dl0On9B6752OPuCiIqcZyBcXZeQoeBX4-BYlDzTd5VQGvwHnOHc-5al6-0JoTdnc9nl7P5pTbZzRLn1VcCmWFEdF8uKh6i4Va2hW6tnOYb1pGkAq7TpxmQTMO-TPui-NiA5Mvs9svM0oIcCeMDOLWg1hK5Qz77faOOjG4hrFyfDajjaIFo63j5Vr5jLyzOmOsdZ2wGjrWVBDTWgqLdDhNZI_oa8OGQJS2K6mWoMQGNkEKCT7WqYgIQn4F5w8MboLBVozKWyvUOfAVjblMBzUpBRWLkguyPGgdg5HLlUVlak34lDilNy9pbhJa5f-m-eav1QXgXzicCd4Un8EIP--Nxl6Io4IbiovkUtogvjfSFvxXkZ_-_ecTRt1M7ivXnTECZCDiVOw0fPrS8Bvn363bZ2N6BZDissJXWUrI9zDYQ-vZ2aIY6C-wHSqOhlv_cMqRVg2bvy319oC0qYi_5qnz7WHZ_w">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=jVTbctpIEP2V3vEDwh4TBAIDjncrS1ybrXUKFyblB8SDLE1gyvKMajSEuCh9Rz4oP7bdutm4AoSHRtOX092ne2bLvrGRy5mVNhZsxD6YaC2VBu_nDw8exXMSRIyzUJpwLS0bbVkSGJuy0XzLZIT-a6XRbp8TUR--s5HX5uyZjTpd_A-sNRiwzTJexhSw7ktcnYdCO0XsudvbCV5wtpFGvEq9IYSgqmkHN5EKz1OXZZw9vPIoCiysQzImWqq8nUVd3aZzDLZzCHawD7Z7DLZ7CPZiH6x3DNY7BNvfB9s7Ajs-yG1vH2z_GOxBbr19sBfHYA9y290HOzgGe5DbzhtYBGahjmjh370D73t1v4CUEOvwsQXjWIaPYFeCbOkI6IKA2-l6pFNw0vIVxp5CGIvApC2YoecN3Fx_BK0A04LbhXSlN2mOJyLQBnQiFMadSBXGa8z0_r88bWv1p698FWqVWnh4tgKmk_s7uALvckc7ntzU2lVg8sLm5LqYk2mBtq2vALYNt8Gh0SHRJfGhkfHC4NGxR6JP4u_acEHHAYkhiXFtOKVjm8QJiY-NzFcZVpBXZPTmVqqyCEo_5DDgcMGhn10CIEFT93zqld6hjnPvutgeB49Dl0On9B6752OPuCiIqcZyBcXZeQoeBX4-BYlDzTd5VQGvwHnOHc-5al6-0JoTdnc9nl7P5pTbZzRLn1VcCmWFEdF8uKh6i4Va2hW6tnOYb1pGkAq7TpxmQTMO-TPui-NiA5Mvs9svM0oIcCeMDOLWg1hK5Qz77faOOjG4hrFyfDajjaIFo63j5Vr5jLyzOmOsdZ2wGjrWVBDTWgqLdDhNZI_oa8OGQJS2K6mWoMQGNkEKCT7WqYgIQn4F5w8MboLBVozKWyvUOfAVjblMBzUpBRWLkguyPGgdg5HLlUVlak34lDilNy9pbhJa5f-m-eav1QXgXzicCd4Un8EIP--Nxl6Io4IbiovkUtogvjfSFvxXkZ_-_ecTRt1M7ivXnTECZCDiVOw0fPrS8Bvn363bZ2N6BZDissJXWUrI9zDYQ-vZ2aIY6C-wHSqOhlv_cMqRVg2bvy319oC0qYi_5qnz7WHZ_w" aria-label="Run this circuit in the simulator"><img src="/img/guides/keypad.webp" width="1200" height="675" loading="eager" alt="Keypad 4×4 wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>4×4 membrane keypad</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>R1–R4 (rows)</td><td class="pin">pins 9, 8, 7, 6</td><td class="why">read</td></tr><tr><td>C1–C4 (columns)</td><td class="pin">pins 5, 4, 3, 2</td><td class="why">scanned one at a time</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// 4x4 keypad code lock. Click the keys: type 1234 then #.</span>
+<span class="c">// * clears. The L LED on pin 13 shows locked or open.</span>
+#include &lt;Keypad.h&gt;
+
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;A&#x27;},
+  {&#x27;4&#x27;, &#x27;5&#x27;, &#x27;6&#x27;, &#x27;B&#x27;},
+  {&#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;, &#x27;C&#x27;},
+  {&#x27;*&#x27;, &#x27;0&#x27;, &#x27;#&#x27;, &#x27;D&#x27;}
+};
+byte rowPins[ROWS] = {9, 8, 7, 6};  <span class="c">// R1-R4</span>
+byte colPins[COLS] = {5, 4, 3, 2};  <span class="c">// C1-C4</span>
+
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+const char SECRET[] = &quot;1234&quot;;
+char entered[9];
+byte length = 0;
+
+void setup() {
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+  Serial.println(&quot;Type the code, then #&quot;);
+}
+
+void loop() {
+  char key = keypad.getKey();   <span class="c">// 0 when nothing new was pressed</span>
+  if (!key) return;
+
+  if (key == &#x27;#&#x27;) {
+    entered[length] = 0;
+    bool right = strcmp(entered, SECRET) == 0;
+    Serial.println();
+    Serial.println(right ? &quot;Open&quot; : &quot;Wrong code&quot;);
+    digitalWrite(13, right ? HIGH : LOW);
+    length = 0;
+  } else if (key == &#x27;*&#x27;) {
+    length = 0;
+    Serial.println();
+    Serial.println(&quot;Cleared&quot;);
+  } else if (length &lt; 8) {
+    entered[length++] = key;
+    Serial.print(&#x27;*&#x27;);            <span class="c">// don&#x27;t show the code itself</span>
+  }
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=jVTbctpIEP2V3vEDwh4TBAIDjncrS1ybrXUKFyblB8SDLE1gyvKMajSEuCh9Rz4oP7bdutm4AoSHRtOX092ne2bLvrGRy5mVNhZsxD6YaC2VBu_nDw8exXMSRIyzUJpwLS0bbVkSGJuy0XzLZIT-a6XRbp8TUR--s5HX5uyZjTpd_A-sNRiwzTJexhSw7ktcnYdCO0XsudvbCV5wtpFGvEq9IYSgqmkHN5EKz1OXZZw9vPIoCiysQzImWqq8nUVd3aZzDLZzCHawD7Z7DLZ7CPZiH6x3DNY7BNvfB9s7Ajs-yG1vH2z_GOxBbr19sBfHYA9y290HOzgGe5DbzhtYBGahjmjh370D73t1v4CUEOvwsQXjWIaPYFeCbOkI6IKA2-l6pFNw0vIVxp5CGIvApC2YoecN3Fx_BK0A04LbhXSlN2mOJyLQBnQiFMadSBXGa8z0_r88bWv1p698FWqVWnh4tgKmk_s7uALvckc7ntzU2lVg8sLm5LqYk2mBtq2vALYNt8Gh0SHRJfGhkfHC4NGxR6JP4u_acEHHAYkhiXFtOKVjm8QJiY-NzFcZVpBXZPTmVqqyCEo_5DDgcMGhn10CIEFT93zqld6hjnPvutgeB49Dl0On9B6752OPuCiIqcZyBcXZeQoeBX4-BYlDzTd5VQGvwHnOHc-5al6-0JoTdnc9nl7P5pTbZzRLn1VcCmWFEdF8uKh6i4Va2hW6tnOYb1pGkAq7TpxmQTMO-TPui-NiA5Mvs9svM0oIcCeMDOLWg1hK5Qz77faOOjG4hrFyfDajjaIFo63j5Vr5jLyzOmOsdZ2wGjrWVBDTWgqLdDhNZI_oa8OGQJS2K6mWoMQGNkEKCT7WqYgIQn4F5w8MboLBVozKWyvUOfAVjblMBzUpBRWLkguyPGgdg5HLlUVlak34lDilNy9pbhJa5f-m-eav1QXgXzicCd4Un8EIP--Nxl6Io4IbiovkUtogvjfSFvxXkZ_-_ecTRt1M7ivXnTECZCDiVOw0fPrS8Bvn363bZ2N6BZDissJXWUrI9zDYQ-vZ2aIY6C-wHSqOhlv_cMqRVg2bvy319oC0qYi_5qnz7WHZ_w">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>Every key sits where a row wire crosses a column wire. Pressing it joins that row to that column.</li><li>The library sets one column LOW at a time and reads the four rows (which have pull-ups); the row that reads LOW, under the column that is LOW, is the key.</li><li><code>getKey()</code> returns a key once per press, already debounced, and 0 otherwise, so <code>loop()</code> never waits.</li><li>The code is kept as characters in a small array and compared with <code>strcmp</code>, which is lighter on the Uno's 2 KB of memory than the String class.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Click 1, 2, 3, 4 and # on the keypad in the simulator and watch the L LED come on.</li><li>Change <code>SECRET</code> to your own code.</li><li>Move a <a href="/arduino-simulator/servo-motor/">servo</a> to 90° on the right code: a door latch.</li><li>Show the typed digits on the <a href="/arduino-simulator/oled-display/">OLED</a> or <a href="/arduino-simulator/lcd-i2c/">LCD</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Wrong keys come out:</strong> rows and columns are swapped, or the pin lists are in the wrong order. Pin 1 of the ribbon is usually R1.</li><li><strong>A whole row or column never works:</strong> one of the 8 wires is loose.</li><li><strong>"Keypad.h: No such file":</strong> install the "Keypad" library by Mark Stanley and Alexander Brevig. In the simulator it is already installed.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I connect a 4x4 keypad to an Arduino?</summary><p>The 8 wires go to 8 digital pins: the first 4 are the rows (R1-R4), the last 4 the columns (C1-C4). List them in rowPins and colPins in the same order and pass them to the Keypad library.</p></details><details><summary>Does a membrane keypad need resistors?</summary><p>No. The Keypad library turns on the Arduino&#x27;s internal pull-up resistors on the row pins, so the keypad wires go straight to the pins.</p></details><details><summary>How do I make a password lock with a keypad on Arduino?</summary><p>Collect key presses into a small buffer, and when # is pressed compare it with the stored code using strcmp. On a match, move a servo or switch a relay; * clears the entry.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-keypad.md">/ai/arduino-keypad.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/stepper-motor/">Stepper motor 28BYJ-48</a><a href="/arduino-simulator/dht11-dht22-temperature-sensor/">Temperature sensor DHT11 / DHT22</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/7-segment-display/">7-segment display</a><a href="/arduino-simulator/pir-motion-sensor/">PIR motion sensor</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a><a href="/arduino-simulator/ldr-light-sensor/">LDR light sensor</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 const OUT = process.argv[2] || '.'
 const GUIDES = JSON.parse(readFileSync(new URL('./guides.json', import.meta.url)))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const WAIT = { 'lcd-i2c': 3500, 'traffic-light': 1200, 'servo-motor': 1400, 'dc-motor-l298n': 2200, pwm: 1700 }
+const WAIT = { 'lcd-i2c': 3500, 'traffic-light': 1200, 'servo-motor': 1400, 'dc-motor-l298n': 2200, pwm: 1700, 'dht11-dht22-temperature-sensor': 6500, '7-segment-display': 3300, 'stepper-motor': 2200 }
 
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true })
 const p = await b.newPage()
@@ -22,8 +22,17 @@ for (const g of GUIDES) {
   await p.waitForFunction((t) => window.__circuit?.getState().title === t, { timeout: 10000 }, g.title)
   await p.click('[data-testid=run]')
   await p.waitForFunction(() => window.__circuit.getState().status === 'running', { timeout: 60000 })
-  if (g.slug === 'serial-monitor-plotter' || g.slug === 'potentiometer') await p.click('[data-testid=plot-tab]')
+  if (['serial-monitor-plotter', 'potentiometer', 'dht11-dht22-temperature-sensor', 'ldr-light-sensor', 'joystick'].includes(g.slug)) await p.click('[data-testid=plot-tab]')
+  if (g.slug === 'joystick') await p.evaluate(() => { const s = window.__circuit.getState(); s.setAttr('joystick1', 'x', 70, false); s.setAttr('joystick1', 'y', 40, false) })
   await sleep(WAIT[g.slug] ?? 2500)
+  if (g.slug === 'keypad') {
+    for (const i of [0, 1, 2, 4, 14]) {
+      await p.evaluate((i) => window.__circuit.getState().press(`keypad1:k${i}`, true), i); await sleep(120)
+      await p.evaluate((i) => window.__circuit.getState().press(`keypad1:k${i}`, false), i); await sleep(120)
+    }
+    await sleep(300)
+  }
+  if (g.slug === 'pir-motion-sensor') { await p.click('[data-part=pir1] > *'); await sleep(400) }
   if (g.slug === 'push-button') {
     await p.evaluate(() => window.__circuit.getState().press('button1', true)); await sleep(120)
     await p.evaluate(() => window.__circuit.getState().press('button1', false)); await sleep(300)

@@ -21,6 +21,10 @@ const snap = (v: number) => Math.round(v / GRID) * GRID
 const PIN_WORDS: Record<string, string> = { A: 'A, anode +', C: 'C, cathode −', COM: 'COM, common −' }
 
 /** Lets the parts list drop onto the board without knowing its zoom. */
+
+/** Parts the visitor works with while the sketch runs; clicks go to the drawing, not to dragging. */
+const LIVE = new Set(['button', 'pot', 'joystick', 'keypad', 'pir'])
+
 export const canvasApi = {
   toWorld: (_cx: number, _cy: number): P | null => null,
   center: (): P => [200, 150],
@@ -32,6 +36,7 @@ export function Canvas() {
   const status = useCircuit((s) => s.status)
   const stats = useCircuit((s) => s.stats)
   const lcd = useCircuit((s) => s.lcd)
+  const oled = useCircuit((s) => s.oled)
   const pressed = useCircuit((s) => s.pressed)
   const fitToken = useCircuit((s) => s.fitToken)
   const running = status === 'running'
@@ -114,7 +119,7 @@ export function Canvas() {
 
   const onPartDown = (e: React.PointerEvent, id: string, type: string) => {
     if (wiring || e.button !== 0) return
-    if (running && (type === 'button' || type === 'pot')) return // the drawing handles presses and turns
+    if (running && LIVE.has(type)) return // the drawing handles presses, turns and motion
     e.preventDefault()
     e.stopPropagation()
     const part = circuit.parts.find((p) => p.id === id)!
@@ -213,12 +218,15 @@ export function Canvas() {
           <div
             key={part.id}
             data-part={part.id}
-            className={`part-wrap${sel?.kind === 'part' && sel.id === part.id ? ' sel' : ''}${running && (part.type === 'button' || part.type === 'pot') ? ' live' : ''}`}
+            className={`part-wrap${sel?.kind === 'part' && sel.id === part.id ? ' sel' : ''}${running && LIVE.has(part.type) ? ' live' : ''}`}
             style={{ left: part.x, top: part.y }}
             onPointerDown={(e) => onPartDown(e, part.id, part.type)}
           >
-            <PartView part={part} visual={visualOf(part, nets, stats)} lcd={part.type === 'lcd' ? lcd : null} running={running} />
+            <PartView part={part} visual={visualOf(part, nets, stats)} lcd={part.type === 'lcd' ? lcd : null} oled={part.type === 'oled' ? oled : null} running={running} />
             {part.type === 'sonar' && <span className="part-note num">{part.attrs.cm} cm</span>}
+            {part.type === 'dht' && <span className="part-note num">{part.attrs.temp} °C · {part.attrs.hum}%</span>}
+            {part.type === 'ldr' && <span className="part-note num">{part.attrs.lux} lux</span>}
+            {part.type === 'pir' && running && <span className="part-note">{pressed[part.id] ? 'Motion' : 'Click for motion'}</span>}
           </div>
         ))}
         <svg className="layer" aria-hidden="true">

@@ -8,6 +8,10 @@ export const PIN_COUNT = 20
 export type Level = 'high' | 'low' | 'float'
 
 export type Sonar = { trig: number; echo: number; cm: number }
+/** DHT11 / DHT22 on one data pin. */
+export type Dht = { pin: number; model: 'DHT11' | 'DHT22'; temp: number; hum: number }
+/** A 4-coil stepper behind a ULN2003: the Arduino pins on IN1-IN4. */
+export type Stepper = { id: string; pins: [number, number, number, number] }
 
 export type Inputs = {
   /** pin -> level; pins not listed float */
@@ -17,7 +21,16 @@ export type Inputs = {
   sonars: Sonar[]
   /** I2C address of the LCD, or null when none is wired */
   lcd: number | null
+  /** I2C address of the OLED, or null when none is wired */
+  oled: number | null
+  dhts: Dht[]
+  steppers: Stepper[]
+  /** Arduino pins wired straight to each other (a keypad key, a button between two pins):
+      an output on one is what the others read. */
+  links: number[][]
 }
+
+export type OledState = { on: boolean; invert: boolean; buf: Uint8Array }
 
 export type ToWorker =
   | { type: 'start'; hex: string; inputs: Inputs }
@@ -45,11 +58,13 @@ export type PinStats = {
   pulseUs: number[]
   /** rising edges per second per pin (tone frequency) */
   freq: number[]
+  /** stepper part id -> how far it has turned, in electrical degrees (90 per full step) */
+  steppers?: Record<string, number>
 }
 
 export type FromWorker =
   | { type: 'started' }
-  | ({ type: 'tick'; cycles: number; serial: string; speed: number; lcd?: LcdState } & PinStats)
+  | ({ type: 'tick'; cycles: number; serial: string; speed: number; lcd?: LcdState; oled?: OledState } & PinStats)
   | { type: 'stopped' }
   | { type: 'error'; message: string }
 
@@ -61,4 +76,4 @@ export function pinToPort(pin: number): { port: PortName; bit: number } {
   return { port: 'C', bit: pin - 14 }
 }
 
-export const NO_INPUTS: Inputs = { levels: {}, analog: {}, sonars: [], lcd: null }
+export const NO_INPUTS: Inputs = { levels: {}, analog: {}, sonars: [], lcd: null, oled: null, dhts: [], steppers: [], links: [] }

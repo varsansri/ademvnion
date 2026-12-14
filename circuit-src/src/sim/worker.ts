@@ -1,5 +1,6 @@
 // Runs the ATmega328P (Arduino Uno) in real time, off the main thread, plus the
-// parts that need cycle-accurate timing: the I2C LCD and the HC-SR04 echo.
+// parts that need cycle-accurate timing: the I2C LCD and OLED, the HC-SR04 echo,
+// the DHT11/DHT22 reply, stepper coils and pins wired straight to each other.
 import {
   CPU, avrInstruction, AVRTimer, timer0Config, timer1Config, timer2Config,
   AVRIOPort, portBConfig, portCConfig, portDConfig, AVRUSART, usart0Config, PinState,
@@ -7,9 +8,10 @@ import {
 } from 'avr8js'
 import { loadHex } from './hex'
 import { Lcd1602 } from './lcd'
+import { Ssd1306 } from './oled'
 import {
   CLOCK_HZ, PIN_COUNT, pinToPort, NO_INPUTS,
-  type FromWorker, type Inputs, type ToWorker,
+  type Dht, type FromWorker, type Inputs, type ToWorker,
 } from './protocol'
 
 const FLASH_BYTES = 0x8000
@@ -26,7 +28,17 @@ class Machine {
   adc: AVRADC
   twi: AVRTWI
   lcd = new Lcd1602()
+  oled = new Ssd1306()
+  /** which I2C device the current transfer talks to */
+  private target: 'lcd' | 'oled' | null = null
   inputs: Inputs = NO_INPUTS
+  /** DHT data pins: when the Arduino started its LOW start pulse, and pins busy replying */
+  private dhtLowAt = new Map<number, number>()
+  private dhtBusy = new Set<number>()
+  /** stepper id -> electrical angle of its coils, and the total turned */
+  private stepAngle = new Map<string, number>()
+  private stepTotal: Record<string, number> = {}
+  private linked = new Set<number>()
   serial = ''
   pins = 0
   riseAt = new Float64Array(PIN_COUNT)
@@ -59,8 +71,16 @@ class Machine {
     const handler: TWIEventHandler = {
       start: () => twi.completeStart(),
       stop: () => twi.completeStop(),
-      connectToSlave: (addr) => twi.completeConnect(addr === this.inputs.lcd),
-      writeByte: (v) => { if (this.inputs.lcd !== null) this.lcd.write(v); twi.completeWrite(true) },
+      connectToSlave: (addr) => {
+        this.target = addr === this.inputs.lcd ? 'lcd' : addr === this.inputs.oled ? 'oled' : null
+        if (this.target === 'oled') this.oled.begin()
+        twi.completeConnect(this.target !== null)
+      },
+      writeByte: (v) => {
+        if (this.target === 'lcd') this.lcd.write(v)
+        else if (this.target === 'oled') this.oled.write(v)
+        twi.completeWrite(true)
+      },
       readByte: () => twi.completeRead(0xff),
     }
     twi.eventHandler = handler
@@ -83,7 +103,86 @@ class Machine {
         }
       }
       this.applyFloats(name, first, count)
+      this.applyLinks()
+      this.watchDhts(cycle)
+      this.watchSteppers()
     })
+  }
+
+  /** Pins wired to each other: an output drives the rest; with none, a pull-up wins. */
+  applyLinks() {
+    if (this.settingFloat) return
+    this.settingFloat = true
+    for (const group of this.inputs.links) {
+      let value: boolean | null = null
+      let pullUp = false
+      for (const pin of group) {
+        const { port, bit } = pinToPort(pin)
+        const st = this.ports[port].pinState(bit)
+        if (st === PinState.High || st === PinState.Low) { value = st === PinState.High; break }
+        if (st === PinState.InputPullUp) pullUp = true
+      }
+      const level = value ?? pullUp
+      for (const pin of group) {
+        const { port, bit } = pinToPort(pin)
+        this.ports[port].setPin(bit, level)
+      }
+    }
+    this.settingFloat = false
+  }
+
+  /** DHT: the Arduino holds the line LOW (start signal), then lets go; the sensor answers. */
+  private watchDhts(cycle: number) {
+    for (const d of this.inputs.dhts) {
+      if (this.dhtBusy.has(d.pin)) continue
+      const { port, bit } = pinToPort(d.pin)
+      const st = this.ports[port].pinState(bit)
+      if (st === PinState.Low) {
+        if (!this.dhtLowAt.has(d.pin)) this.dhtLowAt.set(d.pin, cycle)
+      } else {
+        const at = this.dhtLowAt.get(d.pin)
+        this.dhtLowAt.delete(d.pin)
+        const isInput = st === PinState.Input || st === PinState.InputPullUp
+        if (at !== undefined && isInput && cycle - at >= (CLOCK_HZ / 1e6) * 500) this.dhtReply(d)
+      }
+    }
+  }
+
+  private dhtReply(d: Dht) {
+    const bytes = dhtBytes(d)
+    // [level, microseconds]: 80 us low + 80 us high, then each bit = 50 us low + 26 or 70 us high.
+    const seq: [boolean, number][] = [[false, 80], [true, 80]]
+    for (const byte of bytes) for (let i = 7; i >= 0; i--) seq.push([false, 50], [true, (byte >> i) & 1 ? 70 : 26])
+    seq.push([false, 50])
+    const { port, bit } = pinToPort(d.pin)
+    const p = this.ports[port]
+    const us = CLOCK_HZ / 1e6
+    this.dhtBusy.add(d.pin)
+    let i = 0
+    const next = () => {
+      if (i === seq.length) { p.setPin(bit, true); this.dhtBusy.delete(d.pin); return }
+      const [level, len] = seq[i++]
+      p.setPin(bit, level)
+      this.cpu.addClockEvent(next, len * us)
+    }
+    this.cpu.addClockEvent(next, 30 * us)
+  }
+
+  /** Steppers: coils IN1-IN4 sit at 0, 90, 180 and 270 electrical degrees; follow the angle they make. */
+  private watchSteppers() {
+    for (const s of this.inputs.steppers) {
+      const on = s.pins.map((pin) => (this.pins >> pin) & 1)
+      const x = on[0] - on[2], y = on[1] - on[3]
+      if (x === 0 && y === 0) continue
+      const angle = (Math.atan2(y, x) * 180) / Math.PI
+      const last = this.stepAngle.get(s.id)
+      this.stepAngle.set(s.id, angle)
+      if (last === undefined) { this.stepTotal[s.id] ??= 0; continue }
+      let delta = angle - last
+      if (delta > 180) delta -= 360
+      if (delta < -180) delta += 360
+      if (Math.abs(delta) < 179) this.stepTotal[s.id] = (this.stepTotal[s.id] ?? 0) + delta
+    }
   }
 
   private edge(pin: number, high: boolean, cycle: number) {
@@ -118,6 +217,12 @@ class Machine {
       const level = this.inputs.levels[first + bit] ?? 'float'
       if (level !== 'float') continue
       if (this.inputs.sonars.some((s) => s.echo === first + bit)) continue
+      if (this.linked.has(first + bit)) continue
+      if (this.inputs.dhts.some((d) => d.pin === first + bit)) {
+        // The sensor's own pull-up holds the line HIGH unless it is replying.
+        if (!this.dhtBusy.has(first + bit)) port.setPin(bit, true)
+        continue
+      }
       port.setPin(bit, port.pinState(bit) === PinState.InputPullUp)
     }
     this.settingFloat = false
@@ -125,6 +230,7 @@ class Machine {
 
   setInputs(inputs: Inputs) {
     this.inputs = inputs
+    this.linked = new Set(inputs.links.flat())
     for (let pin = 0; pin < PIN_COUNT; pin++) {
       const level = inputs.levels[pin]
       if (level === 'high' || level === 'low') {
@@ -135,6 +241,7 @@ class Machine {
     this.applyFloats('D', 0, 8)
     this.applyFloats('B', 8, 6)
     this.applyFloats('C', 14, 6)
+    this.applyLinks()
     for (let ch = 0; ch < 6; ch++) this.adc.channelValues[ch] = inputs.analog[ch] ?? 0
   }
 
@@ -164,10 +271,27 @@ class Machine {
       type: 'tick', cycles: now, serial: this.serial, speed: 1,
       pins: this.pins, read: this.readBits(), duty, pulseUs, freq,
       lcd: this.inputs.lcd !== null && this.lcd.changed ? this.lcd.state() : undefined,
+      oled: this.inputs.oled !== null && this.oled.changed ? this.oled.state() : undefined,
+      steppers: this.inputs.steppers.length ? { ...this.stepTotal } : undefined,
     }
     this.serial = ''
     return msg
   }
+}
+
+/** The 5 bytes a DHT sends: humidity, temperature, checksum. */
+function dhtBytes(d: Dht): number[] {
+  let b: number[]
+  if (d.model === 'DHT11') {
+    const t = Math.max(0, Math.min(50, d.temp)), h = Math.max(0, Math.min(100, Math.round(d.hum)))
+    b = [h, 0, Math.floor(t), Math.round((t - Math.floor(t)) * 10) % 10]
+  } else {
+    const h = Math.round(Math.max(0, Math.min(100, d.hum)) * 10)
+    const t = Math.round(Math.min(80, Math.max(-40, d.temp)) * 10)
+    const tw = t < 0 ? 0x8000 | -t : t
+    b = [h >> 8, h & 255, tw >> 8, tw & 255]
+  }
+  return [...b, (b[0] + b[1] + b[2] + b[3]) & 255]
 }
 
 let m: Machine | null = null

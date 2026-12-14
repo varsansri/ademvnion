@@ -39,6 +39,13 @@ export function buildNets(circuit: Circuit, pressed: Record<string, boolean>): N
       if (pressed[part.id]) u.join(k('1.l'), k('2.l'))
     } else if (part.type === 'resistor') {
       weakLinks.push([k('1'), k('2')])
+    } else if (part.type === 'joystick') {
+      if (pressed[part.id]) u.join(k('SEL'), k('GND'))
+    } else if (part.type === 'keypad') {
+      // A pressed key joins its row wire to its column wire.
+      for (let i = 0; i < 16; i++) if (pressed[`${part.id}:k${i}`]) u.join(k(`R${(i >> 2) + 1}`), k(`C${(i & 3) + 1}`))
+    } else if (part.type === 'segment') {
+      u.join(k('COM.1'), k('COM.2'))
     }
   }
   for (const w of circuit.wires) u.join(pinKey(w.a), pinKey(w.b))
@@ -98,22 +105,46 @@ function arduinoPin(n: Nets, id: number | undefined): number | null {
   return n.nets[id].arduino[0] ?? null
 }
 
-/** Analog pins (14-19) held at a voltage by a potentiometer: pin -> volts. */
+/** LDR module: the light-dependent resistor against a 10 kΩ resistor. Darker = higher voltage. */
+export function ldrVolts(lux: number): number {
+  const r = 50_000 * Math.pow(10 / Math.max(0.1, lux), 0.7)
+  return (5 * r) / (r + 10_000)
+}
+
+const powered = (n: Nets, part: Part, vcc = 'VCC') => driveOf(n, netFor(n, part, vcc), null) === 1 && driveOf(n, netFor(n, part, 'GND'), null) === 0
+
+/** Analog pins (14-19) held at a voltage by a knob, joystick or light sensor: pin -> volts. */
 export function analogSources(circuit: Circuit, n: Nets): Record<number, number> {
   const out: Record<number, number> = {}
+  const put = (part: Part, pin: string, volts: number) => {
+    const p = arduinoPin(n, netFor(n, part, pin))
+    if (p !== null && p >= 14) out[p] = volts
+  }
   for (const part of circuit.parts) {
-    if (part.type !== 'pot') continue
-    const lo = driveOf(n, netFor(n, part, 'GND'), null)
-    const hi = driveOf(n, netFor(n, part, 'VCC'), null)
-    const pin = arduinoPin(n, netFor(n, part, 'SIG'))
-    if (lo === null || hi === null || pin === null || pin < 14) continue
-    const value = Number(part.attrs.value ?? 0) / 1023
-    out[pin] = 5 * (lo + (hi - lo) * value)
+    if (part.type === 'pot') {
+      const lo = driveOf(n, netFor(n, part, 'GND'), null)
+      const hi = driveOf(n, netFor(n, part, 'VCC'), null)
+      if (lo === null || hi === null) continue
+      put(part, 'SIG', 5 * (lo + (hi - lo) * (Number(part.attrs.value ?? 0) / 1023)))
+    } else if (part.type === 'joystick' && powered(n, part)) {
+      // Right and up give higher numbers; the middle reads about 512.
+      put(part, 'HORZ', 2.5 * (1 + Number(part.attrs.x ?? 0) / 100))
+      put(part, 'VERT', 2.5 * (1 + Number(part.attrs.y ?? 0) / 100))
+    } else if (part.type === 'ldr' && powered(n, part)) {
+      put(part, 'AO', ldrVolts(Number(part.attrs.lux ?? 500)))
+    }
   }
   return out
 }
 
-export function inputsFor(circuit: Circuit, n: Nets): Inputs {
+/** Pins a part drives HIGH or LOW by itself (motion sensor, light sensor's DO): part pin -> high? */
+function drivenPins(part: Part, n: Nets, pressed: Record<string, boolean>): [string, boolean][] {
+  if (part.type === 'pir' && powered(n, part)) return [['OUT', !!pressed[part.id]]]
+  if (part.type === 'ldr' && powered(n, part)) return [['DO', ldrVolts(Number(part.attrs.lux ?? 500)) > 2.5]]
+  return []
+}
+
+export function inputsFor(circuit: Circuit, n: Nets, pressed: Record<string, boolean> = {}): Inputs {
   const levels: Record<number, Level> = {}
   for (const net of n.nets) {
     if (!net.arduino.length) continue
@@ -129,28 +160,50 @@ export function inputsFor(circuit: Circuit, n: Nets): Inputs {
     }
     for (const pin of net.arduino) levels[pin] = level
   }
+  for (const part of circuit.parts) {
+    for (const [pin, high] of drivenPins(part, n, pressed)) {
+      const id = netFor(n, part, pin)
+      if (id !== undefined) for (const a of n.nets[id].arduino) levels[a] = high ? 'high' : 'low'
+    }
+  }
+  // Arduino pins joined to each other and to nothing else that sets their level.
+  const links = n.nets.filter((net) => net.arduino.length > 1 && net.arduino.every((p) => levels[p] === 'float')).map((net) => [...net.arduino])
 
   const analog: Record<number, number> = {}
   for (let ch = 0; ch < 6; ch++) analog[ch] = levels[14 + ch] === 'high' ? 5 : 0
   for (const [pin, volts] of Object.entries(analogSources(circuit, n))) analog[Number(pin) - 14] = volts
 
   const sonars: Inputs['sonars'] = []
+  const dhts: Inputs['dhts'] = []
+  const steppers: Inputs['steppers'] = []
   let lcd: number | null = null
+  let oled: number | null = null
+  const onI2c = (part: Part, sdaPin: string, sclPin: string) => {
+    const sda = netFor(n, part, sdaPin), scl = netFor(n, part, sclPin)
+    return sda !== undefined && scl !== undefined && n.nets[sda].arduino.includes(18) && n.nets[scl].arduino.includes(19)
+  }
   for (const part of circuit.parts) {
-    const powered = driveOf(n, netFor(n, part, 'VCC'), null) === 1 && driveOf(n, netFor(n, part, 'GND'), null) === 0
-    if (part.type === 'sonar' && powered) {
+    const on = powered(n, part)
+    if (part.type === 'dht' && on) {
+      const pin = arduinoPin(n, netFor(n, part, 'SDA'))
+      const model = part.attrs.model === 'DHT11' ? 'DHT11' : 'DHT22'
+      if (pin !== null) dhts.push({ pin, model, temp: Number(part.attrs.temp ?? 24), hum: Number(part.attrs.hum ?? 40) })
+    }
+    if (part.type === 'stepper' && on) {
+      const pins = ['IN1', 'IN2', 'IN3', 'IN4'].map((p) => arduinoPin(n, netFor(n, part, p)))
+      if (pins.every((p) => p !== null)) steppers.push({ id: part.id, pins: pins as [number, number, number, number] })
+    }
+    if (part.type === 'oled' && (powered(n, part, 'VIN') || powered(n, part, '3V3')) && onI2c(part, 'DATA', 'CLK')) {
+      oled = Number(part.attrs.address ?? 0x3c)
+    }
+    if (part.type === 'sonar' && on) {
       const trig = arduinoPin(n, netFor(n, part, 'TRIG'))
       const echo = arduinoPin(n, netFor(n, part, 'ECHO'))
       if (trig !== null && echo !== null) sonars.push({ trig, echo, cm: Number(part.attrs.cm ?? 100) })
     }
-    if (part.type === 'lcd' && powered) {
-      const sda = netFor(n, part, 'SDA'), scl = netFor(n, part, 'SCL')
-      if (sda !== undefined && scl !== undefined && n.nets[sda].arduino.includes(18) && n.nets[scl].arduino.includes(19)) {
-        lcd = Number(part.attrs.address ?? 0x27)
-      }
-    }
+    if (part.type === 'lcd' && on && onI2c(part, 'SDA', 'SCL')) lcd = Number(part.attrs.address ?? 0x27)
   }
-  return { levels, analog, sonars, lcd }
+  return { levels, analog, sonars, lcd, oled, dhts, steppers, links }
 }
 
 export type Visual =
@@ -159,6 +212,9 @@ export type Visual =
   | { type: 'servo'; angle: number | null }
   | { type: 'buzzer'; freq: number }
   | { type: 'motor'; speed: number }
+  | { type: 'stepper'; angle: number }
+  | { type: 'segment'; values: number[] }
+  | { type: 'ldr'; power: boolean; dark: boolean }
   | { type: 'uno'; led13: boolean }
   | { type: 'none' }
 
@@ -194,6 +250,21 @@ export function visualOf(part: Part, n: Nets, stats: PinStats | null): Visual {
       const dir = (drive('IN1') ?? 0) > 0.5 ? 1 : 0
       const rev = (drive('IN2') ?? 0) > 0.5 ? 1 : 0
       return { type: 'motor', speed: en * (dir - rev) }
+    }
+    case 'stepper':
+      // 28BYJ-48: 2048 full steps (90 electrical degrees each) per turn of the shaft.
+      return { type: 'stepper', angle: (stats?.steppers?.[part.id] ?? 0) / 512 }
+    case 'segment': {
+      const anode = part.attrs.common === 'anode'
+      const values = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'DP'].map((s) => {
+        const v = anode ? across('COM.1', s) : across(s, 'COM.1')
+        return v > 0.02 ? 1 : 0
+      })
+      return { type: 'segment', values }
+    }
+    case 'ldr': {
+      const on = powered(n, part)
+      return { type: 'ldr', power: on, dark: on && ldrVolts(Number(part.attrs.lux ?? 500)) > 2.5 }
     }
     default:
       return { type: 'none' }

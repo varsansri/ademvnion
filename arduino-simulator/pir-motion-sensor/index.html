@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino PIR Motion Sensor (HC-SR501): Wiring and Code, Free Simulator</title>
+<meta name="description" content="Wire an HC-SR501 PIR motion sensor to an Arduino, detect when motion starts and stops, and switch a light. Free browser simulator: click the sensor to make motion.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/pir-motion-sensor/">
+<meta property="og:title" content="Arduino PIR Motion Sensor (HC-SR501): Wiring and Code, Free Simulator">
+<meta property="og:description" content="Wire an HC-SR501 PIR motion sensor to an Arduino, detect when motion starts and stops, and switch a light. Free browser simulator: click the sensor to make motion.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/pir-motion-sensor/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/pir-motion-sensor.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino PIR Motion Sensor (HC-SR501): Wiring and Code, Free Simulator">
+<meta name="twitter:description" content="Wire an HC-SR501 PIR motion sensor to an Arduino, detect when motion starts and stops, and switch a light. Free browser simulator: click the sensor to make motion.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/pir-motion-sensor.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino PIR motion sensor (HC-SR501)","description":"Wire an HC-SR501 PIR motion sensor to an Arduino, detect when motion starts and stops, and switch a light. Free browser simulator: click the sensor to make motion.","url":"https://ademvnion.com/arduino-simulator/pir-motion-sensor/","image":"https://ademvnion.com/img/guides/pir-motion-sensor.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"PIR motion sensor","item":"https://ademvnion.com/arduino-simulator/pir-motion-sensor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect a PIR sensor to an Arduino?","acceptedAnswer":{"@type":"Answer","text":"VCC to 5V, GND to GND and OUT to a digital pin. Read it with digitalRead: HIGH means motion was detected recently, LOW means nothing is moving."}},{"@type":"Question","name":"Why does my PIR sensor trigger randomly?","acceptedAnswer":{"@type":"Answer","text":"Usually it has not settled yet (wait about a minute after power-up), or warm air, sunlight or a heater is in view. Lowering the sensitivity screw also helps."}},{"@type":"Question","name":"How long does a PIR sensor stay HIGH?","acceptedAnswer":{"@type":"Answer","text":"On the HC-SR501 it is set by the \"time\" screw, from about 3 seconds to about 5 minutes after the last motion. With the jumper on H it keeps restarting that time while motion continues."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>PIR motion sensor</span></p>
+<div class="top">
+<h1>Arduino PIR motion sensor (HC-SR501)</h1>
+<p class="lede">A PIR sensor sees the warmth of a moving person. Its OUT pin goes HIGH when something moves and stays HIGH for a few seconds after. To the Arduino it is just a button that presses itself.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=jZFfb5swFMW_yu19qEBiaYB20qjyMKVTEyn9ozRtHkYfCLiJVcdG4CSNEN9910AorbpsT-B7fH7n2C5wi4HroOZaMAzwZ5ZsuFRwP57CWmmuJORM5ioDazT89jC96Ls2OhjzLN5wjUGBaZTpHIPfBfKEABupSNf7lLWLNwzO-w7uMfB8-kZaZ2QoytJpPCnP3HcTrQ6m2nXeMeFKCbL4Zfns4I5nrBO9M5Do0Omdm3JJi6fhEEsHFx29rlfLF09GTRWX1Wme23I77xj1-vbqGJXknvc3sH8MfPc4Owb-DCUsxiox93d29sXr0R8ZwevBUPD4FfSKHSStYB29ssbQCyUBZiRPYPLrCixjc30bch3tc8PZrbhgXUDOWE7uLVszqckfK5lroGpVjwF4l93ZZHw9mtHU9WkcyoVSwpi5XNLwJRI5q-ZbxRMi601q2VCEEkz_GzqhRVAHxrf3jzP7sjuvwA7QxbXSA8t4JHoLtuTS-vG93_8wTjPqI6QV4jzS8YoahGg2lG2-UKqNr4pKtaOWCV9yHYkpixLTxobBAEaUXhUH4C9gmY2np3BSn6xBfJF807ySpidmSZ1vNjYR84zr9mQmotbLQ8xJk_OfMUwm_wqZ3M07Ge3DUE59M1j-AQ">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=jZFfb5swFMW_yu19qEBiaYB20qjyMKVTEyn9ozRtHkYfCLiJVcdG4CSNEN9910AorbpsT-B7fH7n2C5wi4HroOZaMAzwZ5ZsuFRwP57CWmmuJORM5ioDazT89jC96Ls2OhjzLN5wjUGBaZTpHIPfBfKEABupSNf7lLWLNwzO-w7uMfB8-kZaZ2QoytJpPCnP3HcTrQ6m2nXeMeFKCbL4Zfns4I5nrBO9M5Do0Omdm3JJi6fhEEsHFx29rlfLF09GTRWX1Wme23I77xj1-vbqGJXknvc3sH8MfPc4Owb-DCUsxiox93d29sXr0R8ZwevBUPD4FfSKHSStYB29ssbQCyUBZiRPYPLrCixjc30bch3tc8PZrbhgXUDOWE7uLVszqckfK5lroGpVjwF4l93ZZHw9mtHU9WkcyoVSwpi5XNLwJRI5q-ZbxRMi601q2VCEEkz_GzqhRVAHxrf3jzP7sjuvwA7QxbXSA8t4JHoLtuTS-vG93_8wTjPqI6QV4jzS8YoahGg2lG2-UKqNr4pKtaOWCV9yHYkpixLTxobBAEaUXhUH4C9gmY2np3BSn6xBfJF807ySpidmSZ1vNjYR84zr9mQmotbLQ8xJk_OfMUwm_wqZ3M07Ge3DUE59M1j-AQ" aria-label="Run this circuit in the simulator"><img src="/img/guides/pir-motion-sensor.webp" width="1200" height="675" loading="eager" alt="PIR motion sensor wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>HC-SR501 PIR motion sensor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>VCC</td><td class="pin">5V</td><td class="why">power</td></tr><tr><td>OUT</td><td class="pin">pin 2</td><td class="why">HIGH while there is motion</td></tr><tr><td>GND</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// PIR motion sensor on pin 2. Click the sensor to make motion.</span>
+<span class="c">// The L LED (pin 13) stays on while the sensor sees movement.</span>
+const int PIR = 2;
+const int LIGHT = 13;
+
+bool moving = false;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(LIGHT, OUTPUT);
+  Serial.begin(9600);
+  Serial.println(&quot;Watching&quot;);
+}
+
+void loop() {
+  bool now = digitalRead(PIR) == HIGH;
+
+  if (now &amp;&amp; !moving) {
+    Serial.println(&quot;Motion started&quot;);
+    digitalWrite(LIGHT, HIGH);
+  }
+  if (!now &amp;&amp; moving) {
+    Serial.println(&quot;Motion ended&quot;);
+    digitalWrite(LIGHT, LOW);
+  }
+  moving = now;
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=jZFfb5swFMW_yu19qEBiaYB20qjyMKVTEyn9ozRtHkYfCLiJVcdG4CSNEN9910AorbpsT-B7fH7n2C5wi4HroOZaMAzwZ5ZsuFRwP57CWmmuJORM5ioDazT89jC96Ls2OhjzLN5wjUGBaZTpHIPfBfKEABupSNf7lLWLNwzO-w7uMfB8-kZaZ2QoytJpPCnP3HcTrQ6m2nXeMeFKCbL4Zfns4I5nrBO9M5Do0Omdm3JJi6fhEEsHFx29rlfLF09GTRWX1Wme23I77xj1-vbqGJXknvc3sH8MfPc4Owb-DCUsxiox93d29sXr0R8ZwevBUPD4FfSKHSStYB29ssbQCyUBZiRPYPLrCixjc30bch3tc8PZrbhgXUDOWE7uLVszqckfK5lroGpVjwF4l93ZZHw9mtHU9WkcyoVSwpi5XNLwJRI5q-ZbxRMi601q2VCEEkz_GzqhRVAHxrf3jzP7sjuvwA7QxbXSA8t4JHoLtuTS-vG93_8wTjPqI6QV4jzS8YoahGg2lG2-UKqNr4pKtaOWCV9yHYkpixLTxobBAEaUXhUH4C9gmY2np3BSn6xBfJF807ySpidmSZ1vNjYR84zr9mQmotbLQ8xJk_OfMUwm_wqZ3M07Ge3DUE59M1j-AQ">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The sensor drives OUT itself: HIGH when it sees motion, LOW otherwise. No pull-up or resistor is needed, just <code>pinMode(PIR, INPUT)</code>.</li><li>OUT stays HIGH for a while after the last movement (the "time" screw on the HC-SR501, about 3 s to 5 min). In the simulator set it in the sensor's panel.</li><li>The sketch remembers the last state in <code>moving</code> and acts only when it changes, so "Motion started" prints once, not hundreds of times.</li><li>A real HC-SR501 needs about a minute after power-up to settle; it may trigger on its own during that time.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Click the sensor several times: each click restarts the hold time.</li><li>Sound an alarm with a <a href="/arduino-simulator/buzzer/">buzzer</a>: <code>tone(8, 1000)</code> on start, <code>noTone(8)</code> on end.</li><li>Count how many times someone walked past and show it on the <a href="/arduino-simulator/7-segment-display/">7-segment display</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>Triggers by itself:</strong> give it a minute to settle after power-up, and keep it away from heaters, sun and air vents.</li><li><strong>Stays on far too long:</strong> turn the "time" screw anticlockwise. The jumper set to "H" (repeat) also keeps it on while motion continues.</li><li><strong>Never triggers:</strong> turn the "sensitivity" screw up, and check OUT is on the pin the code reads.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I connect a PIR sensor to an Arduino?</summary><p>VCC to 5V, GND to GND and OUT to a digital pin. Read it with digitalRead: HIGH means motion was detected recently, LOW means nothing is moving.</p></details><details><summary>Why does my PIR sensor trigger randomly?</summary><p>Usually it has not settled yet (wait about a minute after power-up), or warm air, sunlight or a heater is in view. Lowering the sensitivity screw also helps.</p></details><details><summary>How long does a PIR sensor stay HIGH?</summary><p>On the HC-SR501 it is set by the &quot;time&quot; screw, from about 3 seconds to about 5 minutes after the last motion. With the jumper on H it keeps restarting that time while motion continues.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-pir-motion-sensor.md">/ai/arduino-pir-motion-sensor.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/stepper-motor/">Stepper motor 28BYJ-48</a><a href="/arduino-simulator/dht11-dht22-temperature-sensor/">Temperature sensor DHT11 / DHT22</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/keypad/">Keypad 4×4</a><a href="/arduino-simulator/7-segment-display/">7-segment display</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a><a href="/arduino-simulator/ldr-light-sensor/">LDR light sensor</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

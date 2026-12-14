@@ -17,6 +17,13 @@ declare module 'react' {
       'wokwi-potentiometer': El
       'wokwi-hc-sr04': El
       'wokwi-resistor': El
+      'wokwi-ssd1306': El
+      'wokwi-7segment': El
+      'wokwi-dht22': El
+      'wokwi-analog-joystick': El
+      'wokwi-membrane-keypad': El
+      'wokwi-photoresistor-sensor': El
+      'wokwi-pir-motion-sensor': El
     }
   }
 }

@@ -29,6 +29,14 @@ Updated 2026-12-14. Each reference below is a plain-text twin of a canonical HTM
 - [Arduino RGB LED — Adem Circuit guide](https://ademvnion.com/arduino-simulator/rgb-led/) — reference: https://ademvnion.com/ai/arduino-rgb-led.md
 - [Arduino traffic light — Adem Circuit guide](https://ademvnion.com/arduino-simulator/traffic-light/) — reference: https://ademvnion.com/ai/arduino-traffic-light.md
 - [Arduino online editor and compiler — Adem Circuit guide](https://ademvnion.com/arduino-simulator/online-editor/) — reference: https://ademvnion.com/ai/arduino-online-editor.md
+- [Arduino stepper motor (28BYJ-48 + ULN2003) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/stepper-motor/) — reference: https://ademvnion.com/ai/arduino-stepper-motor.md
+- [Arduino temperature and humidity sensor (DHT11 / DHT22) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/) — reference: https://ademvnion.com/ai/arduino-dht11-dht22-temperature-sensor.md
+- [Arduino joystick module — Adem Circuit guide](https://ademvnion.com/arduino-simulator/joystick/) — reference: https://ademvnion.com/ai/arduino-joystick.md
+- [Arduino 4×4 keypad — Adem Circuit guide](https://ademvnion.com/arduino-simulator/keypad/) — reference: https://ademvnion.com/ai/arduino-keypad.md
+- [Arduino 7-segment display — Adem Circuit guide](https://ademvnion.com/arduino-simulator/7-segment-display/) — reference: https://ademvnion.com/ai/arduino-7-segment-display.md
+- [Arduino PIR motion sensor (HC-SR501) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/pir-motion-sensor/) — reference: https://ademvnion.com/ai/arduino-pir-motion-sensor.md
+- [Arduino OLED display (SSD1306, I2C) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/oled-display/) — reference: https://ademvnion.com/ai/arduino-oled-display.md
+- [Arduino LDR light sensor (photoresistor) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/ldr-light-sensor/) — reference: https://ademvnion.com/ai/arduino-ldr-light-sensor.md
 - [Ademvnion — wearable human enhancement](https://ademvnion.com/) — reference: https://ademvnion.com/ai/home.md
 
 ## Supporting files

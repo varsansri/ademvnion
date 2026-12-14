@@ -50,6 +50,28 @@ const EXPECT = {
   'lcd-i2c': async (p) => { await p.waitForFunction(() => window.__circuit.getState().lcd?.display, { timeout: 8000 }).catch(() => {}); await sleep(1500); const t = await p.$eval('[data-part=lcd1] > *', (el) => String.fromCharCode(...el.characters)); return [t.startsWith('Hello, robot!') && /^Up \d+ s/.test(t.slice(16)), JSON.stringify(t)] },
   'rgb-led': async (p) => { await sleep(400); const c = [await prop(p, 'rgb1', 'ledRed'), await prop(p, 'rgb1', 'ledGreen'), await prop(p, 'rgb1', 'ledBlue')]; return [c[0] > 0.9 && c[1] < 0.05, c.map((x) => x.toFixed(2)).join(' ')] },
   'traffic-light': async (p) => { await sleep(500); const v = [await prop(p, 'led1', 'value'), await prop(p, 'led2', 'value'), await prop(p, 'led3', 'value')]; return [!v[0] && !v[1] && v[2], `red ${v[0]} yellow ${v[1]} green ${v[2]}`] },
+  'stepper-motor': async (p) => { const v = await sample(p, () => p.$eval('[data-testid=stepper-angle]', (e) => e.textContent), 12, 150); return [new Set(v).size > 3, [...new Set(v)].slice(0, 6).join(' ')] },
+  'dht11-dht22-temperature-sensor': async (p) => { await p.waitForFunction(() => /humidity:[0-9.]+\r?\n/.test(window.__circuit.getState().serial), { timeout: 8000 }).catch(() => {}); const s = await serial(p); return [/temp_c:24\.0,temp_f:75\.2,humidity:45\.0/.test(s), s.trim().split('\n').pop()] },
+  joystick: async (p) => { await sleep(600); const s = await serial(p); return [/x:0,y:0,pressed:0/.test(s), s.trim().split('\n').pop()] },
+  keypad: async (p) => {
+    await sleep(400)
+    for (const i of [0, 1, 2, 4, 14]) { // 1 2 3 4 #
+      await p.evaluate((i) => window.__circuit.getState().press(`keypad1:k${i}`, true), i); await sleep(150)
+      await p.evaluate((i) => window.__circuit.getState().press(`keypad1:k${i}`, false), i); await sleep(150)
+    }
+    await sleep(200)
+    const s = await serial(p)
+    const lit = await prop(p, 'uno', 'led13')
+    return [/\*\*\*\*\r?\nOpen/.test(s) && lit === true, JSON.stringify(s.replace(/\r/g, '').split('\n').filter(Boolean).slice(-2))]
+  },
+  '7-segment-display': async (p) => { const v = await sample(p, () => p.$eval('[data-part=segment1] > *', (el) => [...el.values].join('')), 12, 200); return [v.filter((x) => x !== '00000000').length > 5 && new Set(v).size >= 3, [...new Set(v)].join(' ')] },
+  'pir-motion-sensor': async (p) => { await sleep(400); await p.click('[data-part=pir1] > *'); await sleep(400); const s = await serial(p); return [/Motion started/.test(s), s.trim().split('\n').pop()] },
+  'oled-display': async (p) => {
+    await sleep(1500)
+    const px = await p.evaluate(() => { const o = window.__circuit.getState().oled; if (!o) return null; let n = 0; for (const b of o.buf) for (let i = 0; i < 8; i++) n += (b >> i) & 1; return { on: o.on, lit: n } })
+    return [!!px?.on && px.lit > 300, JSON.stringify(px)]
+  },
+  'ldr-light-sensor': async (p) => { await sleep(800); const s = await serial(p); const b = await prop(p, 'led1', 'brightness'); return [/darkness:77\d,lamp:2\d\d/.test(s) && b > 0.6, `${s.trim().split('\n').pop()} led ${b?.toFixed(2)}`] },
   'online-editor': async (p) => { await sleep(1200); const s = await serial(p); return [/Compiled and running/.test(s) && /blinks: \d/.test(s), s.split('\n').filter(Boolean).slice(-1)[0]] },
 }
 

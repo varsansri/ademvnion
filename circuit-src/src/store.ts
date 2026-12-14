@@ -7,7 +7,7 @@ import { BLINK_CODE } from './circuit/examples'
 import { feedPlot, resetPlot } from './sim/plot'
 import { cleanProject } from './share'
 import { silenceAll, unlockAudio } from './sim/audio'
-import { CLOCK_HZ, type FromWorker, type LcdState, type PinStats, type ToWorker } from './sim/protocol'
+import { CLOCK_HZ, type FromWorker, type LcdState, type OledState, type PinStats, type ToWorker } from './sim/protocol'
 import SimWorker from './sim/worker?worker'
 
 export type Status = 'stopped' | 'compiling' | 'running' | 'failed'
@@ -44,6 +44,7 @@ type State = {
   errors: Diagnostic[]
   stats: PinStats | null
   lcd: LcdState | null
+  oled: OledState | null
   pressed: Record<string, boolean>
   /** bumps when a whole project is loaded, so the board re-frames it */
   fitToken: number
@@ -65,10 +66,13 @@ type State = {
   run: () => Promise<void>
   stop: () => void
   press: (id: string, down: boolean) => void
+  /** Motion sensor: OUT goes HIGH for the part's hold time (seconds); more motion restarts it. */
+  motion: (id: string) => void
   clearSerial: () => void
 }
 
 let worker: Worker | null = null
+const motionTimers = new Map<string, ReturnType<typeof setTimeout>>()
 let abort: AbortController | null = null
 const send = (msg: ToWorker) => worker?.postMessage(msg)
 
@@ -105,6 +109,7 @@ export const useCircuit = create<State>((set, get) => ({
   errors: [],
   stats: null,
   lcd: null,
+  oled: null,
   pressed: {},
   fitToken: 0,
 
@@ -193,7 +198,7 @@ export const useCircuit = create<State>((set, get) => ({
     unlockAudio()
     abort = new AbortController()
     resetPlot()
-    set({ status: 'compiling', log: '', errors: [], serial: '', stats: null, lcd: null, seconds: 0 })
+    set({ status: 'compiling', log: '', errors: [], serial: '', stats: null, lcd: null, oled: null, seconds: 0 })
     const result = await compileSketch(get().code, abort.signal)
     if (abort.signal.aborted) return
     if (!result.ok) {
@@ -210,13 +215,14 @@ export const useCircuit = create<State>((set, get) => ({
         if (msg.serial) feedPlot(msg.serial)
         set((s) => ({
           seconds: msg.cycles / CLOCK_HZ,
-          stats: { pins: msg.pins, read: msg.read, duty: msg.duty, pulseUs: msg.pulseUs, freq: msg.freq },
+          stats: { pins: msg.pins, read: msg.read, duty: msg.duty, pulseUs: msg.pulseUs, freq: msg.freq, steppers: msg.steppers },
           serial: msg.serial ? (s.serial + msg.serial).slice(-SERIAL_MAX) : s.serial,
           lcd: msg.lcd ?? s.lcd,
+          oled: msg.oled ?? s.oled,
         }))
       } else if (msg.type === 'error') set({ status: 'failed', log: msg.message })
     }
-    send({ type: 'start', hex: result.hex, inputs: inputsFor(get().circuit, currentNets()) })
+    send({ type: 'start', hex: result.hex, inputs: inputsFor(get().circuit, currentNets(), get().pressed) })
   },
 
   stop: () => {
@@ -227,10 +233,21 @@ export const useCircuit = create<State>((set, get) => ({
     worker = null
     silenceAll()
     const status = get().status
-    set({ status: status === 'failed' ? 'failed' : 'stopped', stats: null, lcd: null, pressed: {} })
+    for (const t of motionTimers.values()) clearTimeout(t)
+    motionTimers.clear()
+    set({ status: status === 'failed' ? 'failed' : 'stopped', stats: null, lcd: null, oled: null, pressed: {} })
   },
 
   press: (id, down) => set((s) => ({ pressed: { ...s.pressed, [id]: down } })),
+
+  motion: (id) => {
+    const part = get().circuit.parts.find((p) => p.id === id)
+    if (!part || get().status !== 'running') return
+    const hold = Math.max(1, Math.min(60, Number(part.attrs.hold ?? 3)))
+    clearTimeout(motionTimers.get(id))
+    get().press(id, true)
+    motionTimers.set(id, setTimeout(() => { motionTimers.delete(id); get().press(id, false) }, hold * 1000))
+  },
 
   clearSerial: () => set({ serial: '' }),
 }))
@@ -248,7 +265,7 @@ export function currentNets(): Nets {
 // While running, wiring changes, button presses, the knob and the distance reach the chip at once.
 useCircuit.subscribe((s, prev) => {
   if (s.status === 'running' && (s.circuit !== prev.circuit || s.pressed !== prev.pressed)) {
-    send({ type: 'inputs', inputs: inputsFor(s.circuit, currentNets()) })
+    send({ type: 'inputs', inputs: inputsFor(s.circuit, currentNets(), s.pressed) })
   }
 })
 

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Stepper Motor (28BYJ-48 + ULN2003): Wiring and Code, Free Simulator</title>
+<meta name="description" content="Wire a 28BYJ-48 stepper motor and ULN2003 driver to an Arduino, turn it an exact number of steps with the Stepper library, and try it free in a browser simulator.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/stepper-motor/">
+<meta property="og:title" content="Arduino Stepper Motor (28BYJ-48 + ULN2003): Wiring and Code, Free Simulator">
+<meta property="og:description" content="Wire a 28BYJ-48 stepper motor and ULN2003 driver to an Arduino, turn it an exact number of steps with the Stepper library, and try it free in a browser simulator.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/stepper-motor/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/stepper-motor.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Stepper Motor (28BYJ-48 + ULN2003): Wiring and Code, Free Simulator">
+<meta name="twitter:description" content="Wire a 28BYJ-48 stepper motor and ULN2003 driver to an Arduino, turn it an exact number of steps with the Stepper library, and try it free in a browser simulator.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/stepper-motor.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino stepper motor (28BYJ-48 + ULN2003)","description":"Wire a 28BYJ-48 stepper motor and ULN2003 driver to an Arduino, turn it an exact number of steps with the Stepper library, and try it free in a browser simulator.","url":"https://ademvnion.com/arduino-simulator/stepper-motor/","image":"https://ademvnion.com/img/guides/stepper-motor.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Stepper motor 28BYJ-48","item":"https://ademvnion.com/arduino-simulator/stepper-motor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many steps per revolution is a 28BYJ-48?","acceptedAnswer":{"@type":"Answer","text":"About 2048 full steps per turn of the output shaft (32 steps of the motor times a gearbox of about 64:1). In half-step mode it is 4096. Use 2048 with the standard Stepper library."}},{"@type":"Question","name":"Why does my 28BYJ-48 vibrate but not turn?","acceptedAnswer":{"@type":"Answer","text":"The coil order is wrong. With the Arduino Stepper library the pins must be given as IN1, IN3, IN2, IN4, for example Stepper motor(2048, 8, 10, 9, 11) when IN1-IN4 are on pins 8-11."}},{"@type":"Question","name":"Can I power a stepper motor from the Arduino 5V pin?","acceptedAnswer":{"@type":"Answer","text":"A single 28BYJ-48 often works for testing, but it draws up to about 240 mA and can reset the board. For anything lasting, power the ULN2003 board from a separate 5 V supply and connect its ground to the Arduino GND."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Stepper motor 28BYJ-48</span></p>
+<div class="top">
+<h1>Arduino stepper motor (28BYJ-48 + ULN2003)</h1>
+<p class="lede">A stepper motor turns in exact steps instead of spinning freely, so you can say "turn a quarter turn" and it does. The cheap 28BYJ-48 with its ULN2003 board takes 2048 steps for one full turn.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRta9swEMe_yqG9cZjr-ikhcbZB15WxMUKp08KYS1FspRZ1JCPLzULId98pTrwk5OGNhO_0_93_rLOX5J1Enk001wUjEblRWc2FhEqzsmQKZlJLBZbf__r751XYh4_w-Gvku27QITZJuUprrkm0JCVVuiLRnyXhGWJqITGvFyVrH_6SKHRtsiCRH-BOtVYoWK5W9kazKen9F24ijTjobdR74mebzLliO6XnBkC3nva5JRcY-DHyyMomk50zjcUm3TfJUnKxbui59Tf3L4P9c-DBKXBwGRycA3vuKXJ4mRyeJXunyN1L5Kfb23Pk7tMpcu8S-fvo2zkyph3_AI54ksrMDNX1NdxAO8_bOZcC6Ha0YSKpyiKMMdC1EjCVao4RG3JaTPHcOjih6ZuTiA9cpEWdMfgUNygn_5KIRKRSVBrQAMTju_v45f7u4WX8-DCCz-C7YX8IgEa2NmyY1kWxNlMZMaZGUmP1nAE2BVJlTEWAg2vjEpjFN0vowDinWKaCudln9I1VwHXjsJpJqfNigS7j3c_Z2ndkA9b3XBsGuHmdoTHwLnkGFdN1aXVgmQholA6G4pKxzPL8DrZgejClKljDuag1GwKdyFqD1zW2TAcziW9C5_jU_E1mVNBXVhlqzBSnhTNhr1xYg57rmvKr1kEhZWtgc7RU-E4LYSXk8HoSYsStU-z4oNEmnbGCLqxuU-oo-PCWj4CvDi4Vr_IIHRshq38">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=hZRta9swEMe_yqG9cZjr-ikhcbZB15WxMUKp08KYS1FspRZ1JCPLzULId98pTrwk5OGNhO_0_93_rLOX5J1Enk001wUjEblRWc2FhEqzsmQKZlJLBZbf__r751XYh4_w-Gvku27QITZJuUprrkm0JCVVuiLRnyXhGWJqITGvFyVrH_6SKHRtsiCRH-BOtVYoWK5W9kazKen9F24ijTjobdR74mebzLliO6XnBkC3nva5JRcY-DHyyMomk50zjcUm3TfJUnKxbui59Tf3L4P9c-DBKXBwGRycA3vuKXJ4mRyeJXunyN1L5Kfb23Pk7tMpcu8S-fvo2zkyph3_AI54ksrMDNX1NdxAO8_bOZcC6Ha0YSKpyiKMMdC1EjCVao4RG3JaTPHcOjih6ZuTiA9cpEWdMfgUNygn_5KIRKRSVBrQAMTju_v45f7u4WX8-DCCz-C7YX8IgEa2NmyY1kWxNlMZMaZGUmP1nAE2BVJlTEWAg2vjEpjFN0vowDinWKaCudln9I1VwHXjsJpJqfNigS7j3c_Z2ndkA9b3XBsGuHmdoTHwLnkGFdN1aXVgmQholA6G4pKxzPL8DrZgejClKljDuag1GwKdyFqD1zW2TAcziW9C5_jU_E1mVNBXVhlqzBSnhTNhr1xYg57rmvKr1kEhZWtgc7RU-E4LYSXk8HoSYsStU-z4oNEmnbGCLqxuU-oo-PCWj4CvDi4Vr_IIHRshq38" aria-label="Run this circuit in the simulator"><img src="/img/guides/stepper-motor.webp" width="1200" height="675" loading="eager" alt="Stepper motor 28BYJ-48 wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>28BYJ-48 stepper motor</span><span>ULN2003 driver board</span><span>5 V supply for the motor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>IN1</td><td class="pin">pin 8</td><td class="why">coil 1</td></tr><tr><td>IN2</td><td class="pin">pin 9</td><td class="why">coil 2</td></tr><tr><td>IN3</td><td class="pin">pin 10</td><td class="why">coil 3</td></tr><tr><td>IN4</td><td class="pin">pin 11</td><td class="why">coil 4</td></tr><tr><td>+ (5–12 V)</td><td class="pin">5V</td><td class="why">motor power; a separate supply on real hardware</td></tr><tr><td>−</td><td class="pin">GND</td><td class="why">ground, shared with the Arduino</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// A 28BYJ-48 stepper on a ULN2003 board: one turn forward, half a turn back.</span>
+#include &lt;Stepper.h&gt;
+
+const int STEPS_PER_TURN = 2048;  <span class="c">// 28BYJ-48, full steps</span>
+
+<span class="c">// Note the pin order: IN1, IN3, IN2, IN4. That is what makes it turn smoothly.</span>
+Stepper motor(STEPS_PER_TURN, 8, 10, 9, 11);
+
+void setup() {
+  motor.setSpeed(12);   <span class="c">// turns per minute; about 15 is the most this motor manages</span>
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println(&quot;one turn forward&quot;);
+  motor.step(STEPS_PER_TURN);
+  delay(500);
+
+  Serial.println(&quot;half a turn back&quot;);
+  motor.step(-STEPS_PER_TURN / 2);
+  delay(500);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRta9swEMe_yqG9cZjr-ikhcbZB15WxMUKp08KYS1FspRZ1JCPLzULId98pTrwk5OGNhO_0_93_rLOX5J1Enk001wUjEblRWc2FhEqzsmQKZlJLBZbf__r751XYh4_w-Gvku27QITZJuUprrkm0JCVVuiLRnyXhGWJqITGvFyVrH_6SKHRtsiCRH-BOtVYoWK5W9kazKen9F24ijTjobdR74mebzLliO6XnBkC3nva5JRcY-DHyyMomk50zjcUm3TfJUnKxbui59Tf3L4P9c-DBKXBwGRycA3vuKXJ4mRyeJXunyN1L5Kfb23Pk7tMpcu8S-fvo2zkyph3_AI54ksrMDNX1NdxAO8_bOZcC6Ha0YSKpyiKMMdC1EjCVao4RG3JaTPHcOjih6ZuTiA9cpEWdMfgUNygn_5KIRKRSVBrQAMTju_v45f7u4WX8-DCCz-C7YX8IgEa2NmyY1kWxNlMZMaZGUmP1nAE2BVJlTEWAg2vjEpjFN0vowDinWKaCudln9I1VwHXjsJpJqfNigS7j3c_Z2ndkA9b3XBsGuHmdoTHwLnkGFdN1aXVgmQholA6G4pKxzPL8DrZgejClKljDuag1GwKdyFqD1zW2TAcziW9C5_jU_E1mVNBXVhlqzBSnhTNhr1xYg57rmvKr1kEhZWtgc7RU-E4LYSXk8HoSYsStU-z4oNEmnbGCLqxuU-oo-PCWj4CvDi4Vr_IIHRshq38">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The motor has four coils. Switching them on in turn pulls the shaft round one small step at a time; the ULN2003 board does the heavy switching for the Arduino pins.</li><li><code>Stepper motor(2048, 8, 10, 9, 11)</code> sets how many steps make one turn and which pins drive the coils, in the order the library needs: IN1, IN3, IN2, IN4.</li><li><code>motor.step(n)</code> turns n steps and waits until it is done; a negative number turns the other way. 512 steps is a quarter turn, 90°.</li><li><code>setSpeed(rpm)</code> sets turns per minute. The 28BYJ-48 is geared down a lot, so it is slow but strong; above about 15 rpm it starts skipping steps.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Change <code>motor.step(STEPS_PER_TURN)</code> to <code>motor.step(512)</code> and watch the angle under the motor stop at 90°.</li><li>Steer it with a knob: read a <a href="/arduino-simulator/potentiometer/">potentiometer</a> and step towards its position.</li><li>Stop it when something comes close with the <a href="/arduino-simulator/ultrasonic-sensor/">ultrasonic sensor guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>It buzzes but does not turn:</strong> the pin order is wrong. In the code it must be IN1, IN3, IN2, IN4 (8, 10, 9, 11 here).</li><li><strong>It turns, then skips or stalls:</strong> too fast. Lower <code>setSpeed</code> to 10–12.</li><li><strong>The Arduino resets:</strong> the motor draws up to 240 mA. Power the ULN2003 from its own 5 V supply and join the grounds.</li><li><strong>Nothing else runs while it moves:</strong> <code>step()</code> waits until it is done. Step one at a time inside <code>loop()</code>, or use the AccelStepper library.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How many steps per revolution is a 28BYJ-48?</summary><p>About 2048 full steps per turn of the output shaft (32 steps of the motor times a gearbox of about 64:1). In half-step mode it is 4096. Use 2048 with the standard Stepper library.</p></details><details><summary>Why does my 28BYJ-48 vibrate but not turn?</summary><p>The coil order is wrong. With the Arduino Stepper library the pins must be given as IN1, IN3, IN2, IN4, for example Stepper motor(2048, 8, 10, 9, 11) when IN1-IN4 are on pins 8-11.</p></details><details><summary>Can I power a stepper motor from the Arduino 5V pin?</summary><p>A single 28BYJ-48 often works for testing, but it draws up to about 240 mA and can reset the board. For anything lasting, power the ULN2003 board from a separate 5 V supply and connect its ground to the Arduino GND.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-stepper-motor.md">/ai/arduino-stepper-motor.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/dht11-dht22-temperature-sensor/">Temperature sensor DHT11 / DHT22</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/keypad/">Keypad 4×4</a><a href="/arduino-simulator/7-segment-display/">7-segment display</a><a href="/arduino-simulator/pir-motion-sensor/">PIR motion sensor</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a><a href="/arduino-simulator/ldr-light-sensor/">LDR light sensor</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

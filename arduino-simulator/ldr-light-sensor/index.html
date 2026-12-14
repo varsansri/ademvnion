@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino LDR Light Sensor (Photoresistor): Wiring and Code, Free Simulator</title>
+<meta name="description" content="Wire an LDR (photoresistor) light sensor module to an Arduino, read the light level with analogRead, and make a night light that brightens as it gets dark. Free simulator included.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/ldr-light-sensor/">
+<meta property="og:title" content="Arduino LDR Light Sensor (Photoresistor): Wiring and Code, Free Simulator">
+<meta property="og:description" content="Wire an LDR (photoresistor) light sensor module to an Arduino, read the light level with analogRead, and make a night light that brightens as it gets dark. Free simulator included.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/ldr-light-sensor/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/ldr-light-sensor.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino LDR Light Sensor (Photoresistor): Wiring and Code, Free Simulator">
+<meta name="twitter:description" content="Wire an LDR (photoresistor) light sensor module to an Arduino, read the light level with analogRead, and make a night light that brightens as it gets dark. Free simulator included.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/ldr-light-sensor.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino LDR light sensor (photoresistor)","description":"Wire an LDR (photoresistor) light sensor module to an Arduino, read the light level with analogRead, and make a night light that brightens as it gets dark. Free simulator included.","url":"https://ademvnion.com/arduino-simulator/ldr-light-sensor/","image":"https://ademvnion.com/img/guides/ldr-light-sensor.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"LDR light sensor","item":"https://ademvnion.com/arduino-simulator/ldr-light-sensor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect an LDR to an Arduino?","acceptedAnswer":{"@type":"Answer","text":"Put the LDR and a 10 kΩ resistor in series between 5V and GND, and connect the point between them to an analog pin such as A0. A module does this for you: VCC to 5V, GND to GND, AO to A0."}},{"@type":"Question","name":"What values does an LDR give with analogRead?","acceptedAnswer":{"@type":"Answer","text":"Anything from 0 to 1023 depending on the light and how it is wired. On a typical module the reading is low (100-300) in bright light and high (800+) in the dark; a bare LDR to 5V with the resistor to GND gives the opposite."}},{"@type":"Question","name":"What is the difference between AO and DO on an LDR module?","acceptedAnswer":{"@type":"Answer","text":"AO gives the light level as a voltage to read with analogRead. DO is a digital output from a comparator on the module that switches HIGH or LOW when the light crosses the level set by its screw."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>LDR light sensor</span></p>
+<div class="top">
+<h1>Arduino LDR light sensor (photoresistor)</h1>
+<p class="lede">An LDR is a resistor that changes with light: low resistance in bright light, high in the dark. On a sensor module it gives a voltage you read with analogRead(), plus a digital pin that flips at a set darkness.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRPb-IwEMW_ysiXDVJEk1CQSLWHLK320n8qUntoejDEBWtdO3IcWITy3Xccp8FFhRVIwXnzfvM8idmTDUnjkBhuBCMpyXRRc6ng9voJBF-tDVRMVkpDUK6VUZpVvMLLgIRkyfWy5oake1JSbSqSvu4JLxBSS4W62ZWsX_wl6WUUkh1JkxFeqTEaDfumCTuPKHR8MOHKmUaRc116JiJqVJLoYPatnxGdfzxx_jj2ARsqaqxNfIZghR-AFQ4wmSQtYOL7l0pgg5TsmBBqS5rmLSRbjp0PM9haGP0czmGDJZe4eJ7NSBOShae7OTl5_GzVUnHZjvWtD7lNzlF_31-fo6I8TE6BR-fA2cM5bhadgl4eQX3X9Bjp9YtPAcdHQM-THPO6B9plPEWcHO_bd83-N87joAjGl6Owb9DFBdy3B6g9RimYNYOC6j9MAzewYqYK23sLbXW8axe3N9egJGADmA5ziYzZmsoVa0V3HgXbMAFYYG-5w_mjgpJKJtCxVLIyqBqY39zPH57gJ2TRFQAg6kMVtWCQPVh-CmvEYVvNaMHlCgtdOp9xm909ojC1AMd4fLmz7hw_G8ULDGDqMhjAPpcAc6Y5FcMFW3EZTCdRNLjKZdPXCqX6Uks_dKaSCrV6wnXgYg-6yBEYBXGUjCykvfOL4YkD_FuwU-RVN74UBP0oQb2_DyFbqA2DaV9ht5XCey0Ejnb42dz5JKsq7N_uWFNM_UHLoMsV2i6hBYWA32Q8HvQ_rizGpX7R3LDATir0oLbCG0mpsWeQE5vFymlOHOOL3jX-RslJaDf4rU3I4GtfgIIJugvi_gGQ5h8">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=hZRPb-IwEMW_ysiXDVJEk1CQSLWHLK320n8qUntoejDEBWtdO3IcWITy3Xccp8FFhRVIwXnzfvM8idmTDUnjkBhuBCMpyXRRc6ng9voJBF-tDVRMVkpDUK6VUZpVvMLLgIRkyfWy5oake1JSbSqSvu4JLxBSS4W62ZWsX_wl6WUUkh1JkxFeqTEaDfumCTuPKHR8MOHKmUaRc116JiJqVJLoYPatnxGdfzxx_jj2ARsqaqxNfIZghR-AFQ4wmSQtYOL7l0pgg5TsmBBqS5rmLSRbjp0PM9haGP0czmGDJZe4eJ7NSBOShae7OTl5_GzVUnHZjvWtD7lNzlF_31-fo6I8TE6BR-fA2cM5bhadgl4eQX3X9Bjp9YtPAcdHQM-THPO6B9plPEWcHO_bd83-N87joAjGl6Owb9DFBdy3B6g9RimYNYOC6j9MAzewYqYK23sLbXW8axe3N9egJGADmA5ziYzZmsoVa0V3HgXbMAFYYG-5w_mjgpJKJtCxVLIyqBqY39zPH57gJ2TRFQAg6kMVtWCQPVh-CmvEYVvNaMHlCgtdOp9xm909ojC1AMd4fLmz7hw_G8ULDGDqMhjAPpcAc6Y5FcMFW3EZTCdRNLjKZdPXCqX6Uks_dKaSCrV6wnXgYg-6yBEYBXGUjCykvfOL4YkD_FuwU-RVN74UBP0oQb2_DyFbqA2DaV9ht5XCey0Ejnb42dz5JKsq7N_uWFNM_UHLoMsV2i6hBYWA32Q8HvQ_rizGpX7R3LDATir0oLbCG0mpsWeQE5vFymlOHOOL3jX-RslJaDf4rU3I4GtfgIIJugvi_gGQ5h8" aria-label="Run this circuit in the simulator"><img src="/img/guides/ldr-light-sensor.webp" width="1200" height="675" loading="eager" alt="LDR light sensor wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>LDR light sensor module (or an LDR and a 10 kΩ resistor)</span><span>LED</span><span>220 Ω resistor</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>VCC</td><td class="pin">5V</td><td class="why">power</td></tr><tr><td>GND</td><td class="pin">GND</td><td class="why">ground</td></tr><tr><td>AO (analog out)</td><td class="pin">A0</td><td class="why">higher when darker</td></tr><tr><td>Resistor → LED</td><td class="pin">pin 9</td><td class="why">the night light, a PWM pin</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// Night light: the darker it gets, the brighter the LED on pin 9.</span>
+<span class="c">// Change the light level in the sensor&#x27;s panel.</span>
+const int SENSOR = A0;   <span class="c">// module AO pin: higher reading = darker</span>
+const int LAMP = 9;      <span class="c">// PWM pin</span>
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int reading = analogRead(SENSOR);   <span class="c">// 0 to 1023</span>
+
+  <span class="c">// Below 300 it is bright: lamp off. Above 900 it is dark: full on.</span>
+  int brightness = constrain(map(reading, 300, 900, 0, 255), 0, 255);
+  analogWrite(LAMP, brightness);
+
+  Serial.print(&quot;darkness:&quot;);
+  Serial.print(reading);
+  Serial.print(&quot;,lamp:&quot;);
+  Serial.println(brightness);
+  delay(100);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=hZRPb-IwEMW_ysiXDVJEk1CQSLWHLK320n8qUntoejDEBWtdO3IcWITy3Xccp8FFhRVIwXnzfvM8idmTDUnjkBhuBCMpyXRRc6ng9voJBF-tDVRMVkpDUK6VUZpVvMLLgIRkyfWy5oake1JSbSqSvu4JLxBSS4W62ZWsX_wl6WUUkh1JkxFeqTEaDfumCTuPKHR8MOHKmUaRc116JiJqVJLoYPatnxGdfzxx_jj2ARsqaqxNfIZghR-AFQ4wmSQtYOL7l0pgg5TsmBBqS5rmLSRbjp0PM9haGP0czmGDJZe4eJ7NSBOShae7OTl5_GzVUnHZjvWtD7lNzlF_31-fo6I8TE6BR-fA2cM5bhadgl4eQX3X9Bjp9YtPAcdHQM-THPO6B9plPEWcHO_bd83-N87joAjGl6Owb9DFBdy3B6g9RimYNYOC6j9MAzewYqYK23sLbXW8axe3N9egJGADmA5ziYzZmsoVa0V3HgXbMAFYYG-5w_mjgpJKJtCxVLIyqBqY39zPH57gJ2TRFQAg6kMVtWCQPVh-CmvEYVvNaMHlCgtdOp9xm909ojC1AMd4fLmz7hw_G8ULDGDqMhjAPpcAc6Y5FcMFW3EZTCdRNLjKZdPXCqX6Uks_dKaSCrV6wnXgYg-6yBEYBXGUjCykvfOL4YkD_FuwU-RVN74UBP0oQb2_DyFbqA2DaV9ht5XCey0Ejnb42dz5JKsq7N_uWFNM_UHLoMsV2i6hBYWA32Q8HvQ_rizGpX7R3LDATir0oLbCG0mpsWeQE5vFymlOHOOL3jX-RslJaDf4rU3I4GtfgIIJugvi_gGQ5h8">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The module puts the LDR and a 10 kΩ resistor in series between 5 V and GND (a voltage divider). As the LDR's resistance rises in the dark, the voltage on AO rises, so the reading goes up.</li><li><code>map()</code> stretches the useful part of the range (300–900) to 0–255 for <code>analogWrite</code>; <code>constrain()</code> stops it going past either end.</li><li>The DO pin is the module's own comparator: it switches when the light crosses the level set by the little screw. Use it with <code>digitalRead</code> if you only need light or dark.</li><li>Bare LDRs and some modules are wired the other way round; if your reading drops in the dark, swap 300 and 900 in the <code>map()</code>.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Drag the light slider from 1 lux (night) to 10,000 lux (daylight) and watch the plot and the LED.</li><li>Wire DO to pin 7 and print <code>digitalRead(7)</code>: it reads 1 in the dark.</li><li>Make a light-following head: two LDRs and a <a href="/arduino-simulator/servo-motor/">servo</a> turning towards the brighter one.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>The reading barely changes:</strong> with a bare LDR, the fixed resistor does not suit the light level. 10 kΩ suits a room; use 1 kΩ for bright light, 100 kΩ for dim.</li><li><strong>It works backwards:</strong> the divider is the other way round. Swap the numbers in <code>map()</code> or use <code>1023 - reading</code>.</li><li><strong>The LED flickers at the switching point:</strong> add a gap: turn on above 700, off below 600.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>How do I connect an LDR to an Arduino?</summary><p>Put the LDR and a 10 kΩ resistor in series between 5V and GND, and connect the point between them to an analog pin such as A0. A module does this for you: VCC to 5V, GND to GND, AO to A0.</p></details><details><summary>What values does an LDR give with analogRead?</summary><p>Anything from 0 to 1023 depending on the light and how it is wired. On a typical module the reading is low (100-300) in bright light and high (800+) in the dark; a bare LDR to 5V with the resistor to GND gives the opposite.</p></details><details><summary>What is the difference between AO and DO on an LDR module?</summary><p>AO gives the light level as a voltage to read with analogRead. DO is a digital output from a comparator on the module that switches HIGH or LOW when the light crosses the level set by its screw.</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-ldr-light-sensor.md">/ai/arduino-ldr-light-sensor.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/stepper-motor/">Stepper motor 28BYJ-48</a><a href="/arduino-simulator/dht11-dht22-temperature-sensor/">Temperature sensor DHT11 / DHT22</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/keypad/">Keypad 4×4</a><a href="/arduino-simulator/7-segment-display/">7-segment display</a><a href="/arduino-simulator/pir-motion-sensor/">PIR motion sensor</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

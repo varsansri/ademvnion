@@ -16,7 +16,8 @@ ENV ARDUINO_DIRECTORIES_DATA=/opt/arduino/data \
 
 RUN arduino-cli core update-index \
  && arduino-cli core install arduino:avr \
- && arduino-cli lib install Servo LiquidCrystal "LiquidCrystal I2C" Stepper \
+ && arduino-cli lib install Servo LiquidCrystal "LiquidCrystal I2C" Stepper Keypad \
+    "DHT sensor library" "Adafruit Unified Sensor" "Adafruit SSD1306" "Adafruit GFX Library" "Adafruit BusIO" \
  && rm -rf /opt/arduino/staging \
  && arduino-cli version
 

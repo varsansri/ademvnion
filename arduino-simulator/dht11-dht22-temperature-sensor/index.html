@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Arduino Temperature Sensor DHT11 / DHT22: Wiring, Code and a Free Simulator</title>
+<meta name="description" content="Wire a DHT11 or DHT22 temperature and humidity sensor to an Arduino, read it with the DHT sensor library, and test it free in a browser simulator with adjustable readings.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/">
+<meta property="og:title" content="Arduino Temperature Sensor DHT11 / DHT22: Wiring, Code and a Free Simulator">
+<meta property="og:description" content="Wire a DHT11 or DHT22 temperature and humidity sensor to an Arduino, read it with the DHT sensor library, and test it free in a browser simulator with adjustable readings.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ademvnion.com/img/guides/dht11-dht22-temperature-sensor.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arduino Temperature Sensor DHT11 / DHT22: Wiring, Code and a Free Simulator">
+<meta name="twitter:description" content="Wire a DHT11 or DHT22 temperature and humidity sensor to an Arduino, read it with the DHT sensor library, and test it free in a browser simulator with adjustable readings.">
+<meta name="twitter:image" content="https://ademvnion.com/img/guides/dht11-dht22-temperature-sensor.webp">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/arduino-simulator/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Arduino temperature and humidity sensor (DHT11 / DHT22)","description":"Wire a DHT11 or DHT22 temperature and humidity sensor to an Arduino, read it with the DHT sensor library, and test it free in a browser simulator with adjustable readings.","url":"https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/","image":"https://ademvnion.com/img/guides/dht11-dht22-temperature-sensor.webp","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/"},"publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":{"@type":"ImageObject","url":"https://ademvnion.com/img/logo.png"}},"about":"Arduino","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"},{"@type":"ListItem","position":3,"name":"Temperature sensor DHT11 / DHT22","item":"https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between the DHT11 and DHT22?","acceptedAnswer":{"@type":"Answer","text":"The DHT22 is more accurate (±0.5 °C, 2-5% humidity) and covers -40 to 80 °C; the DHT11 covers 0 to 50 °C at ±2 °C and is cheaper. Both use the same wiring and library: only the DHTTYPE line in the code changes."}},{"@type":"Question","name":"Why does my DHT11 return NaN?","acceptedAnswer":{"@type":"Answer","text":"Usually the wrong pin or sensor type in the code, a missing 10 kΩ pull-up resistor on a bare sensor, or reading too often. Wait at least 1 s between DHT11 readings and 2 s for a DHT22."}},{"@type":"Question","name":"Which library do I need for a DHT sensor on Arduino?","acceptedAnswer":{"@type":"Answer","text":"The \"DHT sensor library\" by Adafruit, which also installs \"Adafruit Unified Sensor\". Include DHT.h, create DHT dht(pin, DHT22), call dht.begin() in setup, then dht.readTemperature() and dht.readHumidity()."}}]}</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/arduino-simulator/">Arduino simulator</a>
+      <a class="hide-s" href="/arduino-simulator/#guides">Guides</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="crumbs"><a href="/arduino-simulator/">Arduino simulator</a><span aria-hidden="true">/</span><a href="/arduino-simulator/#guides">Guides</a><span aria-hidden="true">/</span><span>Temperature sensor DHT11 / DHT22</span></p>
+<div class="top">
+<h1>Arduino temperature and humidity sensor (DHT11 / DHT22)</h1>
+<p class="lede">The DHT11 and DHT22 measure temperature and humidity and send both over a single data wire. The DHT sensor library does the timing for you: two lines read the room.</p>
+<div class="cta"><a class="btn primary" href="/circuit/#p=fZNha9swEIb_yqF9mA0mTdx2bO42KOm67ksJNBTGXIYaX2KBIhlZThZS__eeJCdxR5N8Mbq7971Hd8qWrVg2SpgVViLL2LUpGqE0WFxWaLhtDAJXBZTNUhTCbqBGVWsD0c3ddDSCM6BvmsYsYTNhZo2wLNuyihtbs-zPlomCPBulKW83Fe4P_1h2MUzYhmXpOX25tYYE27ZNOk1R2tFBRKcgOv_cqXoittQFSqryKE5E7FRykTCipkaXbfuUsLUw2INaO3u-oz10rISiw-N4zNqEPffyATykLx9dttJC-Xs-7bHX6SnXn_c3p1wpPUiPGZ-fMn64uT5l_L8p2bIZDY1SZ90GIaKl-p3GoBWQDtIBjEuuFgi2xKMPIldkQdWuJryNjzVUXKGEdSkkgrBgGlVfga4wlE2kthYNWA0Lw6vSBZeDXH0QaiabAuErgQzK77miWIFzodChTX7dQ_omMv09-dHhAxDGrMPV4SYwpzu5hs-y2cE5T0oCjS8KnsnOKb5yyZUWBdXapopi2OYK4AGN4HLwjAuhoi-fhkNXCM6hi7lzu9dKrfdSepd8E6VDp_GEjiYAL8QKa-CgcA0GeSHUAnCFZgMp1N3fK4MR1LFzBphLze3hb_jN93fCuy4UBaxQ57Y17hVND9uLHIr_Ec8YZS2a-q3w9ojQmga9mIS3vDSoShQ24Ik5RKJWXEU7xBheXiCEPE3czWQ_0MrQg5QqytlYN7IApa2fRO8p5SxcCihBCMof2t5SvAc5uA5_Z9mu_k3Wd09g9E4qZ4lXzo8rb48qdxd9VysPg-gMCJu1rw">Run this circuit free</a><a class="btn ghost" href="#code">See the code</a></div>
+<p class="free">Opens in Adem Circuit, a free Arduino simulator. No download, no sign-up.</p>
+</div>
+<a class="shot" href="/circuit/#p=fZNha9swEIb_yqF9mA0mTdx2bO42KOm67ksJNBTGXIYaX2KBIhlZThZS__eeJCdxR5N8Mbq7971Hd8qWrVg2SpgVViLL2LUpGqE0WFxWaLhtDAJXBZTNUhTCbqBGVWsD0c3ddDSCM6BvmsYsYTNhZo2wLNuyihtbs-zPlomCPBulKW83Fe4P_1h2MUzYhmXpOX25tYYE27ZNOk1R2tFBRKcgOv_cqXoittQFSqryKE5E7FRykTCipkaXbfuUsLUw2INaO3u-oz10rISiw-N4zNqEPffyATykLx9dttJC-Xs-7bHX6SnXn_c3p1wpPUiPGZ-fMn64uT5l_L8p2bIZDY1SZ90GIaKl-p3GoBWQDtIBjEuuFgi2xKMPIldkQdWuJryNjzVUXKGEdSkkgrBgGlVfga4wlE2kthYNWA0Lw6vSBZeDXH0QaiabAuErgQzK77miWIFzodChTX7dQ_omMv09-dHhAxDGrMPV4SYwpzu5hs-y2cE5T0oCjS8KnsnOKb5yyZUWBdXapopi2OYK4AGN4HLwjAuhoi-fhkNXCM6hi7lzu9dKrfdSepd8E6VDp_GEjiYAL8QKa-CgcA0GeSHUAnCFZgMp1N3fK4MR1LFzBphLze3hb_jN93fCuy4UBaxQ57Y17hVND9uLHIr_Ec8YZS2a-q3w9ojQmga9mIS3vDSoShQ24Ik5RKJWXEU7xBheXiCEPE3czWQ_0MrQg5QqytlYN7IApa2fRO8p5SxcCihBCMof2t5SvAc5uA5_Z9mu_k3Wd09g9E4qZ4lXzo8rb48qdxd9VysPg-gMCJu1rw" aria-label="Run this circuit in the simulator"><img src="/img/guides/dht11-dht22-temperature-sensor.webp" width="1200" height="675" loading="eager" alt="Temperature sensor DHT11 / DHT22 wired to an Arduino Uno in the Adem Circuit simulator, running."></a>
+<p class="shotcap">The circuit on this page, running in the simulator. Click it to open and press Run.</p>
+<section>
+<h2>What you need</h2>
+<div class="parts"><span>Arduino Uno</span><span>DHT22 or DHT11 sensor</span><span>10 kΩ pull-up resistor (bare sensors only; modules have one)</span></div>
+</section>
+<section>
+<h2>Wiring</h2>
+<table><thead><tr><th>Part</th><th>Arduino</th><th class="why">Why</th></tr></thead><tbody><tr><td>VCC (+)</td><td class="pin">5V</td><td class="why">power</td></tr><tr><td>DATA (out)</td><td class="pin">pin 2</td><td class="why">the one-wire data line</td></tr><tr><td>GND (−)</td><td class="pin">GND</td><td class="why">ground</td></tr></tbody></table>
+</section>
+<section id="code">
+<div class="codebar"><h2 style="margin:0">The code</h2><button class="copy" data-for="sketch" type="button">Copy code</button></div>
+<pre id="sketch"><span class="c">// DHT22 (or DHT11) on pin 2. Change the temperature and humidity</span>
+<span class="c">// in the sensor&#x27;s panel while it runs; open the Plotter to graph them.</span>
+#include &lt;DHT.h&gt;
+
+#define DHTPIN 2
+#define DHTTYPE DHT22   <span class="c">// change to DHT11 for the blue sensor</span>
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);  <span class="c">// the DHT22 gives a new reading every 2 s (DHT11: 1 s)</span>
+
+  float humidity = dht.readHumidity();
+  float tempC = dht.readTemperature();       <span class="c">// Celsius</span>
+  float tempF = dht.readTemperature(true);   <span class="c">// Fahrenheit</span>
+
+  if (isnan(humidity) || isnan(tempC)) {
+    Serial.println(&quot;Could not read the sensor&quot;);
+    return;
+  }
+  Serial.print(&quot;temp_c:&quot;);
+  Serial.print(tempC, 1);
+  Serial.print(&quot;,temp_f:&quot;);
+  Serial.print(tempF, 1);
+  Serial.print(&quot;,humidity:&quot;);
+  Serial.println(humidity, 1);
+}</pre>
+<div class="cta"><a class="btn primary" href="/circuit/#p=fZNha9swEIb_yqF9mA0mTdx2bO42KOm67ksJNBTGXIYaX2KBIhlZThZS__eeJCdxR5N8Mbq7971Hd8qWrVg2SpgVViLL2LUpGqE0WFxWaLhtDAJXBZTNUhTCbqBGVWsD0c3ddDSCM6BvmsYsYTNhZo2wLNuyihtbs-zPlomCPBulKW83Fe4P_1h2MUzYhmXpOX25tYYE27ZNOk1R2tFBRKcgOv_cqXoittQFSqryKE5E7FRykTCipkaXbfuUsLUw2INaO3u-oz10rISiw-N4zNqEPffyATykLx9dttJC-Xs-7bHX6SnXn_c3p1wpPUiPGZ-fMn64uT5l_L8p2bIZDY1SZ90GIaKl-p3GoBWQDtIBjEuuFgi2xKMPIldkQdWuJryNjzVUXKGEdSkkgrBgGlVfga4wlE2kthYNWA0Lw6vSBZeDXH0QaiabAuErgQzK77miWIFzodChTX7dQ_omMv09-dHhAxDGrMPV4SYwpzu5hs-y2cE5T0oCjS8KnsnOKb5yyZUWBdXapopi2OYK4AGN4HLwjAuhoi-fhkNXCM6hi7lzu9dKrfdSepd8E6VDp_GEjiYAL8QKa-CgcA0GeSHUAnCFZgMp1N3fK4MR1LFzBphLze3hb_jN93fCuy4UBaxQ57Y17hVND9uLHIr_Ec8YZS2a-q3w9ojQmga9mIS3vDSoShQ24Ik5RKJWXEU7xBheXiCEPE3czWQ_0MrQg5QqytlYN7IApa2fRO8p5SxcCihBCMof2t5SvAc5uA5_Z9mu_k3Wd09g9E4qZ4lXzo8rb48qdxd9VysPg-gMCJu1rw">Run this code in the simulator</a></div>
+</section>
+<section>
+<h2>How it works</h2>
+<ul class="list"><li>The Arduino pulls the data line LOW to ask for a reading; the sensor answers with 40 bits where the length of each HIGH pulse means 0 or 1. The library times all of this.</li><li><code>readTemperature()</code> gives °C, <code>readTemperature(true)</code> gives °F, <code>readHumidity()</code> gives relative humidity in %.</li><li>A failed read returns <code>NaN</code> (not a number). <code>isnan()</code> catches it so you never print garbage.</li><li>The DHT22 (white) reads −40 to 80 °C to ±0.5 °C; the DHT11 (blue) reads 0 to 50 °C to ±2 °C and whole numbers of humidity. Only <code>DHTTYPE</code> changes in the code.</li></ul>
+</section>
+<section>
+<h2>Try this next</h2>
+<ul class="list diamond"><li>Click the sensor and drag the temperature slider: the next reading follows.</li><li>Switch the sensor to DHT11 in its panel, change <code>DHTTYPE</code> to <code>DHT11</code> and run again.</li><li>Show the reading on a screen with the <a href="/arduino-simulator/oled-display/">OLED guide</a> or the <a href="/arduino-simulator/lcd-i2c/">LCD guide</a>.</li><li>Turn on a fan above 28 °C with the <a href="/arduino-simulator/dc-motor-l298n/">DC motor guide</a>.</li></ul>
+</section>
+<section>
+<h2>If it does not work</h2>
+<ul class="list hollow"><li><strong>"Could not read the sensor" every time:</strong> wrong pin, wrong <code>DHTTYPE</code>, or a bare sensor without its 10 kΩ pull-up between DATA and VCC.</li><li><strong>Occasional NaN:</strong> reading faster than every 2 s (DHT22) or 1 s (DHT11). Keep the delay.</li><li><strong>Reads a few degrees high:</strong> the sensor is warmed by the board or a regulator. Move it away on longer wires.</li><li><strong>"DHT.h: No such file":</strong> install "DHT sensor library" by Adafruit (it also needs "Adafruit Unified Sensor"). In the simulator both are already there.</li></ul>
+</section>
+<section class="qa" id="questions">
+<h2>Questions</h2>
+<details><summary>What is the difference between the DHT11 and DHT22?</summary><p>The DHT22 is more accurate (±0.5 °C, 2-5% humidity) and covers -40 to 80 °C; the DHT11 covers 0 to 50 °C at ±2 °C and is cheaper. Both use the same wiring and library: only the DHTTYPE line in the code changes.</p></details><details><summary>Why does my DHT11 return NaN?</summary><p>Usually the wrong pin or sensor type in the code, a missing 10 kΩ pull-up resistor on a bare sensor, or reading too often. Wait at least 1 s between DHT11 readings and 2 s for a DHT22.</p></details><details><summary>Which library do I need for a DHT sensor on Arduino?</summary><p>The &quot;DHT sensor library&quot; by Adafruit, which also installs &quot;Adafruit Unified Sensor&quot;. Include DHT.h, create DHT dht(pin, DHT22), call dht.begin() in setup, then dht.readTemperature() and dht.readHumidity().</p></details>
+<p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-dht11-dht22-temperature-sensor.md">/ai/arduino-dht11-dht22-temperature-sensor.md</a></p>
+</section>
+<section class="end">
+<h2>More Arduino guides</h2>
+<div class="more"><a href="/arduino-simulator/ultrasonic-sensor/">Ultrasonic sensor HC-SR04</a><a href="/arduino-simulator/push-button/">Push button</a><a href="/arduino-simulator/potentiometer/">Potentiometer and analogRead</a><a href="/arduino-simulator/pwm/">PWM and analogWrite</a><a href="/arduino-simulator/buzzer/">Buzzer and tone()</a><a href="/arduino-simulator/servo-motor/">Servo motor</a><a href="/arduino-simulator/serial-monitor-plotter/">Serial Monitor and Plotter</a><a href="/arduino-simulator/millis/">millis() instead of delay()</a><a href="/arduino-simulator/blink/">Blink an LED</a><a href="/arduino-simulator/dc-motor-l298n/">DC motor with L298N</a><a href="/arduino-simulator/lcd-i2c/">16×2 LCD with I2C</a><a href="/arduino-simulator/rgb-led/">RGB LED</a><a href="/arduino-simulator/traffic-light/">Traffic light</a><a href="/arduino-simulator/online-editor/">Online editor and compiler</a><a href="/arduino-simulator/stepper-motor/">Stepper motor 28BYJ-48</a><a href="/arduino-simulator/joystick/">Joystick module</a><a href="/arduino-simulator/keypad/">Keypad 4×4</a><a href="/arduino-simulator/7-segment-display/">7-segment display</a><a href="/arduino-simulator/pir-motion-sensor/">PIR motion sensor</a><a href="/arduino-simulator/oled-display/">OLED display SSD1306</a><a href="/arduino-simulator/ldr-light-sensor/">LDR light sensor</a></div>
+</section>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var code = document.getElementById(b.dataset.for).innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy code'; }, 1500);
+    });
+  });
+});
+</script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/arduino-simulator/">Arduino simulator</a> &middot; <a href="/app/">Robot design software</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

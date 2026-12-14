@@ -1,4 +1,6 @@
-export type PartType = 'uno' | 'led' | 'rgb' | 'buzzer' | 'lcd' | 'servo' | 'motor' | 'button' | 'pot' | 'sonar' | 'resistor'
+export type PartType =
+  | 'uno' | 'led' | 'rgb' | 'buzzer' | 'lcd' | 'servo' | 'motor' | 'button' | 'pot' | 'sonar' | 'resistor'
+  | 'stepper' | 'oled' | 'segment' | 'dht' | 'joystick' | 'keypad' | 'ldr' | 'pir'
 
 export type Part = { id: string; type: PartType; x: number; y: number; attrs: Record<string, string | number> }
 export type PinRef = { part: string; pin: string }

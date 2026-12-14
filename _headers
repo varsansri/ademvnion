@@ -117,6 +117,46 @@
   Link: <https://ademvnion.com/arduino-simulator/online-editor/>; rel="canonical"
   Cache-Control: public, max-age=3600
 
+/ai/arduino-stepper-motor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/stepper-motor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-dht11-dht22-temperature-sensor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/dht11-dht22-temperature-sensor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-joystick.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/joystick/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-keypad.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/keypad/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-7-segment-display.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/7-segment-display/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-pir-motion-sensor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/pir-motion-sensor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-oled-display.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/oled-display/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
+/ai/arduino-ldr-light-sensor.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/ldr-light-sensor/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
 /ai/home.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://ademvnion.com/>; rel="canonical"
