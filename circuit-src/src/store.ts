@@ -5,6 +5,7 @@ import { buildNets, inputsFor, type Nets } from './circuit/nets'
 import { compileSketch } from './sim/compile'
 import { BLINK_CODE } from './circuit/examples'
 import { feedPlot, resetPlot } from './sim/plot'
+import { cleanProject } from './share'
 import { silenceAll, unlockAudio } from './sim/audio'
 import { CLOCK_HZ, type FromWorker, type LcdState, type PinStats, type ToWorker } from './sim/protocol'
 import SimWorker from './sim/worker?worker'
@@ -59,6 +60,7 @@ type State = {
   undo: () => void
   redo: () => void
   loadProject: (circuit: Circuit, code: string, title?: string) => void
+  setTitle: (title: string) => void
 
   run: () => Promise<void>
   stop: () => void
@@ -74,8 +76,7 @@ function loadSaved(): { circuit: Circuit; code: string; title?: string } | null 
   try {
     const raw = localStorage.getItem(SAVE_KEY)
     if (!raw) return null
-    const data = JSON.parse(raw)
-    if (data && Array.isArray(data.circuit?.parts) && Array.isArray(data.circuit?.wires) && typeof data.code === 'string') return data
+    return cleanProject(JSON.parse(raw))
   } catch { /* a broken save starts fresh */ }
   return null
 }
@@ -177,6 +178,8 @@ export const useCircuit = create<State>((set, get) => ({
     if (!future.length) return
     set({ circuit: future[0], future: future.slice(1), past: [...past, circuit], selection: null })
   },
+
+  setTitle: (title) => set({ title }),
 
   loadProject: (circuit, code, title) => {
     get().stop()

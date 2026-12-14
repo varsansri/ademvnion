@@ -5,6 +5,7 @@ import { Canvas } from './canvas/Canvas'
 import { Palette } from './ui/Palette'
 import { CodeEditor } from './ui/CodeEditor'
 import { PinStrip } from './ui/PinStrip'
+import { ProjectTitle, ShareButton, useOpenSharedLink } from './ui/ProjectBar'
 
 // Loaded after first paint: the menu and chart libraries are large and not needed to see the board.
 const ExamplesMenu = lazy(() => import('./ui/ExamplesMenu').then((m) => ({ default: m.ExamplesMenu })))
@@ -58,7 +59,6 @@ const typing = (e: KeyboardEvent) => {
 }
 
 export default function App() {
-  const title = useCircuit((s) => s.title)
   const [tab, setTab] = useState<'serial' | 'plot'>('serial')
   const status = useCircuit((s) => s.status)
   const seconds = useCircuit((s) => s.seconds)
@@ -69,6 +69,7 @@ export default function App() {
   const { run, stop, clearSerial, undo, redo, removeSelected, select } = useCircuit.getState()
   const serialRef = useRef<HTMLPreElement>(null)
   const busy = status === 'running' || status === 'compiling'
+  useOpenSharedLink()
 
   // A failed compile shows its message on the Serial tab.
   useEffect(() => { if (status === 'failed') setTab('serial') }, [status])
@@ -106,14 +107,15 @@ export default function App() {
         <Mark />
         <h1 className="product">Adem Circuit</h1>
         <span className="sep" aria-hidden="true" />
-        <span className="project" data-testid="title">{title}</span>
+        <ProjectTitle />
         <span className={`status status-${status}`} data-testid="status">
           <StatusShape status={status} />
-          {STATUS_TEXT[status]}
+          <span className="status-label">{STATUS_TEXT[status]}</span>
           {status === 'running' && <span className="num"> {clock(seconds)}</span>}
         </span>
         <span className="grow" />
         <Suspense fallback={<ExamplesPlaceholder />}><ExamplesMenu /></Suspense>
+        <ShareButton />
         <span className="divider" aria-hidden="true" />
         <div className="tools">
           <button className="icon-btn" onClick={undo} disabled={!canUndo} aria-label="Undo" title="Undo (Ctrl Z)">

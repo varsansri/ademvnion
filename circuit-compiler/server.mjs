@@ -27,6 +27,37 @@ const FILE_NAME = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,60}\.(h|hpp|c|cpp|ino)$/
 // outside it: no leading slash, no drive letter, no "..".
 const BAD_INCLUDE = /#\s*include\s*[<"]\s*([\\/]|[A-Za-z]:|[^>"]*\.\.)/
 
+// Fair use, per visitor (by IP): enough for anyone building a circuit by hand,
+// not enough for a script. Cached answers are free. Counts live in this
+// instance only, so the real ceiling is a little higher; it still stops floods.
+const LIMITS = [
+  { windowMs: 60_000, max: 30 },
+  { windowMs: 3_600_000, max: 300 },
+]
+const MAX_WAITING = 24
+const hits = new Map()     // ip -> timestamps of real compiles
+
+function clientIp(req) {
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()
+  return fwd || String(req.headers['x-real-ip'] || '') || req.socket.remoteAddress || 'unknown'
+}
+
+/** Seconds to wait before this visitor may compile again, or 0. */
+function retryAfter(ip, now = Date.now()) {
+  const list = (hits.get(ip) || []).filter((t) => now - t < LIMITS[LIMITS.length - 1].windowMs)
+  hits.set(ip, list)
+  for (const { windowMs, max } of LIMITS) {
+    const inWindow = list.filter((t) => now - t < windowMs)
+    if (inWindow.length >= max) return Math.ceil((inWindow[0] + windowMs - now) / 1000)
+  }
+  return 0
+}
+
+setInterval(() => {
+  const now = Date.now()
+  for (const [ip, list] of hits) if (!list.some((t) => now - t < LIMITS[LIMITS.length - 1].windowMs)) hits.delete(ip)
+}, 600_000).unref()
+
 const cache = new Map()   // sha256 -> result
 let running = 0
 const waiting = []
@@ -39,6 +70,7 @@ function cors(req) {
         'Access-Control-Allow-Origin': origin,
         'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Expose-Headers': 'Retry-After',
         'Access-Control-Max-Age': '86400',
         Vary: 'Origin',
       }
@@ -143,6 +175,15 @@ const server = http.createServer(async (req, res) => {
     const files = validate(JSON.parse(await readBody(req)))
     const key = createHash('sha256').update(JSON.stringify(files)).digest('hex')
     if (cache.has(key)) return send(res, 200, { ...cache.get(key), cached: true }, h)
+    const ip = clientIp(req)
+    const wait = retryAfter(ip)
+    if (wait > 0) {
+      return send(res, 429, { ok: false, error: `Too many runs in a row. Try again in ${wait} s.`, retryAfter: wait }, { ...h, 'Retry-After': String(wait) })
+    }
+    if (waiting.length >= MAX_WAITING) {
+      return send(res, 503, { ok: false, error: 'The compiler is busy right now. Try again in a few seconds.', retryAfter: 5 }, { ...h, 'Retry-After': '5' })
+    }
+    hits.get(ip).push(Date.now())
     const result = await withSlot(() => compile(files))
     if (result.ok) {
       cache.set(key, result)
