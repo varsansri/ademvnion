@@ -309,6 +309,7 @@ for f in ('inside-src/index.html', 'inside/index.html'):
 
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
+         ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
          ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
          ('/inside/so-arm101/', '2026-09-22', 'monthly', '0.7')]
 urls = FIXED + [(f"/inside/{t['slug']}/", UPDATED, 'monthly', '0.8') for t in TEARDOWNS]

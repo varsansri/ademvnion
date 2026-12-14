@@ -113,7 +113,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <a className="exit" href="/" aria-label="Back to Ademvnion">
+        <a className="exit" href="/arduino-simulator/" aria-label="About Adem Circuit" title="About Adem Circuit">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
         </a>
         <Mark />

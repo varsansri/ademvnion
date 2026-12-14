@@ -41,6 +41,7 @@ export default function App() {
         <span className="tagline">Robot design software in your browser — build, set the numbers, run.</span>
         <span className="grow" />
         <a className="mini" href="/inside/so-arm101/">Inside a real robot</a>
+        <a className="mini" href="/arduino-simulator/">Arduino simulator</a>
         <button className="mini" onClick={() => setShowXml(true)}>View MJCF</button>
         <button className="mini" onClick={download}>Download .xml</button>
       </header>

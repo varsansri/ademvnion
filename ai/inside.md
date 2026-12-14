@@ -1,7 +1,7 @@
 # Inside real robots — interactive teardowns
 
 Canonical page: https://ademvnion.com/inside/  
-Updated: 2026-09-24  
+Updated: 2026-12-14  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

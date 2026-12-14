@@ -7,6 +7,11 @@
   Link: <https://ademvnion.com/app/>; rel="canonical"
   Cache-Control: public, max-age=3600
 
+/ai/arduino-simulator.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/arduino-simulator/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
 /ai/so-arm101.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://ademvnion.com/inside/so-arm101/>; rel="canonical"

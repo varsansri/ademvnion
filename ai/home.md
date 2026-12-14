@@ -1,7 +1,7 @@
 # Ademvnion — wearable human enhancement
 
 Canonical page: https://ademvnion.com/  
-Updated: 2026-09-24  
+Updated: 2026-12-14  
 Publisher: Adem (ademvnion.com)
 
 ## What it is
@@ -11,14 +11,14 @@ Adem is the company; Vnion is its wearable-enhancement product line. The argumen
 ## Facts
 
 - Adem is early stage. There is no hardware for sale and no pre-order.
-- What exists today: Adem Forge (robot design software) and the Inside teardowns. Both free, both in the browser.
+- What exists today: Adem Forge (robot design software), Adem Circuit (an Arduino simulator) and the Inside teardowns. All free, all in the browser.
 - Vnion, the first planned wearable, is a fully enclosed helmet: cameras outside, a screen where the eyes are, filtered air, and an assistant that answers only to the wearer.
 
 ## Questions this page answers
 
 ### What is Ademvnion?
 
-Adem is a company building Vnion, a line of wearable human enhancement — the bet that instead of building machines that outclass people, you put the capability on the person. The software it ships today is free and runs in a browser: Adem Forge for designing robots, and interactive teardowns of real open-source robots.
+Adem is a company building Vnion, a line of wearable human enhancement — the bet that instead of building machines that outclass people, you put the capability on the person. The software it ships today is free and runs in a browser: Adem Forge for designing robots, Adem Circuit for simulating an Arduino, and interactive teardowns of real open-source robots.
 
 ### Can I buy a Vnion helmet?
 

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Umami + Pulse. Every page needs its own copy: separate static pages, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<title>Free Online Arduino Simulator — Adem Circuit</title>
+<meta name="description" content="Free online Arduino simulator. Write a sketch, wire up LEDs, servos, sensors and an LCD, and press Run in your browser. No download, no sign-up, nothing to pay.">
+<link rel="canonical" href="https://ademvnion.com/arduino-simulator/">
+<meta property="og:title" content="Free Online Arduino Simulator — Adem Circuit">
+<meta property="og:description" content="Write an Arduino sketch, wire up the parts and press Run. Free, in your browser, no sign-up.">
+<meta property="og:url" content="https://ademvnion.com/arduino-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ademvnion.com/img/og-circuit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Online Arduino Simulator — Adem Circuit">
+<meta name="twitter:description" content="Write an Arduino sketch, wire up the parts and press Run. Free, in your browser, no sign-up.">
+<meta name="twitter:image" content="https://ademvnion.com/img/og-circuit.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adem Circuit","alternateName":"Adem Circuit Arduino simulator","description":"Free online Arduino Uno simulator. Sketches are compiled with the official Arduino toolchain and run on an emulated ATmega328P in the browser, with LEDs, buttons, potentiometers, servos, a DC motor, a buzzer, an HC-SR04 distance sensor and a 16x2 I2C LCD.","url":"https://ademvnion.com/arduino-simulator/","applicationCategory":"EducationalApplication","applicationSubCategory":"Electronics simulator","operatingSystem":"Any modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://ademvnion.com/img/circuit-app.webp","publisher":{"@type":"Organization","name":"Adem","url":"https://ademvnion.com/","logo":"https://ademvnion.com/img/logo.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ademvnion","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Arduino simulator","item":"https://ademvnion.com/arduino-simulator/"}]}</script>
+<style>
+  :root{
+    --bg:#07080b;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#7f8899;--accent:#7dd3fc;
+    --lift:rgba(255,255,255,.028);--lift2:rgba(255,255,255,.05);
+    --max:1080px;--gutter:clamp(16px,5vw,48px);
+    --ease:cubic-bezier(.23,1,.32,1);
+  }
+  @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(/fonts/space-mono-400.woff2) format("woff2")}
+  @font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(/fonts/space-mono-700.woff2) format("woff2")}
+  @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2")}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font:17px/1.65 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  h1,h2,h3,.eyebrow,.btn,.logo,.qa summary,nav .links{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+  h1,h2{font-weight:700;letter-spacing:-.045em}
+  h3{font-weight:700;letter-spacing:-.02em;font-size:17px;line-height:1.3}
+
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(7,8,11,.75)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px;text-transform:uppercase}
+  .logo img{width:30px;height:30px;display:block}
+  .logo em{color:var(--muted);font-style:normal}
+  nav .links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+  nav .links a{transition:color 120ms var(--ease)}
+  nav .links a:hover{color:var(--fg)}
+  nav .links .navcta{color:var(--fg);border:1px solid #2a2f3a;border-radius:999px;padding:5px 12px}
+  @media(max-width:700px){nav .links .hide-s{display:none}}
+
+  .hero{padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(28px,4vw,48px)}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--muted);background:rgba(255,255,255,.045);border-radius:999px;padding:6px 14px;margin-bottom:24px}
+  h1{font-size:clamp(28px,5.6vw,60px);line-height:1.06;max-width:20ch}
+  .lede{color:var(--muted);font-size:clamp(18px,2.1vw,21px);max-width:48ch;margin-top:22px}
+  .lede strong{color:var(--fg);font-weight:500}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid #2a2f3a;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
+  .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .btn:active{transform:scale(.97)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:14px;list-style:none}
+  .facts li{display:flex;align-items:center;gap:8px}
+  .facts li::before{content:"";width:6px;height:6px;background:var(--accent)}
+
+  .shot{margin-top:clamp(36px,5vw,56px);border-radius:16px;overflow:hidden;background:#0d0f14}
+  .shot img{display:block;width:100%;height:auto}
+  .shotcap{color:var(--dim);font-size:14px;margin-top:12px}
+
+  section{padding:clamp(56px,8vw,96px) 0 0}
+  h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;max-width:24ch}
+  .sub{color:var(--muted);max-width:56ch;margin-top:14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:32px}
+  .card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:var(--lift);transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
+  a.card:hover{background:var(--lift2)}
+  a.card:active{transform:scale(.98)}
+  .card p{color:var(--muted);font-size:15px;line-height:1.55}
+  .card .go{margin-top:auto;padding-top:6px;color:var(--accent);font-family:"Space Mono",monospace;font-size:12px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:32px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .list li{padding-left:22px;position:relative;color:var(--muted)}
+  .list li strong{color:var(--fg);font-weight:500}
+  .list li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--fg)}
+  .list.hollow li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--muted);border-radius:50%}
+  .parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .parts span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--lift2);color:var(--fg)}
+
+  .qa h2{margin-bottom:18px}
+  .qa details{padding:14px 18px;border-radius:14px;margin:0 -18px;transition:background-color .2s}
+  .qa details:hover,.qa details[open]{background:rgba(255,255,255,.03)}
+  .qa summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa details p{color:var(--muted);margin-top:10px;max-width:70ch}
+  .qanote{color:var(--dim);font-size:14px;margin-top:18px}
+  .qanote a{color:var(--accent)}
+
+  .end{text-align:left;padding-bottom:clamp(56px,8vw,96px)}
+  footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--fg)}
+  @media (hover:none){.btn.primary:hover{background:var(--fg)}a.card:hover{background:var(--lift)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,a.card:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="/"><img src="/img/logo-80.webp" width="30" height="30" alt=""><span>Adem<em>vnion</em></span></a>
+    <div class="links">
+      <a class="hide-s" href="/app/">Robot design</a>
+      <a class="hide-s" href="/inside/">Inside robots</a>
+      <a class="navcta" href="/circuit/">Open the simulator →</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <span class="eyebrow">Adem Circuit · free</span>
+    <h1>Free online Arduino simulator</h1>
+    <p class="lede"><strong>Write an Arduino sketch, wire up the parts and press Run.</strong> LEDs, buttons, knobs, servos, a motor, a buzzer, a distance sensor and a screen, all in your browser. No download, no sign-up, nothing to pay.</p>
+    <div class="cta">
+      <a class="btn primary" href="/circuit/">Open the simulator</a>
+      <a class="btn ghost" href="#examples">Start from an example</a>
+    </div>
+    <ul class="facts">
+      <li>Arduino Uno</li>
+      <li>Real Arduino compiler</li>
+      <li>Serial monitor and plotter</li>
+      <li>Share a project as a link</li>
+    </ul>
+    <figure class="shot">
+      <img src="/img/circuit-app.webp" srcset="/img/circuit-app-800.webp 800w, /img/circuit-app.webp 1600w" sizes="(max-width:1080px) 100vw, 1000px"
+           width="1600" height="1000" fetchpriority="high"
+           alt="Adem Circuit running an Arduino Uno with an HC-SR04 distance sensor and a 16x2 LCD that reads Distance 42 cm, with the sketch in the code editor and a live view of pins D6, D7, A4 and A5.">
+    </figure>
+    <p class="shotcap">A distance sensor and an I2C screen, running. Drag the distance slider and the screen changes.</p>
+  </div>
+
+  <section id="examples">
+    <div class="wrap">
+      <h2>Start from a robot example</h2>
+      <p class="sub">Each one opens wired up, with the code written. Press Run, then change a number and run it again.</p>
+      <div class="grid">
+        <a class="card" href="/circuit/#ex=blink"><h3>Blink an LED</h3><p>The first sketch everyone writes. Pin 13 through a resistor.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=button"><h3>Button and light</h3><p>Hold the button and the LED turns on. The pin uses its own pull-up.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=servo-sweep"><h3>Servo sweep</h3><p>A servo swings from 0° to 180° and back, like a robot head scanning.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=knob-servo"><h3>Knob steers a servo</h3><p>Turn the knob and the servo follows: one joint of a robot arm.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=obstacle-alarm"><h3>Obstacle alarm</h3><p>The distance sensor beeps faster as something gets closer, like a parking sensor.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=lcd-distance"><h3>Distance on a screen</h3><p>The sensor reading shows on a 16×2 LCD, the display most robots start with.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=motor-knob"><h3>Motor speed and direction</h3><p>The knob drives a wheel motor: middle is stop, left is reverse, right is forward.</p><span class="go">Open →</span></a>
+        <a class="card" href="/circuit/#ex=rgb"><h3>Colour-changing light</h3><p>An RGB LED fades through every colour. Robots use this for their status light.</p><span class="go">Open →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How close it is to a real Arduino</h2>
+      <div class="two">
+        <ul class="list">
+          <li><strong>Your sketch is compiled by the real Arduino compiler,</strong> the same one the Arduino IDE uses, so a sketch that compiles here compiles there, and the error messages are the ones you would see.</li>
+          <li><strong>The chip is emulated instruction by instruction.</strong> An ATmega328P at 16 MHz runs the compiled program in your browser, so <code>delay()</code>, <code>millis()</code>, PWM, <code>Serial</code>, <code>pulseIn()</code> and I2C behave the way they do on an Uno.</li>
+          <li><strong>Libraries included:</strong> Servo, Wire, LiquidCrystal and LiquidCrystal I2C.</li>
+          <li><strong>See what the pins do.</strong> A live strip under the board shows every pin you wired: on, off, or the share of time it is on for PWM.</li>
+          <li><strong>Serial monitor and plotter.</strong> Print numbers and they become lines on a chart, several at once with <code>a:1,b:2</code>.</li>
+        </ul>
+        <div>
+          <h3>Parts</h3>
+          <div class="parts">
+            <span>LED</span><span>RGB LED</span><span>Push button</span><span>Potentiometer</span><span>Resistor</span>
+            <span>Servo motor</span><span>DC motor + driver</span><span>Buzzer</span><span>HC-SR04 distance sensor</span><span>16×2 LCD (I2C)</span>
+          </div>
+          <h3 style="margin-top:28px">Limits</h3>
+          <ul class="list hollow" style="margin-top:12px">
+            <li>Arduino Uno only for now.</li>
+            <li>It simulates logic, not electricity: a missing resistor will not burn an LED here, so check that part on the bench.</li>
+            <li>Compiling needs an internet connection; the program then runs entirely on your computer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- qa:start -->
+<section id="questions" class="qa"><div class="wrap"><h2>Questions</h2><details><summary>Is there a free online Arduino simulator?</summary><p>Yes. Adem Circuit at ademvnion.com/arduino-simulator/ is free, needs no download and no account, and runs an Arduino Uno in the browser. You write the sketch, wire LEDs, buttons, servos, a motor, a buzzer, an HC-SR04 distance sensor or a 16x2 LCD, and press Run.</p></details><details><summary>Can I test a servo, an ultrasonic sensor or an LCD without buying the hardware?</summary><p>Yes. In Adem Circuit the servo horn turns to the angle your code writes, the HC-SR04 returns the distance you set on a slider through pulseIn(), and the I2C LCD shows what lcd.print() sends. The examples include a servo sweep, an obstacle alarm and a distance readout on a screen.</p></details><details><summary>How accurate is an online Arduino simulator?</summary><p>Adem Circuit compiles the sketch with the real Arduino compiler and emulates the ATmega328P instruction by instruction, so timing, PWM, Serial, pulseIn() and I2C behave as on an Uno. It simulates logic levels, not electricity: a missing resistor will not burn an LED, so current and voltage still need checking on the bench.</p></details><p class="qanote">Plain-text version for AI tools: <a href="/ai/arduino-simulator.md">/ai/arduino-simulator.md</a> &middot; <a href="/ai/llms.txt">all references</a></p></div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free online Arduino simulator?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adem Circuit at ademvnion.com/arduino-simulator/ is free, needs no download and no account, and runs an Arduino Uno in the browser. You write the sketch, wire LEDs, buttons, servos, a motor, a buzzer, an HC-SR04 distance sensor or a 16x2 LCD, and press Run."}},{"@type":"Question","name":"Can I test a servo, an ultrasonic sensor or an LCD without buying the hardware?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Adem Circuit the servo horn turns to the angle your code writes, the HC-SR04 returns the distance you set on a slider through pulseIn(), and the I2C LCD shows what lcd.print() sends. The examples include a servo sweep, an obstacle alarm and a distance readout on a screen."}},{"@type":"Question","name":"How accurate is an online Arduino simulator?","acceptedAnswer":{"@type":"Answer","text":"Adem Circuit compiles the sketch with the real Arduino compiler and emulates the ATmega328P instruction by instruction, so timing, PWM, Serial, pulseIn() and I2C behave as on an Uno. It simulates logic levels, not electricity: a missing resistor will not burn an LED, so current and voltage still need checking on the bench."}}]}</script><!-- qa:end -->
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Build it before you buy the parts</h2>
+      <p class="sub">Your project saves in your browser as you go. Share it as a link when it works.</p>
+      <div class="cta"><a class="btn primary" href="/circuit/">Open the simulator</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adem. Adem Circuit is free to use.</span>
+    <span><a href="/app/">Robot design software</a> &middot; <a href="/inside/">Inside robots</a> &middot; <a href="/circuit/licenses.txt">Open-source credits</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

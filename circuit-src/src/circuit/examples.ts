@@ -232,7 +232,7 @@ void loop() {
   digitalWrite(TRIG, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long cm = pulseIn(ECHO, HIGH, 30000) / 58;
+  long cm = (pulseIn(ECHO, HIGH, 30000) + 29) / 58;  // rounded to the nearest cm
 
   lcd.setCursor(0, 1);
   lcd.print(cm);

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useCircuit } from '../store'
-import { cleanTitle, decodeProject, encodeProject, isShareHash, MAX_TITLE } from '../share'
+import { cleanTitle, decodeProject, encodeProject, isShareHash, MAX_TITLE, type Project } from '../share'
+import { EXAMPLES } from '../circuit/examples'
 
 /** The project name in the top bar: click it to rename. */
 export function ProjectTitle() {
@@ -83,10 +84,15 @@ export function ShareButton() {
 export function useOpenSharedLink() {
   useEffect(() => {
     const open = async () => {
-      if (!isShareHash(location.hash)) return
+      // "#ex=servo-sweep" opens a ready-made example (the landing page links these).
+      const ex = /^#ex=([a-z0-9-]{1,40})$/.exec(location.hash)
+      if (!ex && !isShareHash(location.hash)) return
       const hash = location.hash
       history.replaceState(null, '', location.pathname + location.search)
-      const project = await decodeProject(hash)
+      const found = ex ? EXAMPLES.find((e) => e.id === ex[1]) : undefined
+      const project: Project | null = ex
+        ? (found ? { title: found.title, circuit: structuredClone(found.circuit), code: found.code } : null)
+        : await decodeProject(hash)
       if (!project) {
         toast('That link could not be opened', { description: 'It may have been cut short when it was copied. Your own project is still here.' })
         return
@@ -95,7 +101,7 @@ export function useOpenSharedLink() {
       const prev = { circuit: before.circuit, code: before.code, title: before.title }
       before.loadProject(project.circuit, project.code, project.title)
       toast(`Opened “${project.title}”`, {
-        description: 'From a shared link. Your own project is one click away.',
+        description: ex ? 'A ready-made example. Press Run to start it. Your own project is one click away.' : 'From a shared link. Your own project is one click away.',
         action: { label: 'Undo', onClick: () => useCircuit.getState().loadProject(prev.circuit, prev.code, prev.title) },
       })
     }

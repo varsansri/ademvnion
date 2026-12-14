@@ -1,7 +1,7 @@
 # Adem Forge — robot design software in the browser
 
 Canonical page: https://ademvnion.com/app/  
-Updated: 2026-09-24  
+Updated: 2026-12-14  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

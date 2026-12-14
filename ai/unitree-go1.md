@@ -1,7 +1,7 @@
 # What's inside the Unitree Go1 robot dog
 
 Canonical page: https://ademvnion.com/inside/unitree-go1/  
-Updated: 2026-09-24  
+Updated: 2026-12-14  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

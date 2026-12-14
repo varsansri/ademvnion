@@ -1,7 +1,7 @@
 # What's inside the Unitree Go2 — every chip, rebuilt in 3D
 
 Canonical page: https://ademvnion.com/inside/unitree-go2/  
-Updated: 2026-09-24  
+Updated: 2026-12-14  
 Publisher: Adem (ademvnion.com)
 
 ## What it is
