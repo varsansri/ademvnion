@@ -42,7 +42,7 @@ STATIC_CARDS = [
      'blurb': 'Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.'},
     {'slug': 'so-arm101', 'name': 'SO-ARM101', 'kind': 'Robot arm',
      'tag': 'Open CAD · 18 parts',
-     'blurb': 'The $120 3D-printed arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
+     'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
 CARD_BLURB = {
     'segway-navimow-x3': 'Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.',
@@ -312,7 +312,7 @@ for f in ('inside-src/index.html', 'inside/index.html'):
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
          ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
-         ('/inside/so-arm101/', '2026-09-22', 'monthly', '0.7')]
+         ('/inside/so-arm101/', '2026-12-15', 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'circuit-src'))

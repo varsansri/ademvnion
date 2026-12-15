@@ -15,7 +15,7 @@ SERVO = {
     'price_usd': 13.89,
     'made_of': 'Aluminium/plastic case, metal gears, coreless DC motor, PCB',
     'what': 'A smart motor. It is a small DC motor, a 345:1 gearbox, a position sensor and a tiny computer in one box. You tell it an angle over a serial cable and it goes there and holds.',
-    'why': 'Six of these are the entire muscle system of the arm. There are no separate motor drivers, encoders or wiring harnesses because each servo contains its own. That is what makes a $120 robot arm possible.',
+    'why': 'Six of these are the entire muscle system of the arm. There are no separate motor drivers, encoders or wiring harnesses because each servo contains its own. That is what makes a robot arm for about $146 possible.',
     'spec': [
         ['Stall torque', '16.5 kg·cm ≈ 1.6 N·m at 6 V (30 kg·cm for the 12 V version)'],
         ['Speed', '≈ 0.22 s per 60° at 7.4 V'],

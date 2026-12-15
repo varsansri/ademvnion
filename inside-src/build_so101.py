@@ -82,7 +82,7 @@ data = dict(
     robot=dict(id='so-arm101', name='SO-ARM101', maker='The Robot Studio', license='Apache-2.0',
                source='https://github.com/TheRobotStudio/SO-ARM100', dof=6, reach_m=0.45,
                total_mass_g=round(total_mass), total_cost_usd=round(total_cost, 2),
-               summary='A six-motor, 3D-printed robot arm that costs about $120 in parts. It is the arm Hugging Face uses to teach robots by demonstration (LeRobot), and one of the most-built open robots in the world.'),
+               summary='The SO-101 (full name SO-ARM101) is a six-motor, 3D-printed robot arm that costs about $146 in parts, including roughly $25 of 3D printing. It is the arm Hugging Face uses to teach robots by demonstration (LeRobot), and one of the most-built open robots in the world.'),
     links=links, joints=joints, instances=instances, parts=catalogue,
 )
 PUB = os.path.join(HERE, 'public', 'so-arm101')
@@ -113,6 +113,8 @@ for cat in ['actuator', 'electronics', 'structure', 'fastener', 'tool']:
 
 joints_html = ''.join(f'<li><b>{esc(j["label"])}</b> — {esc(j["desc"])} Range {round(j["lower"]*57.2958)}° to {round(j["upper"]*57.2958)}°.</li>' for j in joints if j['type'] == 'revolute')
 faq = [
+    ("Is the SO-101 the same as the SO-ARM101?", "Yes. SO-101 is the short name for the SO-ARM101, the arm in The Robot Studio's open SO-ARM100 project that Hugging Face uses for LeRobot."),
+    ("What gripper does the SO-101 use?", "A printed fixed jaw plus one moving jaw bolted straight to the sixth STS3215 servo, so the jaw pivots closed rather than sliding. Grip force is set in software by limiting the servo's load. The official design has no parallel-jaw gripper."),
     ('How much does it cost to build the SO-ARM101?', f'About ${round(total_cost)} for one follower arm: six STS3215 servos (~$83), the driver board ($10.60), power supply, cable, clamps and roughly $25 of 3D printing. A leader arm for teleoperation roughly doubles it.'),
     ('How strong is the SO-ARM101?', 'Each STS3215 servo stalls at about 1.6 N·m (16.5 kg·cm) at 6 V. With a 45 cm reach the arm lifts roughly 200–300 g at full extension; the 12 V servo variant nearly doubles that.'),
     ('How many parts are in it?', f'{sum(p["qty"] for p in catalogue if p["category"]=="structure")} 3D-printed parts, 6 servos, 1 driver board, 6 bus cables and the screws that ship with the servos.'),
@@ -127,10 +129,10 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside the SO-ARM101 — Every Part of an Open-Source Robot Arm</title>
-<meta name="description" content="Interactive teardown of the SO-ARM101 robot arm: all {len(instances)} parts in 3D — servos, gears, encoder, driver board, printed links. Click any part to learn what it does, hide it, explode the assembly, move the joints.">
+<title>SO-101 Robot Arm (SO-ARM101): Every Part, Gripper and Cost in 3D</title>
+<meta name="description" content="The SO-101 robot arm (SO-ARM101) taken apart: all {len(instances)} parts in 3D — servos, gears, encoder, driver board, printed links. Click any part to learn what it does, hide it, explode the assembly, move the joints.">
 <link rel="canonical" href="https://ademvnion.com/inside/so-arm101/">
-<meta property="og:title" content="Inside the SO-ARM101 — every part, explained">
+<meta property="og:title" content="Inside the SO-101 robot arm (SO-ARM101) — every part, explained">
 <meta property="og:description" content="Click any part of a real open-source robot arm and see what it is, why it is there, and what breaks without it.">
 <meta name="theme-color" content="#07080b">
 <meta property="og:site_name" content="Ademvnion">
@@ -140,7 +142,7 @@ page = f'''<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inside the SO-ARM101 — every part, explained">
+<meta name="twitter:title" content="Inside the SO-101 robot arm (SO-ARM101) — every part, explained">
 <meta name="twitter:description" content="Click any part of a real open-source robot arm and see what it is, why it is there, what it costs, and what breaks without it.">
 <meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"},{"@type":"ListItem","position":3,"name":"SO-ARM101","item":"https://ademvnion.com/inside/so-arm101/"}]}</script>
@@ -158,7 +160,7 @@ page = f'''<!doctype html>
 </header>
 <main>
   <section class="hero">
-    <h1>Inside the SO-ARM101</h1>
+    <h1>Inside the SO-101 robot arm (SO-ARM101)</h1>
     <p class="lede">{esc(data['robot']['summary'])} Below is every part of it — click one.</p>
     <p class="totals"><span><b>{len(instances)}</b> parts shown</span><span><b>6</b> motors</span><span><b>≈{round(total_mass)} g</b></span><span><b>≈${round(total_cost)}</b> to build</span><span><b>45 cm</b> reach</span></p>
   </section>
