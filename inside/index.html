@@ -5,8 +5,8 @@
 <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside Real Robots — Interactive Teardowns</title>
-<meta name="description" content="Open-source robots taken apart in your browser: every servo, gear, chip, board and printed part, clickable and explained. Hide parts, explode the assembly, move the joints.">
+<title>Inside Real Robots: Chips, Prices and Specs Compared</title>
+<meta name="description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
 <link rel="canonical" href="https://ademvnion.com/inside/">
 <meta name="theme-color" content="#07080b">
 <!-- Umami. Every page needs its own copy: four static builds, no shared include. -->
@@ -15,15 +15,15 @@
 <meta property="og:site_name" content="Ademvnion">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ademvnion.com/inside/">
-<meta property="og:title" content="Inside Real Robots — Interactive Teardowns">
-<meta property="og:description" content="Open-source robots taken apart in your browser: every servo, gear, chip, board and printed part, clickable and explained.">
+<meta property="og:title" content="Inside Real Robots: Chips, Prices and Specs Compared">
+<meta property="og:description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
 <meta property="og:image" content="https://ademvnion.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ademvnion — Human, enhanced">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inside Real Robots — Interactive Teardowns">
-<meta name="twitter:description" content="Open-source robots taken apart in your browser: every servo, gear, chip, board and printed part, clickable and explained.">
+<meta name="twitter:title" content="Inside Real Robots: Chips, Prices and Specs Compared">
+<meta name="twitter:description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
 <meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"}]}</script>
 <link rel="icon" href="/img/favicon.ico" sizes="32x32">
@@ -32,58 +32,400 @@
 <link rel="icon" type="image/png" href="/img/icon-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="/img/icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-  <script type="module" crossorigin src="/inside/assets/inside-BeaxqVT9.js"></script>
-  <link rel="stylesheet" crossorigin href="/inside/assets/inside-B5X_HveR.css">
+
+<!-- itemlist:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Unitree G1","url":"https://ademvnion.com/inside/unitree-g1/"},{"@type":"ListItem","position":2,"name":"Unitree Go2","url":"https://ademvnion.com/inside/unitree-go2/"},{"@type":"ListItem","position":3,"name":"Unitree Go1","url":"https://ademvnion.com/inside/unitree-go1/"},{"@type":"ListItem","position":4,"name":"SO-ARM101","url":"https://ademvnion.com/inside/so-arm101/"},{"@type":"ListItem","position":5,"name":"Segway Navimow X3","url":"https://ademvnion.com/inside/segway-navimow-x3/"},{"@type":"ListItem","position":6,"name":"Roborock Qrevo Curv 2 Flow","url":"https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/"}]}</script>
+<!-- itemlist:end -->
+<!-- css:start -->
+<style>
+:root{--bg:#07080b;--bg2:#0d0f14;--bg3:#12151c;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#5b6373;--line:#1b1f28;--line2:#262c38;--accent:#7dd3fc;--accent2:#c084fc;--read:#4ade80;--matched:#fbbf24;--hidden:#f87171;--inferred:#c084fc;--gutter:clamp(16px,4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--gutter);height:56px;border-bottom:1px solid var(--line);background:#07080bcc;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;text-decoration:none;color:var(--fg)}
+.brand em{font-style:normal;color:var(--muted)}
+.mark{width:26px;height:26px;object-fit:contain;display:block}
+.top nav{display:flex;gap:18px;font-size:13px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--fg)}
+main{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 70px}
+.crumbs{font-size:12px;color:var(--dim);padding-top:26px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:end;padding:14px 0 6px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.035em;line-height:1.02;font-weight:650;margin-top:10px}
+h1 span{background:linear-gradient(90deg,#f4f5f7,#9fdcfb 60%,#c9a7fb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:60ch;margin-top:16px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#0f1218,#0b0d12);padding:12px 14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;font-weight:650}
+.stat span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;box-shadow:0 0 10px var(--c)}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;margin:64px 0 6px;font-weight:650}
+.sub{color:var(--muted);max-width:70ch}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+p{color:var(--muted);max-width:72ch}
+p b,li b{color:var(--fg);font-weight:500}
+
+/* 3D stages */
+.viewer,.bench{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;margin-top:18px}
+.stage3d{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:radial-gradient(110% 85% at 50% 15%,#161b27,#090b10 72%);min-height:340px;touch-action:pan-y}
+.stage3d::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(80% 70% at 50% 60%,#000,transparent);pointer-events:none}
+.viewer .stage3d{aspect-ratio:16/10}
+.bench .stage3d{aspect-ratio:16/11}
+.stage3d canvas{position:relative;display:block;width:100%!important;height:100%!important;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
+.ready .load{display:none}
+.failed .load::after{content:" — could not load the 3D view."}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c);background:#07080bd9;color:var(--fg);font:600 11px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #07080b55,0 0 14px -2px var(--c);transition:width .15s,height .15s,background .15s}
+.pin:hover,.pin.on{background:var(--c);color:#07080b}
+.pin.stem::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;background:linear-gradient(var(--c),transparent);transform:translateX(-50%)}
+.pin.stem::before{content:"";position:absolute;left:50%;top:calc(100% + 12px);width:5px;height:5px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+#go2-3d.xr .pin:not(.on){width:12px;height:12px;font-size:0;background:var(--c);border-color:#07080b}
+.bar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.bar button{font:inherit;cursor:pointer;background:#12151ce6;border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:7px 13px;font-size:13px;backdrop-filter:blur(6px)}
+.bar button:hover,.bar button.on{color:var(--fg);border-color:var(--accent)}
+.bar button.on{background:#0f1a24;box-shadow:0 0 16px -4px var(--accent)}
+.hint{position:absolute;right:12px;top:10px;font-size:11.5px;color:var(--dim);pointer-events:none}
+.side3d{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:auto}
+.info h3{font-size:16px;margin:4px 0}
+.info p{font-size:13.5px;margin-top:4px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{color:var(--c);border:1px solid var(--c);border-radius:99px;padding:1px 8px;letter-spacing:.06em}
+.plist{list-style:none;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:2px}
+.plist button,.clist button{font:inherit;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:var(--muted);border-radius:8px}
+.plist button{font-size:13px;padding:5px 6px;display:flex;gap:8px;align-items:center}
+.plist button:hover,.plist button.on,.clist button:hover,.clist button.on{background:var(--bg3);color:var(--fg)}
+.plist i,.clist i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--c,var(--accent));display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--fg)}
+
+.btabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:18px;scrollbar-width:thin}
+.btabs button{flex:none;font:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:13px}
+.btabs button i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.btabs button:hover{color:var(--fg)}
+.btabs button.on{color:var(--fg);border-color:var(--accent);background:#0f1a24}
+.bench .bside{max-height:100%}
+.bside .blurb{font-size:14px;color:var(--fg)}
+.tg,.ex{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);background:var(--bg3);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;cursor:pointer}
+.tg input{accent-color:var(--accent)}
+.ex input{flex:1;accent-color:var(--accent2)}
+.clist{list-style:none;display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.clist button{display:flex;gap:10px;align-items:flex-start;padding:7px 6px}
+.clist b{display:block;color:var(--fg);font-weight:550;font-size:13.5px}
+.clist small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.clist button:not(.on) small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* content */
+.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.short div{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0f1218,#0b0d12);padding:14px 16px}
+.short span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.short b{display:block;font-size:16px;margin-top:5px;font-weight:600}
+.short small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+figure.map{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:14px;margin-top:14px}
+figure.map .scroll{overflow-x:auto}
+figure.map svg{width:100%;min-width:640px;height:auto;display:block}
+figure.map figcaption{font-size:12.5px;color:var(--dim);margin-top:8px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.part{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg2);scroll-margin-top:80px}
+.part:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.part h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.conf{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.conf.h{color:var(--read)}.conf.m{color:var(--matched)}.conf.x{color:var(--hidden)}.conf.i{color:var(--inferred)}
+.part p{margin-top:6px;font-size:14px}
+.part ul{margin:8px 0 0 18px;color:var(--muted);font-size:13.5px}
+.part .see{display:inline-block;margin-top:10px;font-size:12.5px;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit}
+.part .see:hover{color:var(--fg);border-color:var(--accent)}
+.callout{border:1px solid #4a2a2a;background:linear-gradient(180deg,#1a0f10,#120b0c);padding:18px 20px;border-radius:16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.callout .ico{width:42px;height:42px;border-radius:10px;background:repeating-linear-gradient(135deg,#3a3c42 0 3px,#2c2e33 3px 6px);border:1px solid #55585f}
+.callout p{color:#e2c9c9}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}
+td{color:var(--muted)}
+td:first-child{color:var(--fg)}
+tr:last-child td{border-bottom:0}
+td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.qa details{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:13px 16px;margin-top:8px}
+.qa summary{cursor:pointer;font-weight:500}
+.qa details p{margin-top:8px;font-size:14px}
+.fine{font-size:12.5px;color:var(--dim);margin-top:10px;max-width:none}
+.fine a{color:var(--muted)}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.parts{grid-template-columns:1fr}}
+@media (max-width:820px){.viewer,.bench{grid-template-columns:minmax(0,1fr)}.viewer .stage3d,.bench .stage3d{aspect-ratio:4/3.3}.side3d{max-height:none}.hint{display:none}}
+@media (max-width:560px){.top nav a:first-child{display:none}.part h3{flex-direction:column;gap:4px}.stats{grid-template-columns:1fr 1fr}}
+/* One sheet: no borders or divider lines except on buttons.
+   Panels are a faint lift in tone; lists and tables are held by space. */
+.top{border-bottom:0}
+.stat,.short div{border:0;background:rgba(255,255,255,.03)}
+.stage3d{border:0}
+.side3d,figure.map,.part,.qa details{border:0;background:rgba(255,255,255,.028)}
+.part:target{box-shadow:none;background:rgba(125,211,252,.07)}
+.plist,.clist{border-top:0;padding-top:2px}
+.chip{border:0;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.conf{border:0;background:color-mix(in srgb,currentColor 14%,transparent)}
+.plist i,.clist i{border:0;background:color-mix(in srgb,var(--c,var(--accent)) 22%,transparent)}
+.callout{border:0}
+.callout .ico{border:0}
+.tablewrap{border:0;background:rgba(255,255,255,.02)}
+th,td{border-bottom:0}
+th{background:rgba(255,255,255,.035)}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.stage3d::before{display:none}
+.stage3d{min-width:0;width:100%}
+.fine a,.crumbs a,p a{text-decoration:none;color:var(--accent)}
+/* Type: Space Mono for titles, labels and highlights; Space Grotesk for reading. */
+@font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(/fonts/space-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(/fonts/space-mono-700.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2")}
+body{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,h5,.eyebrow,.brand,th{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+h1,h2{font-weight:700;letter-spacing:-.045em}
+h3{font-weight:700;letter-spacing:-.02em}
+.eyebrow,.brand,th{letter-spacing:.06em}
+h1{font-size:clamp(30px,4.7vw,52px);line-height:1.05}
+h2{font-size:clamp(21px,2.4vw,28px)}
+.stat b,.short span,.short b,.chip,.conf,.bar button,.btabs button,.part .see,.qa summary,.side3d .k,.hint{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+.stat b{font-weight:700;letter-spacing:-.03em}
+.short span{letter-spacing:.06em}
+.short b{font-weight:700;font-size:15px}
+
+/* ---- Teardown template additions (build_teardowns.py) ---- */
+:root{--unseen:#8a93a3}
+.conf.n{color:var(--unseen)}
+.legend i.n{--c:var(--unseen)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.boards div{background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px}
+.boards b{display:block;font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--fg);word-break:break-word}
+.boards span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px;font-family:"Space Mono",ui-monospace,monospace}
+.boards p{font-size:13.5px;margin-top:8px}
+.same{list-style:none;display:grid;gap:8px;margin-top:14px}
+.same li{background:rgba(255,255,255,.028);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted)}
+.same li b{color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;font-weight:700}
+.same a{color:var(--accent);text-decoration:none}
+.repair{display:grid;gap:10px;margin-top:14px}
+.repair div{background:rgba(125,211,252,.05);border-radius:14px;padding:14px 18px}
+.repair h3{font-size:15px}
+.repair p{font-size:14px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.more a{display:block;text-decoration:none;background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px;transition:background .2s}
+.more a:hover{background:rgba(255,255,255,.05)}
+.more span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:"Space Mono",ui-monospace,monospace}
+.more b{display:block;color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;margin-top:4px}
+.more small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.callout.plain{grid-template-columns:1fr}
+
+/* ---- One colour, shapes not colours ----
+   Status is carried by shape: Read = solid circle, Matched = half circle,
+   Ground blank = solid square, Inferred = diamond, Not visible = faint circle. */
+:root{--read:#e9edf3;--matched:#e9edf3;--hidden:#e9edf3;--inferred:#e9edf3;--unseen:#e9edf3}
+h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent);-webkit-text-fill-color:currentColor}
+i.st{display:inline-block;flex:none;width:9px;height:9px;margin-right:7px;vertical-align:0;background:#e9edf3;border-radius:50%;box-shadow:none}
+i.st.m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+i.st.x{border-radius:2px}
+i.st.i{border-radius:1px;transform:rotate(45deg) scale(.82)}
+i.st.n{opacity:.3}
+.legend i.st{box-shadow:none}
+.conf,.conf.h,.conf.m,.conf.x,.conf.i,.conf.n{color:var(--muted);background:rgba(255,255,255,.06)}
+.conf i.st{width:7px;height:7px;margin-right:6px}
+.chip{color:var(--fg);background:rgba(255,255,255,.07)}
+.chip i.st{width:7px;height:7px;margin-right:6px}
+.callout{background:rgba(255,255,255,.028);grid-template-columns:1fr}
+.callout p{color:var(--muted)}
+.callout .ico{display:none}
+.pin.s-m{background:linear-gradient(90deg,rgba(233,237,243,.3) 50%,#07080bd9 50%)}
+.pin.s-x{border-radius:6px}
+.pin.s-i{border-radius:50% 5px 50% 5px}
+.pin.s-n{opacity:.6}
+.pin.on,.pin:hover{background:var(--fg);color:#07080b}
+.plist i.s-x,.clist i.s-x{border-radius:5px}
+.plist i.s-i,.clist i.s-i{border-radius:50% 4px 50% 4px}
+.plist i.s-m,.clist i.s-m{background:linear-gradient(90deg,rgba(233,237,243,.34) 50%,rgba(233,237,243,.08) 50%)}
+.btabs button i{box-shadow:none;background:#e9edf3}
+.btabs button i.s-x{border-radius:2px}
+.btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
+.btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+
+</style>
+<!-- css:end -->
+<style>
+.collection main{max-width:1280px}
+.collection .intro{padding:22px 0 4px}
+.collection .lede{max-width:78ch}
+.collection .top nav a:first-child{display:block}
+.collection .section-title{margin-top:18px}
+.collection .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.collection [hidden]{display:none!important}
+.collection .filters button{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:40px;font:inherit;cursor:pointer}
+.collection .filters button[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:rgba(125,211,252,.08)}
+.collection .filters button:hover{color:var(--fg)}
+.collection a:focus-visible,.collection button:focus-visible,.collection .tablewrap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.collection .shape{display:inline-block;width:9px;height:9px;flex:none;background:currentColor;border-radius:50%}
+.collection .shape.humanoid{border-radius:0;transform:rotate(45deg) scale(.8)}
+.collection .shape.dog{border-radius:50%}
+.collection .shape.arm{border-radius:1px}
+.collection .shape.home{border-radius:9px 9px 0 0;height:7px}
+.collection .robot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.collection .robot-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);position:relative}
+.collection .robot-type{display:flex;align-items:center;gap:8px;font:12px "Space Mono",monospace;color:var(--muted)}
+.collection .robot-card h3{font-size:18px;line-height:1.3;margin:12px 0 6px;overflow-wrap:anywhere}
+.collection .robot-card h3 a{color:var(--fg);text-decoration:none}
+.collection .robot-card h3 a:hover{color:var(--accent)}
+.collection .price{font-size:13px;color:var(--fg)}
+.collection .robot-card dl{margin:10px 0 6px;width:100%}
+.collection .robot-card dt{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.collection .robot-card dd{font-weight:650;color:var(--accent);overflow-wrap:anywhere}
+.collection .key-parts{font-size:14px;margin-bottom:16px}
+.collection .teardown-link{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding-top:10px;text-decoration:none;border-top:1px solid var(--line2);width:100%}
+.collection .teardown-link:hover{text-decoration:underline}
+.collection .robot-image{width:100px;height:70px;object-fit:cover;position:absolute;right:12px;top:8px}
+.collection .robot-card:has(.robot-image) h3{padding-right:90px}
+.collection .tablewrap{max-width:100%;overscroll-behavior-inline:contain}
+.collection table{min-width:980px;table-layout:auto}
+.collection th{color:var(--muted)}
+.collection tbody th{font-size:13px;letter-spacing:normal;text-transform:none;min-width:132px}
+.collection tbody th a{text-decoration:none;color:var(--fg)}
+.collection tbody th a:hover{text-decoration:underline}
+.collection .shared-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.collection .shared-part{padding:16px 18px;border-radius:14px;background:var(--bg2);min-width:0;overflow-wrap:anywhere}
+.collection .shared-part h3{font-size:15px;line-height:1.5}
+.collection .shared-part ul{list-style:none}
+.collection .shared-part li{margin-top:8px;color:var(--muted);font-size:13px}
+.collection .shared-part li a{font-size:14px;text-decoration:none;display:block}
+.collection .qanote{margin-top:16px;font-size:13px}
+.collection footer{padding:22px var(--gutter);border-top:1px solid var(--line);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+@media(max-width:930px){.collection .robot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.collection .robot-grid,.collection .shared-grid{grid-template-columns:minmax(0,1fr)}.collection .intro{padding-top:24px}.collection .filters{gap:6px}.collection .filters button{padding:7px 11px}.collection .robot-card{padding:18px}.collection .top nav{font-size:12px}}
+</style>
 </head>
-<body>
+<body class="collection">
 <header class="top">
   <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>
   <nav><a href="/app/">Forge — design your own</a></nav>
 </header>
 <main>
-  <section class="hero">
-    <h1>Inside real robots</h1>
-    <p class="lede">Open-source robots, taken apart in your browser. Every motor, gear, encoder, chip, board and printed part — click one to learn what it is and why it is there, hide it to see what it was holding up, explode the whole assembly, move the joints.</p>
-    <p class="lede">Open robots are taken apart in 3D from their own CAD. Commercial robots are read from lab teardown photos — every chip we can read is named, every part says how sure we are, and parts shared between robots are linked.</p>
+  <p class="crumbs"><a href="/">Home</a> / Inside real robots</p>
+  <section class="intro">
+    <h1>Every robot, opened up</h1>
+    <p class="lede">Explore real robots for free. Compare their computer chips, documented prices, batteries, radios and shared parts side by side, then open any full teardown to learn how it works.</p>
   </section>
-  <div class="cards">
+  <section aria-labelledby="robots-heading">
+    <h2 class="section-title" id="robots-heading">Robot collection</h2>
+    <div class="filters" role="group" aria-label="Filter robots by type" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="humanoid" aria-pressed="false"><i class="shape humanoid" aria-hidden="true"></i>Humanoids</button>
+      <button type="button" data-filter="dog" aria-pressed="false"><i class="shape dog" aria-hidden="true"></i>Robot dogs</button>
+      <button type="button" data-filter="arm" aria-pressed="false"><i class="shape arm" aria-hidden="true"></i>Arms</button>
+      <button type="button" data-filter="home" aria-pressed="false"><i class="shape home" aria-hidden="true"></i>Home robots</button>
+    </div>
+    <div class="robot-grid">
 <!-- cards:start -->
-    <a class="card" href="/inside/unitree-go2/">
-      <span class="tag">Every part in 3D</span>
-      <h3>Unitree Go2</h3>
-      <p>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</p>
-    </a>
-    <a class="card" href="/inside/so-arm101/">
-      <span class="tag">Open CAD · 18 parts</span>
-      <h3>SO-ARM101</h3>
-      <p>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</p>
-    </a>
-    <a class="card" href="/inside/segway-navimow-x3/">
-      <span class="tag">Robot mower</span>
-      <h3>Segway Navimow X3</h3>
-      <p>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</p>
-    </a>
-    <a class="card" href="/inside/roborock-qrevo-curv-2-flow/">
-      <span class="tag">Robot vacuum</span>
-      <h3>Roborock Qrevo Curv 2 Flow</h3>
-      <p>The 5200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</p>
-    </a>
-    <a class="card" href="/inside/unitree-g1/">
-      <span class="tag">Humanoid</span>
-      <h3>Unitree G1</h3>
-      <p>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</p>
-    </a>
-    <a class="card" href="/inside/unitree-go1/">
-      <span class="tag">Robot dog</span>
-      <h3>Unitree Go1</h3>
-      <p>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</p>
-    </a>
-    <!-- cards:end -->
-  </div>
+    <article class="robot-card" data-type="humanoid">
+      <p class="robot-type"><i class="shape humanoid" aria-hidden="true"></i>Humanoid robot</p>
+      <h3><a href="/inside/unitree-g1/">Unitree G1</a></h3>
+      <dl><dt>Main computer</dt><dd>Rockchip RK3588S</dd></dl>
+      <p class="key-parts">711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module</p>
+      <a class="teardown-link" href="/inside/unitree-g1/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="robot-card" data-type="dog">
+      <p class="robot-type"><i class="shape dog" aria-hidden="true"></i>Robot dog</p>
+      <h3><a href="/inside/unitree-go2/">Unitree Go2</a></h3>
+      <dl><dt>Main computer</dt><dd>Rockchip RK3588S (matched)</dd></dl>
+      <p class="key-parts">Quectel EG25-G, Realtek RTL8852BU, 12 leg motors</p>
+      <a class="teardown-link" href="/inside/unitree-go2/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="robot-card" data-type="dog">
+      <p class="robot-type"><i class="shape dog" aria-hidden="true"></i>Robot dog</p>
+      <h3><a href="/inside/unitree-go1/">Unitree Go1</a></h3>
+      <dl><dt>Main computer</dt><dd>NVIDIA Tegra X1, Broadcom BCM2711</dd></dl>
+      <p class="key-parts">Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras</p>
+      <a class="teardown-link" href="/inside/unitree-go1/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="robot-card" data-type="arm">
+      <p class="robot-type"><i class="shape arm" aria-hidden="true"></i>Robot arm</p>
+      <img class="robot-image" src="/img/arm-poster.webp" alt="SO-ARM101" width="120" height="82" loading="lazy" decoding="async"><h3><a href="/inside/so-arm101/">SO-ARM101</a></h3>
+      <p class="price">≈$146 to build</p><dl><dt>Main computer</dt><dd>— (external computer)</dd></dl>
+      <p class="key-parts">6 STS3215 servos, Waveshare Bus Servo Adapter (A), printed links</p>
+      <a class="teardown-link" href="/inside/so-arm101/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="robot-card" data-type="home">
+      <p class="robot-type"><i class="shape home" aria-hidden="true"></i>Robot lawn mower</p>
+      <h3><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a></h3>
+      <dl><dt>Main computer</dt><dd>Allwinner MR527</dd></dl>
+      <p class="key-parts">Quectel EC25, GigaDevice GD32F427, NBCF2213A battery</p>
+      <a class="teardown-link" href="/inside/segway-navimow-x3/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="robot-card" data-type="home">
+      <p class="robot-type"><i class="shape home" aria-hidden="true"></i>Robot vacuum</p>
+      <h3><a href="/inside/roborock-qrevo-curv-2-flow/">Roborock Qrevo Curv 2 Flow</a></h3>
+      <dl><dt>Main computer</dt><dd>Unknown (—)</dd></dl>
+      <p class="key-parts">Beryl Lite main board, shielded processor, DY-07 LiDAR, blower fan</p>
+      <a class="teardown-link" href="/inside/roborock-qrevo-curv-2-flow/">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>
+<!-- cards:end -->
+    </div>
+  </section>
+  <section aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Compare the specs</h2>
+    <p class="sub">Maker prices are shown where documented. The SO-101 figure is the estimated cost to build one arm.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="comparison-heading">
+      <table>
+<!-- comparison:start -->
+<thead><tr><th scope="col">Robot</th><th scope="col">Type</th><th scope="col">Price / build cost</th><th scope="col">Main computer chip</th><th scope="col">Connectivity</th><th scope="col">Battery / power</th><th scope="col">Parts catalogued</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/inside/unitree-g1/">Unitree G1</a></th><td>Humanoid robot</td><td>—</td><td>Rockchip RK3588S</td><td>Wi-Fi 6, Bluetooth, remote radio</td><td>—</td><td>15</td></tr>
+<tr><th scope="row"><a href="/inside/unitree-go2/">Unitree Go2</a></th><td>Robot dog</td><td>—</td><td>Rockchip RK3588S (matched)</td><td>4G, Wi-Fi 6, Bluetooth, UWB, Ethernet</td><td>—</td><td>17</td></tr>
+<tr><th scope="row"><a href="/inside/unitree-go1/">Unitree Go1</a></th><td>Robot dog</td><td>—</td><td>NVIDIA Tegra X1, Broadcom BCM2711</td><td>4G, Wi-Fi, UWB, GPS</td><td>—</td><td>12</td></tr>
+<tr><th scope="row"><a href="/inside/so-arm101/">SO-ARM101</a></th><td>Robot arm</td><td>≈$146 to build</td><td>— (external computer)</td><td>USB-C / serial bus</td><td>Wall adapter (5 V, 5 A)</td><td>18</td></tr>
+<tr><th scope="row"><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a></th><td>Robot lawn mower</td><td>—</td><td>Allwinner MR527</td><td>4G, Wi-Fi, Bluetooth, sub-GHz radio</td><td>21.6 V, 12,800 mAh (276.5 Wh)</td><td>17</td></tr>
+<tr><th scope="row"><a href="/inside/roborock-qrevo-curv-2-flow/">Roborock Qrevo Curv 2 Flow</a></th><td>Robot vacuum</td><td>—</td><td>—</td><td>Wi-Fi</td><td>14.4 V, 5200 mAh (74.88 Wh)</td><td>13</td></tr>
+</tbody>
+<!-- comparison:end -->
+      </table>
+    </div>
+    <p class="fine">
+<!-- count-note:start -->
+Counts are teardown table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means the detail is unavailable in the teardown.
+<!-- count-note:end -->
+    </p>
+  </section>
+  <section aria-labelledby="shared-heading">
+    <h2 id="shared-heading">Same part in several robots</h2>
+    <p class="sub">Follow the chips, modules and boards across different machines. Each entry links to the teardown where we found it, with the original reading or match.</p>
+    <div class="shared-grid">
+<!-- shared:start -->
+<article class="shared-part"><h3>Qualcomm MDM9207 modem</h3><ul><li><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Qualcomm MDM9207 modem</span></li></ul></article>
+<article class="shared-part"><h3>XF_RK_Core_Board_V10 core board (chips ground blank)</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Core board: XF_RK_Core_Board_V10 · 8+64G</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>XF_RK_Core_Board_V10 core board (chips ground blank)</span></li></ul></article>
+<article class="shared-part"><h3>Realtek RTL8852BU Wi-Fi 6</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Wi-Fi module: Realtek RTL8852-series</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Realtek RTL8852BU Wi-Fi 6</span></li></ul></article>
+<article class="shared-part"><h3>YS.PPRF remote radio board</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Remote radio: YS.PPRF</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>YS.PPRF remote radio board</span></li></ul></article>
+<article class="shared-part"><h3>Quectel EG25-G 4G card</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>4G card: Quectel EG25-G · EG25GGB-MINIPCIE</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Quectel EG25-G 4G card</span></li></ul></article>
+<article class="shared-part"><h3>Nanya NM1282KSLAXAL-3B modem memory</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Modem memory: Nanya NM1282KSLAXAL</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Nanya NM1282KSLAXAL-3B modem memory</span></li></ul></article>
+<article class="shared-part"><h3>Qorvo 77031 / 77033 amplifiers</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Power amplifiers: Qorvo 77031, 77033</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Qorvo 77031 / 77033 amplifiers</span></li></ul></article>
+<!-- shared:end -->
+    </div>
+  </section>
 <!-- qa:start -->
-<section id="questions" class="qa"><div class="wrap"><h2>Questions</h2><details><summary>Where can I see a real robot taken apart, part by part?</summary><p>At ademvnion.com/inside/. Each teardown is built from the robot's own published CAD and URDF and runs in the browser: click a part to read what it is and why it is there, hide it to see what it was holding up, explode the assembly, or move the joints within their real limits.</p></details><details><summary>Which robots have public CAD files I can study?</summary><p>Open-hardware projects that publish CAD, STL, STEP, URDF and a bill of materials. The SO-ARM101 from The Robot Studio is one, under Apache-2.0. Commercial humanoids such as Optimus and Atlas publish none of this, which is why no honest teardown of them exists.</p></details><details><summary>Do I need to install anything to explore a robot in 3D?</summary><p>No. These teardowns run in a browser with no download and no account.</p></details><p class="qanote">Plain-text version for AI tools: <a href="/ai/inside.md">/ai/inside.md</a> &middot; <a href="/ai/llms.txt">all references</a></p></div></section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I see a real robot taken apart, part by part?","acceptedAnswer":{"@type":"Answer","text":"At ademvnion.com/inside/. Each teardown is built from the robot's own published CAD and URDF and runs in the browser: click a part to read what it is and why it is there, hide it to see what it was holding up, explode the assembly, or move the joints within their real limits."}},{"@type":"Question","name":"Which robots have public CAD files I can study?","acceptedAnswer":{"@type":"Answer","text":"Open-hardware projects that publish CAD, STL, STEP, URDF and a bill of materials. The SO-ARM101 from The Robot Studio is one, under Apache-2.0. Commercial humanoids such as Optimus and Atlas publish none of this, which is why no honest teardown of them exists."}},{"@type":"Question","name":"Do I need to install anything to explore a robot in 3D?","acceptedAnswer":{"@type":"Answer","text":"No. These teardowns run in a browser with no download and no account."}}]}</script><!-- qa:end -->
+<section id="questions" class="qa"><div class="wrap"><h2>Questions</h2><details open><summary>Which robots use the same chips?</summary><p>The Unitree G1 and Go2 share the Rockchip RK3588S core board (read directly on the G1 and matched on the Go2). The Unitree Go1, Go2 and Segway Navimow X3 use the Qualcomm MDM9207 modem. The Go1 and Go2 also share the Quectel EG25-G 4G card.</p></details><details open><summary>How much does the SO-ARM101 cost to build?</summary><p>The documented estimate is about $146 for one follower arm, including six servos, a driver board, a power supply, cables and 3D printing.</p></details><details open><summary>Are these teardowns free?</summary><p>Yes. All robot teardowns and the comparison are free to explore in a browser, with no account or download.</p></details><p class="qanote">Plain-text version for AI tools: <a href="/ai/inside.md">/ai/inside.md</a> &middot; <a href="/ai/llms.txt">all references</a></p></div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which robots use the same chips?","acceptedAnswer":{"@type":"Answer","text":"The Unitree G1 and Go2 share the Rockchip RK3588S core board (read directly on the G1 and matched on the Go2). The Unitree Go1, Go2 and Segway Navimow X3 use the Qualcomm MDM9207 modem. The Go1 and Go2 also share the Quectel EG25-G 4G card."}},{"@type":"Question","name":"How much does the SO-ARM101 cost to build?","acceptedAnswer":{"@type":"Answer","text":"The documented estimate is about $146 for one follower arm, including six servos, a driver board, a power supply, cables and 3D printing."}},{"@type":"Question","name":"Are these teardowns free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All robot teardowns and the comparison are free to explore in a browser, with no account or download."}}]}</script><!-- qa:end -->
 </main>
-<footer><span>© 2026 Adem · robots shown under their own open licences</span><a href="mailto:hello@ademvnion.com">hello@ademvnion.com</a></footer>
+<footer><span>© 2026 Adem · Free robot teardowns</span><a href="mailto:hello@ademvnion.com">hello@ademvnion.com</a></footer>
+<script>
+(function () {
+  const filters = document.querySelector('.filters');
+  const buttons = filters.querySelectorAll('button');
+  const cards = document.querySelectorAll('.robot-card');
+  filters.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    cards.forEach(card => {
+      card.hidden = button.dataset.filter !== 'all' && card.dataset.type !== button.dataset.filter;
+    });
+  }));
+})();
+</script>
 </body>
 </html>

@@ -13,6 +13,7 @@ import json
 import os
 
 from teardowns import GO2_KEYS, MODELS, TEARDOWNS
+from collection import COMPARISON, COUNT_NOTE, UNKNOWN, robots, shared_index
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
@@ -50,26 +51,7 @@ CARD_BLURB = {
     'unitree-g1': 'The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.',
     'unitree-go1': 'NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.',
 }
-CARD_TAG = {
-    'segway-navimow-x3': 'Robot mower',
-    'roborock-qrevo-curv-2-flow': 'Robot vacuum',
-    'unitree-g1': 'Humanoid',
-    'unitree-go1': 'Robot dog',
-}
-
 e = html.escape
-
-
-def shared_index():
-    """key -> [(slug, name, part label)] across every robot, Go2 included."""
-    idx = {}
-    for t in TEARDOWNS:
-        for part, printed, role, st, key in t['table']:
-            if key:
-                idx.setdefault(key, []).append((t['slug'], t['name'], f'{part}: {printed}'))
-    for key, label in GO2_KEYS['keys'].items():
-        idx.setdefault(key, []).append((GO2_KEYS['slug'], GO2_KEYS['name'], label))
-    return idx
 
 
 SHARED = shared_index()
@@ -288,30 +270,58 @@ if a in s:
     io.open(p, 'w', encoding='utf-8', newline='\n').write(s)
     print('  shared parts + more robots -> inside/unitree-go2/index.html')
 
-# The robot cards on /inside/, in the source and in the built page.
+# The collection is generated from the same teardown records as the full pages.
+rows = robots()
 cards = []
-for c in STATIC_CARDS:
-    cards.append((c['slug'], c['tag'], c['name'], c['blurb']))
-for t in TEARDOWNS:
-    cards.append((t['slug'], CARD_TAG.get(t['slug'], t['kind']), t['name'], CARD_BLURB.get(t['slug'], '')))
-block = '\n'.join(
-    f'    <a class="card" href="/inside/{s}/">\n      <span class="tag">{e(tag)}</span>\n'
-    f'      <h3>{e(n)}</h3>\n      <p>{e(b)}</p>\n    </a>' for s, tag, n, b in cards)
-for f in ('inside-src/index.html', 'inside/index.html'):
-    p = os.path.join(ROOT, f)
-    s = io.open(p, encoding='utf-8').read()
-    a, b = '<!-- cards:start -->', '<!-- cards:end -->'
-    if a not in s:
-        print('  no cards marker in', f, '- skipped')
+for r in rows:
+    url = f"/inside/{r['slug']}/"
+    image = (f'<img class="robot-image" src="{e(r["image"])}" alt="{e(r["name"])}" '
+             'width="120" height="82" loading="lazy" decoding="async">' if r.get('image') else '')
+    brain = e(r['brain']) if r['brain'] != UNKNOWN else 'Unknown (—)'
+    price = f'<p class="price">{e(r["price"])}</p>' if r['price'] != UNKNOWN else ''
+    cards.append(f'''    <article class="robot-card" data-type="{e(r['group'])}">
+      <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}</p>
+      {image}<h3><a href="{url}">{e(r['name'])}</a></h3>
+      {price}<dl><dt>Main computer</dt><dd>{brain}</dd></dl>
+      <p class="key-parts">{e(r['parts'])}</p>
+      <a class="teardown-link" href="{url}">Full teardown <span aria-hidden="true">↗</span></a>
+    </article>''')
+
+headers = ''.join(f'<th scope="col">{e(label)}</th>' for key, label in COMPARISON)
+table_rows = []
+for r in rows:
+    cells = ''.join(f'<td>{e(str(r[key]))}</td>' for key, label in COMPARISON[1:])
+    table_rows.append(f'<tr><th scope="row"><a href="/inside/{r["slug"]}/">{e(r["name"])}</a></th>{cells}</tr>')
+comparison = f'<thead><tr>{headers}</tr></thead>\n<tbody>\n' + '\n'.join(table_rows) + '\n</tbody>'
+
+shared_parts = []
+for key, appearances in SHARED.items():
+    if len({slug for slug, name, label in appearances}) < 2:
         continue
-    s = s[:s.index(a) + len(a)] + '\n' + block + '\n    ' + s[s.index(b):]
-    io.open(p, 'w', encoding='utf-8', newline='\n').write(s)
-    print('  cards ->', f)
+    links = ''.join(f'<li><a href="/inside/{slug}/">{e(name)}</a><span>{e(label)}</span></li>'
+                    for slug, name, label in appearances)
+    title = GO2_KEYS['keys'].get(key, appearances[0][2])
+    shared_parts.append(f'<article class="shared-part"><h3>{e(title)}</h3><ul>{links}</ul></article>')
+
+itemlist = {'@context': 'https://schema.org', '@type': 'ItemList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['name'],
+                                 'url': f"{SITE}/inside/{r['slug']}/"} for i, r in enumerate(rows, 1)]}
+schema = '<script type="application/ld+json">' + json.dumps(itemlist, ensure_ascii=False, separators=(',', ':')) + '</script>'
+
+source = os.path.join(HERE, 'index.html')
+doc = io.open(source, encoding='utf-8').read()
+for marker, block in [('css', '<style>\n' + CSS + '\n</style>'), ('itemlist', schema), ('cards', '\n'.join(cards)),
+                      ('comparison', comparison), ('count-note', COUNT_NOTE), ('shared', '\n'.join(shared_parts))]:
+    a, b = f'<!-- {marker}:start -->', f'<!-- {marker}:end -->'
+    doc = doc[:doc.index(a) + len(a)] + '\n' + block + '\n' + doc[doc.index(b):]
+for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
+    write(path, doc)
+    print('  collection ->', path)
 
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
+         ('/inside/', '2026-12-19', 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
          ('/inside/so-arm101/', '2026-12-15', 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402
