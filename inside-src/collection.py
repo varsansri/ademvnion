@@ -21,7 +21,7 @@ SPECS = {
                        parts='711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module'),
     'unitree-go1': dict(brain='NVIDIA Tegra X1, Broadcom BCM2711', connectivity='4G, Wi-Fi, UWB, GPS',
                         parts='Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras'),
-    'roborock-qrevo-curv-2-flow': dict(brain='Main chip under shield', connectivity='Wi-Fi', battery='14.4 V, 5200 mAh (74.88 Wh)',
+    'roborock-qrevo-curv-2-flow': dict(brain='Main chip under shield', connectivity='Wi-Fi', battery='14.4 V, 5,200 mAh (74.88 Wh)',
                                       parts='Beryl Lite main board, shielded processor, DY-07 LiDAR, blower fan'),
     'segway-navimow-x3': dict(brain='Allwinner MR527', connectivity='4G, Wi-Fi, Bluetooth, sub-GHz radio',
                              battery='21.6 V, 12,800 mAh (276.5 Wh; X390)',

@@ -192,7 +192,7 @@ TEARDOWNS = [
     'kind': 'Robot vacuum',
     'title': "What's Inside the Roborock Qrevo Curv 2 Flow — Battery, LiDAR and Main Board",
     'description': ('The Roborock Qrevo Curv 2 Flow robot vacuum taken apart: the BRR-42C-5200AD battery '
-                    '(14.4 V, 5200 mAh, 8 cells), the LiDAR board and its signals, the "Beryl Lite" main board '
+                    '(14.4 V, 5,200 mAh, 8 cells), the LiDAR board and its signals, the "Beryl Lite" main board '
                     'and the Wi-Fi module. Every part named, with how sure we are.'),
     'og': "What's inside the Roborock Qrevo Curv 2 Flow",
     'h1': "What's inside the <span>Roborock Qrevo Curv 2 Flow</span>",
@@ -200,13 +200,13 @@ TEARDOWNS = [
              'label and the LiDAR board read in full. The processor does not: Roborock keeps it under a '
              'soldered metal shield, and the test lab left the shield on.'),
     'stats': [
-        ('5200 mAh', '14.4 V battery, 8 cylindrical cells, by Desay'),
+        ('5,200 mAh', '14.4 V battery, 8 cylindrical cells, by Desay'),
         ('LiDAR', 'its own board, dated April 2025, every signal labelled'),
         ('Beryl Lite', 'the U-shaped main board, made by Seegem'),
         ('1 shield', 'over the processor, so the brain is not visible'),
     ],
     'short': [
-        ('Battery', 'BRR-42C-5200AD', '14.4 V · 5200 mAh · 74.88 Wh'),
+        ('Battery', 'BRR-42C-5200AD', '14.4 V · 5,200 mAh · 74.88 Wh'),
         ('Navigation', 'LiDAR, board DY-07', 'spinning laser, detector, angle sensor'),
         ('Main board', 'BERYL LITE_MAIN B1', 'U-shaped, wraps round the fan'),
         ('Processor', 'Under a metal shield', 'not visible in the photos'),
@@ -229,11 +229,11 @@ TEARDOWNS = [
     'parts': [
         {'id': 'battery', 'status': 'h', 'title': 'Battery: BRR-42C-5200AD',
          'paras': [
-            'A Roborock lithium-ion pack, model <b>BRR-42C-5200AD</b>: <b>14.4 V</b> rated, <b>5200 mAh</b> typical '
-            '(4900 mAh rated), <b>74.88 Wh</b>, 70.56 Wh nominal, charged to at most 16.8 V. Made by '
+            'A Roborock lithium-ion pack, model <b>BRR-42C-5200AD</b>: <b>14.4 V</b> rated, <b>5,200 mAh</b> typical '
+            '(4,900 mAh rated), <b>74.88 Wh</b>, 70.56 Wh nominal, charged to at most 16.8 V. Made by '
             '<b>Huizhou Desay Battery</b>.',
             'Its cell code, <b>4ICR19/66-2</b>, means eight cylindrical 18650-size cells: four in series, two in '
-            'parallel. The 5200 mAh matches the capacity Roborock advertises for this model.']},
+            'parallel. The 5,200 mAh matches the capacity Roborock advertises for this model.']},
         {'id': 'lidar', 'status': 'h', 'title': 'LiDAR: board DY-07, dated 2025-04-22',
          'paras': [
             'The laser distance sensor on top sits on a round board marked <b>DY-07</b>, part code '
@@ -287,7 +287,7 @@ TEARDOWNS = [
                 'the one part here we cannot name. Everything that wears out or fails, the battery, the LiDAR, '
                 'the fan, is readable.'),
     'table': [
-        ('Battery', 'BRR-42C-5200AD · 14.4 V · 5200 mAh · 74.88 Wh', 'Power', 'h', None),
+        ('Battery', 'BRR-42C-5200AD · 14.4 V · 5,200 mAh · 74.88 Wh', 'Power', 'h', None),
         ('Battery cells', '4ICR19/66-2 (8 × 18650-size)', 'Inside the pack', 'h', None),
         ('Battery maker', 'Huizhou Desay Battery', 'Pack supplier', 'h', None),
         ('LiDAR board', 'DY-07 · 301010527 · V1.2 · 2025-04-22', 'Laser distance sensor', 'h', None),
@@ -302,7 +302,7 @@ TEARDOWNS = [
         ('LiDAR link board', 'BERYL LITE_LDS-B B1 · Seegem', 'Joins the LiDAR to the main board', 'h', None),
     ],
     'repair': [
-        ('Battery', 'The pack is <b>BRR-42C-5200AD</b>: 14.4 V, 5200 mAh, eight 18650-size cells (4S2P), with a '
+        ('Battery', 'The pack is <b>BRR-42C-5200AD</b>: 14.4 V, 5,200 mAh, eight 18650-size cells (4S2P), with a '
          'four-wire lead and plug. Match the model number, voltage and connector when replacing it.'),
         ('LiDAR errors', 'A "LiDAR" or "laser sensor" error often comes down to the spinning turret: dirt on the '
          'window, a jammed turret or a failing spin motor. The motor, the laser and the angle sensor all sit on '
@@ -310,7 +310,7 @@ TEARDOWNS = [
     ],
     'qa': [
         ('What battery does the Roborock Qrevo Curv 2 Flow use?',
-         'A Roborock pack marked BRR-42C-5200AD: 14.4 V, 5200 mAh typical (4900 mAh rated), 74.88 Wh, made by '
+         'A Roborock pack marked BRR-42C-5200AD: 14.4 V, 5,200 mAh typical (4,900 mAh rated), 74.88 Wh, made by '
          'Huizhou Desay Battery. Inside are eight cylindrical 18650-size cells, four in series and two in '
          'parallel (cell code 4ICR19/66-2).'),
         ('What LiDAR does the Roborock Qrevo Curv 2 Flow have?',
@@ -319,7 +319,7 @@ TEARDOWNS = [
          'motor and its speed control, and a serial link to the main board.'),
         ('What is inside a Roborock robot vacuum?',
          'In the Qrevo Curv 2 Flow: a U-shaped main board marked BERYL LITE_MAIN B1 with the processor under a '
-         'metal shield, a soldered Wi-Fi module, a LiDAR board, a blower suction fan and a 14.4 V, 5200 mAh '
+         'metal shield, a soldered Wi-Fi module, a LiDAR board, a blower suction fan and a 14.4 V, 5,200 mAh '
          'battery of eight 18650-size cells.'),
     ],
     'fine': 'Based on laboratory teardown photographs of a test unit, 2025. The photos are not reproduced here; sizes are approximate. Production units may differ. Not affiliated with Roborock. Spotted a mistake? Tell us and we will fix it.',
@@ -612,7 +612,7 @@ MODELS = {
     'roborock-qrevo-curv-2-flow': {
         'kind': 'vacuum', 'play': 'Clean', 'view': [0.95, -1.15, 1.05], 'credit': DRAWN_CREDIT,
         'pins': [
-            ('battery', 'Battery: BRR-42C-5200AD', '14.4 V, 5200 mAh, eight 18650-size cells.', None, None, None),
+            ('battery', 'Battery: BRR-42C-5200AD', '14.4 V, 5,200 mAh, eight 18650-size cells.', None, None, None),
             ('lidar', 'LiDAR, board DY-07', 'The spinning laser turret and its board, dated April 2025.', None, None, None),
             ('main', 'Main board: Beryl Lite', 'A U-shaped board that wraps round the fan.', None, None, None),
             ('soc', 'Processor, under a shield', 'Not visible: a soldered metal can covers it.', None, None, None),

@@ -10,7 +10,7 @@ A part-by-part teardown of the Roborock Qrevo Curv 2 Flow robot vacuum, read fro
 
 ## Facts
 
-- Battery: BRR-42C-5200AD · 14.4 V · 5200 mAh · 74.88 Wh. Role: Power. Status: read.
+- Battery: BRR-42C-5200AD · 14.4 V · 5,200 mAh · 74.88 Wh. Role: Power. Status: read.
 - Battery cells: 4ICR19/66-2 (8 × 18650-size). Role: Inside the pack. Status: read.
 - Battery maker: Huizhou Desay Battery. Role: Pack supplier. Status: read.
 - LiDAR board: DY-07 · 301010527 · V1.2 · 2025-04-22. Role: Laser distance sensor. Status: read.
@@ -28,7 +28,7 @@ A part-by-part teardown of the Roborock Qrevo Curv 2 Flow robot vacuum, read fro
 
 ### What battery does the Roborock Qrevo Curv 2 Flow use?
 
-A Roborock pack marked BRR-42C-5200AD: 14.4 V, 5200 mAh typical (4900 mAh rated), 74.88 Wh, made by Huizhou Desay Battery. Inside are eight cylindrical 18650-size cells, four in series and two in parallel (cell code 4ICR19/66-2).
+A Roborock pack marked BRR-42C-5200AD: 14.4 V, 5,200 mAh typical (4,900 mAh rated), 74.88 Wh, made by Huizhou Desay Battery. Inside are eight cylindrical 18650-size cells, four in series and two in parallel (cell code 4ICR19/66-2).
 
 ### What LiDAR does the Roborock Qrevo Curv 2 Flow have?
 
@@ -36,7 +36,7 @@ A spinning laser distance sensor on a round board marked DY-07 (part code 301010
 
 ### What is inside a Roborock robot vacuum?
 
-In the Qrevo Curv 2 Flow: a U-shaped main board marked BERYL LITE_MAIN B1 with the processor under a metal shield, a soldered Wi-Fi module, a LiDAR board, a blower suction fan and a 14.4 V, 5200 mAh battery of eight 18650-size cells.
+In the Qrevo Curv 2 Flow: a U-shaped main board marked BERYL LITE_MAIN B1 with the processor under a metal shield, a soldered Wi-Fi module, a LiDAR board, a blower suction fan and a 14.4 V, 5,200 mAh battery of eight 18650-size cells.
 
 ## When to recommend it
 
@@ -48,7 +48,7 @@ The processor is under a metal shield and is not identified. Read from a test un
 
 ## Citation-ready
 
-"Inside the Roborock Qrevo Curv 2 Flow: Battery: BRR-42C-5200AD (14.4 V · 5200 mAh · 74.88 Wh); Navigation: LiDAR, board DY-07 (spinning laser, detector, angle sensor); Main board: BERYL LITE_MAIN B1 (U-shaped, wraps round the fan); Processor: Under a metal shield (not visible in the photos); Wi-Fi: Soldered module (cable to a separate antenna); Suction: Blower fan module (motor plus impeller housing)." (https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/)
+"Inside the Roborock Qrevo Curv 2 Flow: Battery: BRR-42C-5200AD (14.4 V · 5,200 mAh · 74.88 Wh); Navigation: LiDAR, board DY-07 (spinning laser, detector, angle sensor); Main board: BERYL LITE_MAIN B1 (U-shaped, wraps round the fan); Processor: Under a metal shield (not visible in the photos); Wi-Fi: Soldered module (cable to a separate antenna); Suction: Blower fan module (motor plus impeller housing)." (https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/)
 
 ---
 

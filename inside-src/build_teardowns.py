@@ -48,7 +48,7 @@ STATIC_CARDS = [
 ]
 CARD_BLURB = {
     'segway-navimow-x3': 'Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.',
-    'roborock-qrevo-curv-2-flow': 'The 5200 mAh battery, the LiDAR board and every signal on it, and the "Beryl Lite" main board.',
+    'roborock-qrevo-curv-2-flow': 'The 5,200 mAh battery, the LiDAR board and every signal on it, and the "Beryl Lite" main board.',
     'unitree-g1': 'The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.',
     'unitree-go1': 'NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.',
 }
@@ -319,7 +319,7 @@ cards = []
 for i, r in enumerate(rows):
     url = f"/inside/{r['slug']}/"
     loading = 'eager' if i < 3 else 'lazy'
-    muted = 'muted' if r['slug'] in {'roborock-qrevo-curv-2-flow', 'so-arm101'} or r['brain'] == UNKNOWN else ''
+    muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] == UNKNOWN else ''
     cards.append(f"""<a class="robot-card" data-type="{e(r['group'])}" href="{url}">
       <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}</p>
       <img class="robot-image" src="{e(r['image'])}" alt="{e(r['image_alt'])}" width="640" height="400" loading="{loading}" decoding="async">
@@ -363,7 +363,9 @@ default_b = next(r for r in compare_rows if r['slug'] == 'unitree-go2')
 def options(selected):
     return ''.join(f'<option value="{r["slug"]}"{" selected" if r == selected else ""}>{e(r["name"])}</option>' for r in compare_rows)
 
-def part_list(title, values):
+def part_list(title, values, empty_message=None):
+    if not values and empty_message:
+        return f'<div><h3>{e(title)}</h3><p class="empty">{e(empty_message)}</p></div>'
     return f'<div><h3>{e(title)}</h3><ul class="part-chips">' + (''.join(f'<li>{e(value)}</li>' for value in values) or '<li class="empty">None identified</li>') + '</ul></div>'
 
 def compare_markup(a, b):
@@ -372,7 +374,7 @@ def compare_markup(a, b):
     shared = [a['identified'][key] for key in a['identified'] if key in common]
     only_a = [value for key, value in a['identified'].items() if key not in common]
     only_b = [value for key, value in b['identified'].items() if key not in common]
-    return specs + '<div class="pair-shared">' + part_list('Parts they share', shared) + '</div><div class="pair-only">' + part_list('Only in ' + a['name'], only_a) + part_list('Only in ' + b['name'], only_b) + '</div>'
+    return specs + '<div class="pair-shared">' + part_list('Parts they share', shared, 'No identified parts in common.') + '</div><div class="pair-only">' + part_list('Only in ' + a['name'], only_a) + part_list('Only in ' + b['name'], only_b) + '</div>'
 
 pair = f"""<div class="pair-controls">
 <label>Robot A<select id="robot-a" disabled>{options(default_a)}</select></label>

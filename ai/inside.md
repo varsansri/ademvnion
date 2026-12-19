@@ -24,7 +24,7 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 | [Unitree Go1](https://ademvnion.com/inside/unitree-go1/) | Robot dog | $2,700 (launch; out of stock) | NVIDIA Tegra X1, Broadcom BCM2711 | 4G, Wi-Fi, UWB, GPS | 22.2 V nominal, 6,000 mAh (133.2 Wh) | 12 kg | 12 |
 | [SO-ARM101](https://ademvnion.com/inside/so-arm101/) | Robot arm | ≈$146 to build | Runs from your computer (USB) | USB-C / serial bus | Wall adapter (5 V, 5 A) | ≈0.754 kg (build estimate) | 18 |
 | [Segway Navimow X3](https://ademvnion.com/inside/segway-navimow-x3/) | Robot lawn mower | From $1,999 (X315; sold out) | Allwinner MR527 | 4G, Wi-Fi, Bluetooth, sub-GHz radio | 21.6 V, 12,800 mAh (276.5 Wh; X390) | 19.90 kg (X390) | 17 |
-| [Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) | Robot vacuum | From $599.99 | Main chip under shield | Wi-Fi | 14.4 V, 5200 mAh (74.88 Wh) | 14.33 kg (with dock) | 13 |
+| [Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) | Robot vacuum | From $599.99 | Main chip under shield | Wi-Fi | 14.4 V, 5,200 mAh (74.88 Wh) | 14.33 kg (with dock) | 13 |
 
 Counts are teardown table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means no reliable figure is available. Prices are US maker listings checked 2026-12-19, before tax and shipping; the arm is a build estimate. Specs and internals may vary by version.
 
