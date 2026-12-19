@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://ademvnion.com/inside/unitree-go1/">
 <meta property="og:title" content="What&#x27;s inside the Unitree Go1 robot dog">
 <meta property="og:description" content="The Unitree Go1 robot dog taken apart: NVIDIA Jetson modules (TM660M-A2), a Raspberry Pi Compute Module 4, a Quectel EG25-G 4G card, stereo cameras and the MDRV_TINY leg motor driver. Every part named, and what changed in the Go2.">
-<meta property="og:image" content="https://ademvnion.com/img/og.jpg">
+<meta property="og:image" content="https://ademvnion.com/img/robots/unitree-go1-og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ademvnion — Human, enhanced">
+<meta property="og:image:alt" content="Unitree Go1 rendered from our 3D model">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What&#x27;s inside the Unitree Go1 robot dog">
 <meta name="twitter:description" content="The Unitree Go1 robot dog taken apart: NVIDIA Jetson modules (TM660M-A2), a Raspberry Pi Compute Module 4, a Quectel EG25-G 4G card, stereo cameras and the MDRV_TINY leg motor driver. Every part named, and what changed in the Go2.">
-<meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
+<meta name="twitter:image" content="https://ademvnion.com/img/robots/unitree-go1-og.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"},{"@type":"ListItem","position":3,"name":"Unitree Go1","item":"https://ademvnion.com/inside/unitree-go1/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What computer does the Unitree Go1 use?","acceptedAnswer":{"@type":"Answer","text":"Several: NVIDIA Jetson modules with the TM660M-A2 chip (the Tegra X1 used on the Jetson Nano) for the cameras, and a Raspberry Pi Compute Module 4 Lite (Broadcom BCM2711) on its own carrier board."}},{"@type":"Question","name":"Does the Unitree Go1 have 4G?","acceptedAnswer":{"@type":"Answer","text":"The unit that was taken apart has a Quectel EG25-G mini PCIe card with a Qualcomm MDM9207 modem, Nanya memory and Qorvo 77031/77033 amplifiers, plus GPS and LTE antennas. The Go2 uses the identical card."}},{"@type":"Question","name":"What changed between the Unitree Go1 and Go2?","acceptedAnswer":{"@type":"Answer","text":"The computers: the Go1 uses several NVIDIA Jetson modules and a Raspberry Pi CM4, the Go2 one Rockchip RK3588S core board. The leg motor driver changed from MDRV_TINY to M12_MDRV. The Quectel EG25-G 4G card stayed the same, chip for chip."}}]}</script>
 <!-- Umami. Every page needs its own copy: static builds, no shared include. -->
@@ -245,6 +245,9 @@ i.st.n{opacity:.3}
 .btabs button i.s-x{border-radius:2px}
 .btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
 .btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+.price-fact{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+tr[id^="component-"]{scroll-margin-top:90px}
+tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
 
 </style>
 </head>
@@ -260,6 +263,7 @@ i.st.n{opacity:.3}
       <p class="eyebrow">Teardown · Robot dog</p>
       <h1>What's inside the <span>Unitree Go1</span></h1>
       <p class="lede">The Go1 came apart into more computers than any robot in this library: NVIDIA Jetson modules for the cameras and a Raspberry Pi for the rest. Nothing is ground blank. Set it next to the Go2 and you can see exactly what Unitree changed: the brains were replaced, the 4G card was not.</p>
+      <p class="price-fact"><b>Price</b> · $2,700 (launch; out of stock) · <a href="https://www.unitree.com/mobile/go1/">Source</a>, checked 2026-12-19</p>
     </div>
     <div>
       <div class="stats"><div class="stat"><b>Jetson</b><span>NVIDIA TM660M-A2 (Tegra X1) modules with fans</span></div><div class="stat"><b>CM4</b><span>a Raspberry Pi Compute Module 4 Lite on board</span></div><div class="stat"><b>EG25-G</b><span>the same 4G card, chip for chip, as the Go2</span></div><div class="stat"><b>MDRV_TINY</b><span>a driver board on the back of every leg motor</span></div></div>
@@ -333,12 +337,12 @@ i.st.n{opacity:.3}
   <h2>All parts in one table</h2>
   <div class="tablewrap"><table>
     <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
-    <tbody><tr><td>Vision computer</td><td>NVIDIA TM660M-A2 (Tegra X1)</td><td>Camera processing</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Network computer</td><td>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td>App, network</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>CM4 processor</td><td>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td>Inside the CM4</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>4G card</td><td>Quectel EG25-G · EG25GGB-MINIPCIE</td><td>Mobile data</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Modem memory</td><td>Nanya NM1282KSLAXAL</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Cameras</td><td>stereo fisheye pairs</td><td>Depth and obstacles</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Leg motor driver</td><td>MDRV_TINY V0.6</td><td>Drives one joint</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Current sensors</td><td>3 × 1R5m (1.5 mΩ)</td><td>Motor current</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>Wi-Fi</td><td><i class="dot" style="--c:var(--unseen)"></i>Not visible</td></tr><tr><td>Antennas</td><td>UWB ×3, GPS, LTE, Wi-Fi</td><td>Radios</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr></tbody>
+    <tbody><tr id=component-nvidia-tegra-x1><td>Vision computer</td><td>NVIDIA TM660M-A2 (Tegra X1)</td><td>Camera processing</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-raspberry-pi-cm4><td>Network computer</td><td>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td>App, network</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>CM4 processor</td><td>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td>Inside the CM4</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-quectel-eg25-g><td>4G card</td><td>Quectel EG25-G · EG25GGB-MINIPCIE</td><td>Mobile data</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-qualcomm-mdm9207><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-nanya-nm1282kslaxal><td>Modem memory</td><td>Nanya NM1282KSLAXAL</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-qorvo-77031-77033><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Cameras</td><td>stereo fisheye pairs</td><td>Depth and obstacles</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Leg motor driver</td><td>MDRV_TINY V0.6</td><td>Drives one joint</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Current sensors</td><td>3 × 1R5m (1.5 mΩ)</td><td>Motor current</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>Wi-Fi</td><td><i class="dot" style="--c:var(--unseen)"></i>Not visible</td></tr><tr><td>Antennas</td><td>UWB ×3, GPS, LTE, Wi-Fi</td><td>Radios</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr></tbody>
   </table></div>
 
   <h2>Same part, other robots</h2>
   <p class="sub">Parts on this page that we have also found inside other robots in the library.</p>
-  <ul class="same"><li><b>Quectel EG25-G · EG25GGB-MINIPCIE</b> — also inside <a href="/inside/unitree-go2/">Unitree Go2</a> (Quectel EG25-G 4G card)</li><li><b>Qualcomm MDM9207</b> — also inside <a href="/inside/segway-navimow-x3/">Segway Navimow X3</a> (Modem chip: Qualcomm MDM9207), <a href="/inside/unitree-go2/">Unitree Go2</a> (Qualcomm MDM9207 modem)</li><li><b>Nanya NM1282KSLAXAL</b> — also inside <a href="/inside/unitree-go2/">Unitree Go2</a> (Nanya NM1282KSLAXAL-3B modem memory)</li><li><b>Qorvo 77031, 77033</b> — also inside <a href="/inside/unitree-go2/">Unitree Go2</a> (Qorvo 77031 / 77033 amplifiers)</li></ul>
+  <ul class="same"><li><b>Quectel EG25-G · EG25GGB-MINIPCIE</b> — also inside <a href="/inside/unitree-go2/#component-quectel-eg25-g">Unitree Go2</a> (Quectel EG25-G 4G card)</li><li><b>Qualcomm MDM9207</b> — also inside <a href="/inside/segway-navimow-x3/#component-qualcomm-mdm9207">Segway Navimow X3</a> (Modem chip: Qualcomm MDM9207), <a href="/inside/unitree-go2/#component-qualcomm-mdm9207">Unitree Go2</a> (Qualcomm MDM9207 modem)</li><li><b>Nanya NM1282KSLAXAL</b> — also inside <a href="/inside/unitree-go2/#component-nanya-nm1282kslaxal">Unitree Go2</a> (Nanya NM1282KSLAXAL-3B modem memory)</li><li><b>Qorvo 77031, 77033</b> — also inside <a href="/inside/unitree-go2/#component-qorvo-77031-77033">Unitree Go2</a> (Qorvo 77031 / 77033 amplifiers)</li></ul>
 
   <section class="qa">
     <h2>Questions</h2>

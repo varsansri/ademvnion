@@ -209,3 +209,6 @@ i.st.n{opacity:.3}
 .btabs button i.s-x{border-radius:2px}
 .btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
 .btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+.price-fact{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+tr[id^="component-"]{scroll-margin-top:90px}
+tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}

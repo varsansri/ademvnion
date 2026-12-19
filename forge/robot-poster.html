@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/inside-src/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '/inside-src/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from '/inside-src/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js';
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const vector = a => new T.Vector3().fromArray(a);
+const quat = (o, q) => o.quaternion.set(q[1],q[2],q[3],q[0]);
+const euler = a => new T.Euler(a[0],a[1],a[2],'ZYX');
+window.capture = async (slug, width, height) => {
+  const arm = slug === 'so-arm101';
+  const base = arm ? '/inside/so-arm101/so101' : slug === 'unitree-go2' ? '/inside/unitree-go2/go2' : '/3d/'+slug;
+  const [pack,data] = await Promise.all([loader.loadAsync(base+'.glb'),fetch(arm?'/inside/so-arm101/data.json':base+'.json').then(r=>r.json())]);
+  const geometries = new Map();
+  pack.scene.updateMatrixWorld(true);
+  pack.scene.traverse(m => {
+    if (!m.isMesh) return;
+    let named=m;
+    while(named && (!named.name || /^mesh_\d+$/.test(named.name))) named=named.parent;
+    if (!named) return;
+    const geo=new T.BufferGeometry(), src=m.geometry.attributes.position;
+    const pos=new Float32Array(src.count*3);
+    for(let i=0;i<src.count;i++){pos[i*3]=src.getX(i);pos[i*3+1]=src.getY(i);pos[i*3+2]=src.getZ(i);}
+    geo.setAttribute('position',new T.BufferAttribute(pos,3));
+    if(m.geometry.index) geo.setIndex(m.geometry.index.clone());
+    geo.applyMatrix4(new T.Matrix4().copy(named.matrixWorld).invert().multiply(m.matrixWorld));
+    geo.computeVertexNormals();
+    if(!geometries.has(named.name)) geometries.set(named.name,geo);
+  });
+  const robot=new T.Group(), groups=new Map();
+  const light=new T.MeshStandardMaterial({color:0xc7cbd0,roughness:.68});
+  const dark=new T.MeshStandardMaterial({color:0x676c74,roughness:.63});
+  const mesh=(geo,mat)=>new T.Mesh(geo,mat);
+  if(arm){
+    const root=data.links.find(l=>!data.joints.some(j=>j.child===l.name)).name;
+    groups.set(root,robot);
+    function attach(name){
+      for(const j of data.joints.filter(j=>j.parent===name)){
+        const carrier=new T.Group(),pivot=new T.Group();
+        carrier.position.fromArray(j.xyz);carrier.quaternion.setFromEuler(euler(j.rpy));
+        groups.get(name).add(carrier);carrier.add(pivot);groups.set(j.child,pivot);
+        const pose={shoulder_pan:0.25,shoulder_lift:-0.55,elbow:0.95,wrist_flex:0.35,wrist_roll:0,gripper:0.3};
+        pivot.quaternion.setFromAxisAngle(vector(j.axis).normalize(),pose[j.name]??0);
+        attach(j.child);
+      }
+    }
+    attach(root);
+    for(const i of data.instances){
+      const geo=i.mesh?geometries.get(i.mesh):new T.BoxGeometry(...i.box);
+      if(!geo) throw Error('missing '+i.mesh);
+      const part=data.parts.find(p=>p.id===i.part);
+      const m=mesh(geo,part.category==='actuator'?dark:light);
+      m.position.fromArray(i.xyz);m.quaternion.setFromEuler(euler(i.rpy));groups.get(i.link).add(m);
+    }
+  }else{
+    for(const b of data.bodies){
+      const carrier=new T.Group(),pivot=new T.Group();
+      carrier.position.fromArray(b.pos);quat(carrier,b.quat??[1,0,0,0]);
+      (b.parent?groups.get(b.parent):robot).add(carrier);carrier.add(pivot);groups.set(b.name,pivot);
+      if(b.joint) pivot.quaternion.setFromAxisAngle(vector(b.joint.axis).normalize(),data.home[b.joint.name]??0);
+    }
+    for(const g of data.geoms){
+      const geo=geometries.get(g.mesh);if(!geo) throw Error('missing '+g.mesh);
+      const m=mesh(geo,g.color.reduce((a,b)=>a+b,0)<1?dark:light);
+      m.position.fromArray(g.pos);quat(m,g.quat);groups.get(g.body).add(m);
+    }
+  }
+  const scene=new T.Scene();scene.background=new T.Color('#0d0f14');scene.add(robot);
+  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setSize(width,height);renderer.setPixelRatio(1);
+  scene.add(new T.HemisphereLight(0xffffff,0x505050,2));
+  for(const [p,intensity] of [[[2,-3,4],3],[[-3,2,3],1.5]]){
+    const l=new T.DirectionalLight(0xffffff,intensity);l.position.fromArray(p);scene.add(l);
+  }
+  robot.updateMatrixWorld(true);
+  const box=new T.Box3().setFromObject(robot);
+  const center=box.getCenter(new T.Vector3()), aspect=width/height;
+  const camera=new T.OrthographicCamera(-aspect,aspect,1,-1,.001,100);
+  camera.up.set(0,0,1);
+  const direction=vector(arm?[1,-1,.65]:slug==='unitree-g1'?[1.45,-1,.35]:[1.1,-1.3,.7]).normalize();
+  camera.position.copy(center).addScaledVector(direction,box.getSize(new T.Vector3()).length()*3);
+  camera.lookAt(center);camera.updateMatrixWorld(true);
+  // Frame actual projected mesh vertices, including the selected home pose.
+  const bounds=new T.Box2();
+  robot.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position;
+    for(let n=0;n<p.count;n++){const v=new T.Vector3().fromBufferAttribute(p,n).applyMatrix4(m.matrixWorld).applyMatrix4(camera.matrixWorldInverse);bounds.expandByPoint(new T.Vector2(v.x,v.y));}
+  });
+  const size=bounds.getSize(new T.Vector2()), mid=bounds.getCenter(new T.Vector2());
+  const half=Math.max(size.y/2,size.x/(2*aspect))*1.18;
+  camera.left=mid.x-half*aspect;camera.right=mid.x+half*aspect;camera.top=mid.y+half;camera.bottom=mid.y-half;camera.updateProjectionMatrix();
+  await new Promise(requestAnimationFrame);renderer.render(scene,camera);
+  const png=renderer.domElement.toDataURL('image/png');renderer.dispose();return png;
+};
+</script>

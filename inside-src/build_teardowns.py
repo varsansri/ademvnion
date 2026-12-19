@@ -13,12 +13,13 @@ import json
 import os
 
 from teardowns import GO2_KEYS, MODELS, TEARDOWNS
-from collection import COMPARISON, COUNT_NOTE, UNKNOWN, robots, shared_index
+from collection import (COMPARISON, COUNT_NOTE, UNKNOWN, CHECKED, ILLUSTRATED,
+                        robots, shared_index, shared_groups, part_anchor, part_title, comparison_parts)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 SITE = 'https://ademvnion.com'
-UPDATED = '2026-09-24'
+UPDATED = '2026-12-19'
 CSS = io.open(os.path.join(HERE, 'teardown.css'), encoding='utf-8').read()
 
 STATUS = {
@@ -55,6 +56,15 @@ e = html.escape
 
 
 SHARED = shared_index()
+ROWS = {r['slug']: r for r in robots()}
+
+
+def price_fact(slug):
+    row = ROWS[slug]
+    sources = row.get('sources', {})
+    source = next(iter(sources.values()), '')
+    link = f' · <a href="{e(source)}">Source</a>, checked {CHECKED}' if source and slug != 'so-arm101' else ''
+    return f'<p class="price-fact"><b>Price</b> · {e(row["price"])}{link}</p>'
 
 
 def head(t):
@@ -82,14 +92,14 @@ def head(t):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(t['og'])}">
 <meta property="og:description" content="{e(t['description'])}">
-<meta property="og:image" content="https://ademvnion.com/img/og.jpg">
+<meta property="og:image" content="{SITE}/img/robots/{t['slug']}-og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ademvnion — Human, enhanced">
+<meta property="og:image:alt" content="{e(ROWS[t['slug']]['image_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(t['og'])}">
 <meta name="twitter:description" content="{e(t['description'])}">
-<meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
+<meta name="twitter:image" content="{SITE}/img/robots/{t['slug']}-og.webp">
 {ld(crumbs)}
 {ld(faq)}
 <!-- Umami. Every page needs its own copy: static builds, no shared include. -->
@@ -166,6 +176,7 @@ def page(t):
            f'      <p class="eyebrow">Teardown · {e(t["kind"])}</p>\n'
            f'      <h1>{t["h1"]}</h1>\n'
            f'      <p class="lede">{t["lede"]}</p>\n'
+           f'      {price_fact(t["slug"])}\n'
            '    </div>\n    <div>\n'
            f'      <div class="stats">{stats}</div>\n'
            f'      <div class="legend">{legend}</div>\n'
@@ -194,7 +205,7 @@ def page(t):
         out.append(f'  <h2>{e(title)}</h2>\n  <div class="callout"><div class="ico" aria-hidden="true"></div><p>{text}</p></div>\n\n')
 
     rows = ''.join(
-        f'<tr><td>{e(part)}</td><td>{e(printed)}</td><td>{e(role)}</td>'
+        f'<tr{f" id={part_anchor(key)}" if key else ""}><td>{e(part)}</td><td>{e(printed)}</td><td>{e(role)}</td>'
         f'<td><i class="dot" style="--c:{STATUS[st][1]}"></i>{STATUS[st][0]}</td></tr>'
         for part, printed, role, st, key in t['table'])
     out.append('  <h2>All parts in one table</h2>\n  <div class="tablewrap"><table>\n'
@@ -205,7 +216,7 @@ def page(t):
     for part, printed, role, st, key in t['table']:
         others = [o for o in SHARED.get(key or '', []) if o[0] != t['slug']]
         if others:
-            links = ', '.join(f'<a href="/inside/{s}/">{e(n)}</a> ({e(lbl)})' for s, n, lbl in others)
+            links = ', '.join(f'<a href="/inside/{s}/#{part_anchor(key)}">{e(n)}</a> ({e(lbl)})' for s, n, lbl in others)
             same.append(f'<li><b>{e(printed)}</b> — also inside {links}</li>')
     if same:
         out.append('  <h2>Same part, other robots</h2>\n'
@@ -251,7 +262,7 @@ go2_same = []
 for key, label in GO2_KEYS['keys'].items():
     others = [o for o in SHARED.get(key, []) if o[0] != GO2_KEYS['slug']]
     if others:
-        links = ', '.join(f'<a href="/inside/{s}/">{e(n)}</a> ({e(lbl)})' for s, n, lbl in others)
+        links = ', '.join(f'<a href="/inside/{s}/#{part_anchor(key)}">{e(n)}</a> ({e(lbl)})' for s, n, lbl in others)
         go2_same.append(f'<li><b>{e(label)}</b> — also inside {links}</li>')
 go2_more = [(t['slug'], t['kind'], t['name'], CARD_BLURB.get(t['slug'], '')) for t in TEARDOWNS]
 go2_more += [(c['slug'], c['kind'], c['name'], c['blurb']) for c in STATIC_CARDS if c['slug'] != GO2_KEYS['slug']]
@@ -270,38 +281,103 @@ if a in s:
     io.open(p, 'w', encoding='utf-8', newline='\n').write(s)
     print('  shared parts + more robots -> inside/unitree-go2/index.html')
 
-# The collection is generated from the same teardown records as the full pages.
-rows = robots()
-cards = []
-for r in rows:
-    url = f"/inside/{r['slug']}/"
-    image = (f'<img class="robot-image" src="{e(r["image"])}" alt="{e(r["name"])}" '
-             'width="120" height="82" loading="lazy" decoding="async">' if r.get('image') else '')
-    brain = e(r['brain']) if r['brain'] != UNKNOWN else 'Unknown (—)'
-    price = f'<p class="price">{e(r["price"])}</p>' if r['price'] != UNKNOWN else ''
-    cards.append(f'''    <article class="robot-card" data-type="{e(r['group'])}">
-      <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}</p>
-      {image}<h3><a href="{url}">{e(r['name'])}</a></h3>
-      {price}<dl><dt>Main computer</dt><dd>{brain}</dd></dl>
-      <p class="key-parts">{e(r['parts'])}</p>
-      <a class="teardown-link" href="{url}">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>''')
+# The hand-built Go2 HTML is its own source. Refresh maker facts and row
+# anchors here so the generated collection can always link to the right part.
+import re
+go2_labels = {
+    'xf-rk-core-board': 'Core board', 'rockchip-rk3588s': 'Processor',
+    'quectel-eg25-g': '4G card',
+    'qualcomm-mdm9207': 'Modem chip', 'nanya-nm1282kslaxal': 'Modem memory',
+    'qorvo-77031-77033': 'Power amplifiers', 'realtek-rtl8852bu': 'Wi-Fi chip',
+    'unitree-ys-pprf': 'Remote radio',
+}
+for key, label in go2_labels.items():
+    s = re.sub(r'<tr(?: id="[^"]+")?><td>' + re.escape(label) + r'</td>',
+               f'<tr id="{part_anchor(key)}"><td>{label}</td>', s)
+s = s.replace('https://ademvnion.com/img/og.jpg', SITE + '/img/robots/unitree-go2-og.webp')
+s = s.replace('Ademvnion — Human, enhanced', ROWS['unitree-go2']['image_alt'])
+if '<!-- price:start -->' not in s:
+    s = s.replace('</h1>', '</h1>\n      <!-- price:start --><!-- price:end -->', 1)
+s = re.sub(r'<!-- price:start -->.*?<!-- price:end -->',
+           '<!-- price:start -->' + price_fact('unitree-go2') + '<!-- price:end -->', s, flags=re.S)
+write(p, s)
 
-headers = ''.join(f'<th scope="col">{e(label)}</th>' for key, label in COMPARISON)
+# The arm's checked-in HTML is also the Vite source, with a separate served copy.
+for p in (os.path.join(HERE, 'so-arm101', 'index.html'), os.path.join(ROOT, 'inside', 'so-arm101', 'index.html')):
+    s = io.open(p, encoding='utf-8').read()
+    s = s.replace('https://ademvnion.com/img/og.jpg', SITE + '/img/robots/so-arm101-og.webp')
+    s = s.replace('Ademvnion — Human, enhanced', ROWS['so-arm101']['image_alt'])
+    if '<!-- price:start -->' not in s:
+        s = s.replace('</h1>', '</h1>\n    <!-- price:start --><!-- price:end -->', 1)
+    s = re.sub(r'<!-- price:start -->.*?<!-- price:end -->',
+               '<!-- price:start -->' + price_fact('so-arm101') + '<!-- price:end -->', s, flags=re.S)
+    write(p, s)
+
+# The collection is generated from the same teardown records as the full pages.
+rows = list(ROWS.values())
+cards = []
+for i, r in enumerate(rows):
+    url = f"/inside/{r['slug']}/"
+    loading = 'eager' if i < 3 else 'lazy'
+    muted = 'muted' if r['slug'] in {'roborock-qrevo-curv-2-flow', 'so-arm101'} or r['brain'] == UNKNOWN else ''
+    cards.append(f"""<a class="robot-card" data-type="{e(r['group'])}" href="{url}">
+      <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}</p>
+      <img class="robot-image" src="{e(r['image'])}" alt="{e(r['image_alt'])}" width="640" height="400" loading="{loading}" decoding="async">
+      <h3>{e(r['name'])}</h3>
+      <p class="price">{e(r['price'])}</p>
+      <dl><dt>Main computer</dt><dd class="{muted}">{e(r['brain'])}</dd></dl>
+      <p class="key-parts">{e(r['parts'])}</p>
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>""")
+
+sortable = {'price': 'price_value', 'weight': 'weight_value', 'count': 'count'}
+headers = []
+for key, label in COMPARISON:
+    if key in sortable:
+        headers.append(f'<th scope="col" aria-sort="none"><button type="button" data-sort="{key}">{e(label)} <span aria-hidden="true">&#8597;</span></button></th>')
+    else:
+        headers.append(f'<th scope="col">{e(label)}</th>')
 table_rows = []
 for r in rows:
     cells = ''.join(f'<td>{e(str(r[key]))}</td>' for key, label in COMPARISON[1:])
-    table_rows.append(f'<tr><th scope="row"><a href="/inside/{r["slug"]}/">{e(r["name"])}</a></th>{cells}</tr>')
-comparison = f'<thead><tr>{headers}</tr></thead>\n<tbody>\n' + '\n'.join(table_rows) + '\n</tbody>'
+    attrs = ' '.join(f'data-{key}="{r.get(value, "")}"' for key, value in sortable.items())
+    table_rows.append(f'<tr {attrs}><th scope="row"><a href="/inside/{r["slug"]}/">{e(r["name"])}</a></th>{cells}</tr>')
+comparison = '<thead><tr>' + ''.join(headers) + '</tr></thead><tbody>' + ''.join(table_rows) + '</tbody>'
 
 shared_parts = []
-for key, appearances in SHARED.items():
-    if len({slug for slug, name, label in appearances}) < 2:
-        continue
-    links = ''.join(f'<li><a href="/inside/{slug}/">{e(name)}</a><span>{e(label)}</span></li>'
+for key, appearances in shared_groups():
+    links = ''.join(f'<li><a href="/inside/{slug}/#{part_anchor(key)}">{e(name)}</a><span>{e(label)}</span></li>'
                     for slug, name, label in appearances)
-    title = GO2_KEYS['keys'].get(key, appearances[0][2])
-    shared_parts.append(f'<article class="shared-part"><h3>{e(title)}</h3><ul>{links}</ul></article>')
+    title = part_title(key, appearances)
+    count = len({slug for slug, _, _ in appearances})
+    shared_parts.append(f'<article class="shared-part"><h3>{e(title)}</h3><p class="shared-count">In {count} robots</p><ul>{links}</ul></article>')
+
+stats = f"<b>{len(rows)}</b> robots &middot; <b>{sum(r['count'] for r in rows)}</b> parts identified &middot; <b>{len(shared_parts)}</b> parts found in more than one robot"
+hero = ''.join(f'<img src="{r["image"]}" alt="{e(r["image_alt"])}" width="640" height="400" decoding="async">' for r in rows[:3])
+
+compare_rows = [{**r, 'identified': comparison_parts(r)} for r in rows]
+data = {'robots': compare_rows, 'fields': COMPARISON[1:]}
+blob = '<script type="application/json" id="compare-data">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+default_a = next(r for r in compare_rows if r['slug'] == 'unitree-g1')
+default_b = next(r for r in compare_rows if r['slug'] == 'unitree-go2')
+def options(selected):
+    return ''.join(f'<option value="{r["slug"]}"{" selected" if r == selected else ""}>{e(r["name"])}</option>' for r in compare_rows)
+
+def part_list(title, values):
+    return f'<div><h3>{e(title)}</h3><ul class="part-chips">' + (''.join(f'<li>{e(value)}</li>' for value in values) or '<li class="empty">None identified</li>') + '</ul></div>'
+
+def compare_markup(a, b):
+    common = a['identified'].keys() & b['identified'].keys()
+    specs = ''.join(f'<div class="pair-row"><h3>{e(label)}</h3><p>{e(str(a[key]))}</p><p>{e(str(b[key]))}</p></div>' for key, label in COMPARISON[1:])
+    shared = [a['identified'][key] for key in a['identified'] if key in common]
+    only_a = [value for key, value in a['identified'].items() if key not in common]
+    only_b = [value for key, value in b['identified'].items() if key not in common]
+    return specs + '<div class="pair-shared">' + part_list('Parts they share', shared) + '</div><div class="pair-only">' + part_list('Only in ' + a['name'], only_a) + part_list('Only in ' + b['name'], only_b) + '</div>'
+
+pair = f"""<div class="pair-controls">
+<label>Robot A<select id="robot-a" disabled>{options(default_a)}</select></label>
+<label>Robot B<select id="robot-b" disabled>{options(default_b)}</select></label>
+</div><div id="pair-results" aria-live="polite">{compare_markup(default_a, default_b)}</div>{blob}"""
 
 itemlist = {'@context': 'https://schema.org', '@type': 'ItemList',
             'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['name'],
@@ -311,7 +387,7 @@ schema = '<script type="application/ld+json">' + json.dumps(itemlist, ensure_asc
 source = os.path.join(HERE, 'index.html')
 doc = io.open(source, encoding='utf-8').read()
 for marker, block in [('css', '<style>\n' + CSS + '\n</style>'), ('itemlist', schema), ('cards', '\n'.join(cards)),
-                      ('comparison', comparison), ('count-note', COUNT_NOTE), ('shared', '\n'.join(shared_parts))]:
+                      ('comparison', comparison), ('count-note', COUNT_NOTE), ('shared', '\n'.join(shared_parts)), ('stats', stats), ('hero-images', hero), ('pair', pair), ('shared-heading', f'{len(shared_parts)} parts turn up in more than one robot')]:
     a, b = f'<!-- {marker}:start -->', f'<!-- {marker}:end -->'
     doc = doc[:doc.index(a) + len(a)] + '\n' + block + '\n' + doc[doc.index(b):]
 for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
@@ -321,8 +397,8 @@ for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', '2026-12-19', 'weekly', '0.8'), ('/inside/unitree-go2/', '2026-09-24', 'monthly', '0.8'),
-         ('/inside/so-arm101/', '2026-12-15', 'monthly', '0.7')]
+         ('/inside/', '2026-12-19', 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
+         ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'circuit-src'))

@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://ademvnion.com/inside/unitree-go2/">
 <meta property="og:title" content="What's inside the Unitree Go2 — every chip, rebuilt in 3D">
 <meta property="og:description" content="The robot dog taken apart: the computer, the 4G and Wi-Fi chips, the twelve leg motors, and the chips Unitree ground blank. Turn every part in 3D.">
-<meta property="og:image" content="https://ademvnion.com/img/og.jpg">
+<meta property="og:image" content="https://ademvnion.com/img/robots/unitree-go2-og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ademvnion — Human, enhanced">
+<meta property="og:image:alt" content="Unitree Go2 rendered from our 3D model">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What's inside the Unitree Go2 — every chip, rebuilt in 3D">
 <meta name="twitter:description" content="The robot dog taken apart: computer, 4G, Wi-Fi 6, UWB, twelve leg motors — and the chips Unitree ground blank.">
-<meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
+<meta name="twitter:image" content="https://ademvnion.com/img/robots/unitree-go2-og.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"},{"@type":"ListItem","position":3,"name":"Unitree Go2","item":"https://ademvnion.com/inside/unitree-go2/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What processor does the Unitree Go2 use?","acceptedAnswer":{"@type":"Answer","text":"A Rockchip RK3588S, an 8-core Arm chip with a built-in AI accelerator, on a plug-in core board marked XF_RK_Core_Board_V10 with 8 GB of memory and 64 GB of storage. The chip tops on the Go2 are ground blank, but the same core board appears in Unitree's 2025 humanoid with its markings intact."}},{"@type":"Question","name":"Does the Unitree Go2 have 4G?","acceptedAnswer":{"@type":"Answer","text":"The unit that was taken apart has a Quectel EG25-G 4G LTE card built on a Qualcomm MDM9207 modem, pushed into a mini PCIe socket on the main board. It also carries Wi-Fi 6 and Bluetooth (Realtek RTL8852BU), UWB and a separate long-range radio for the remote."}},{"@type":"Question","name":"How many motors does the Go2 have?","acceptedAnswer":{"@type":"Answer","text":"Twelve leg motors, three per leg. Each is an outrunner brushless motor with its own round driver board (marked M12_MDRV_V1.9.1, dated 2023/5/10) mounted inside the joint, so the main computer sends commands over a bus instead of driving motor current itself."}}]}</script>
 <!-- Umami. Every page needs its own copy: static builds, no shared include. -->
@@ -234,6 +234,7 @@ i.st.n{opacity:.3}
     <div>
       <p class="eyebrow">Teardown · Robot dog</p>
       <h1>What's inside the <span>Unitree Go2</span></h1>
+      <!-- price:start --><p class="price-fact"><b>Price</b> · From $1,600 · <a href="https://www.unitree.com/go2/">Source</a>, checked 2026-12-19</p><!-- price:end -->
       <p class="lede">A Go2 was taken apart down to every board and motor, over 68 pages of lab photos. We read every chip we could, rebuilt each part in 3D below, and marked the chips Unitree ground blank so nobody could read them.</p>
     </div>
     <div>
@@ -386,16 +387,16 @@ i.st.n{opacity:.3}
     <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
     <tbody>
       <tr><td>Main board</td><td>712 MAIN BOARD-RK V0.21, 2023/6/17</td><td>Connects everything</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Core board</td><td>XF_RK_Core_Board_V10, 8+64G</td><td>Main computer</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Processor</td><td>(ground blank) · RK3588S on the identical humanoid board</td><td>Walking, vision, app</td><td><i class="st m"></i>Matched</td></tr>
-      <tr><td>4G card</td><td>Quectel EG25-G</td><td>Mobile data</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Modem memory</td><td>Nanya NM1282KSLAXAL-3B</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-xf-rk-core-board"><td>Core board</td><td>XF_RK_Core_Board_V10, 8+64G</td><td>Main computer</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-rockchip-rk3588s"><td>Processor</td><td>(ground blank) · RK3588S on the identical humanoid board</td><td>Walking, vision, app</td><td><i class="st m"></i>Matched</td></tr>
+      <tr id="component-quectel-eg25-g"><td>4G card</td><td>Quectel EG25-G</td><td>Mobile data</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-qualcomm-mdm9207"><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-nanya-nm1282kslaxal"><td>Modem memory</td><td>Nanya NM1282KSLAXAL-3B</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
       <tr><td>RF transceiver</td><td>Qualcomm WTR2965</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-qorvo-77031-77033"><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="st h"></i>Read</td></tr>
       <tr><td>Wi-Fi module</td><td>LB-Link BL-M8852BU1</td><td>Wi-Fi 6 + Bluetooth</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Wi-Fi chip</td><td>Realtek RTL8852BU</td><td>Inside the Wi-Fi module</td><td><i class="st h"></i>Read</td></tr>
-      <tr><td>Remote radio</td><td>YS.PPRF 23, 2401C front end</td><td>Controller link</td><td><i class="st x"></i>Partly blank</td></tr>
+      <tr id="component-realtek-rtl8852bu"><td>Wi-Fi chip</td><td>Realtek RTL8852BU</td><td>Inside the Wi-Fi module</td><td><i class="st h"></i>Read</td></tr>
+      <tr id="component-unitree-ys-pprf"><td>Remote radio</td><td>YS.PPRF 23, 2401C front end</td><td>Controller link</td><td><i class="st x"></i>Partly blank</td></tr>
       <tr><td>UWB board</td><td>(chips ground blank)</td><td>Follow-me positioning</td><td><i class="st x"></i>Ground blank</td></tr>
       <tr><td>Leg motor driver ×12</td><td>M12_MDRV_V1.9.1, 2023/5/10</td><td>Drives one joint</td><td><i class="st h"></i>Read</td></tr>
       <tr><td>Small motor board</td><td>LD BOT V0.2.6</td><td>Likely LiDAR spin motor</td><td><i class="st i"></i>Inferred</td></tr>
@@ -468,10 +469,13 @@ i.st.n{opacity:.3}
 .btabs button i.s-x{border-radius:2px}
 .btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
 .btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+.price-fact{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+tr[id^="component-"]{scroll-margin-top:90px}
+tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
 </style>
   <h2>Same part, other robots</h2>
   <p class="sub">Parts in the Go2 that we have also found inside other robots in the library.</p>
-  <ul class="same"><li><b>Quectel EG25-G 4G card</b> — also inside <a href="/inside/unitree-go1/">Unitree Go1</a> (4G card: Quectel EG25-G · EG25GGB-MINIPCIE)</li><li><b>Qualcomm MDM9207 modem</b> — also inside <a href="/inside/segway-navimow-x3/">Segway Navimow X3</a> (Modem chip: Qualcomm MDM9207), <a href="/inside/unitree-go1/">Unitree Go1</a> (Modem chip: Qualcomm MDM9207)</li><li><b>Nanya NM1282KSLAXAL-3B modem memory</b> — also inside <a href="/inside/unitree-go1/">Unitree Go1</a> (Modem memory: Nanya NM1282KSLAXAL)</li><li><b>Qorvo 77031 / 77033 amplifiers</b> — also inside <a href="/inside/unitree-go1/">Unitree Go1</a> (Power amplifiers: Qorvo 77031, 77033)</li><li><b>XF_RK_Core_Board_V10 core board (chips ground blank)</b> — also inside <a href="/inside/unitree-g1/">Unitree G1</a> (Core board: XF_RK_Core_Board_V10 · 8+64G)</li><li><b>Realtek RTL8852BU Wi-Fi 6</b> — also inside <a href="/inside/unitree-g1/">Unitree G1</a> (Wi-Fi module: Realtek RTL8852-series)</li><li><b>YS.PPRF remote radio board</b> — also inside <a href="/inside/unitree-g1/">Unitree G1</a> (Remote radio: YS.PPRF)</li></ul>
+  <ul class="same"><li><b>Quectel EG25-G 4G card</b> — also inside <a href="/inside/unitree-go1/#component-quectel-eg25-g">Unitree Go1</a> (4G card: Quectel EG25-G · EG25GGB-MINIPCIE)</li><li><b>Qualcomm MDM9207 modem</b> — also inside <a href="/inside/segway-navimow-x3/#component-qualcomm-mdm9207">Segway Navimow X3</a> (Modem chip: Qualcomm MDM9207), <a href="/inside/unitree-go1/#component-qualcomm-mdm9207">Unitree Go1</a> (Modem chip: Qualcomm MDM9207)</li><li><b>Nanya NM1282KSLAXAL-3B modem memory</b> — also inside <a href="/inside/unitree-go1/#component-nanya-nm1282kslaxal">Unitree Go1</a> (Modem memory: Nanya NM1282KSLAXAL)</li><li><b>Qorvo 77031 / 77033 amplifiers</b> — also inside <a href="/inside/unitree-go1/#component-qorvo-77031-77033">Unitree Go1</a> (Power amplifiers: Qorvo 77031, 77033)</li><li><b>Rockchip RK3588S (matched from the identical G1 board)</b> — also inside <a href="/inside/unitree-g1/#component-rockchip-rk3588s">Unitree G1</a> (Processor: Rockchip RK3588S)</li><li><b>XF_RK_Core_Board_V10 core board (chips ground blank)</b> — also inside <a href="/inside/unitree-g1/#component-xf-rk-core-board">Unitree G1</a> (Core board: XF_RK_Core_Board_V10 · 8+64G)</li><li><b>Realtek RTL8852BU Wi-Fi 6</b> — also inside <a href="/inside/unitree-g1/#component-realtek-rtl8852bu">Unitree G1</a> (Wi-Fi module: Realtek RTL8852-series)</li><li><b>YS.PPRF remote radio board</b> — also inside <a href="/inside/unitree-g1/#component-unitree-ys-pprf">Unitree G1</a> (Remote radio: YS.PPRF)</li></ul>
   <h2>More robots, taken apart</h2>
   <div class="more"><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
 <!-- more:end -->

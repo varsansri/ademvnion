@@ -14,7 +14,7 @@ Updated 2026-12-19. Each reference below is a plain-text twin of a canonical HTM
 - [What's inside the Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) — reference: https://ademvnion.com/ai/roborock-qrevo-curv-2-flow.md
 - [What's inside the Unitree G1 humanoid](https://ademvnion.com/inside/unitree-g1/) — reference: https://ademvnion.com/ai/unitree-g1.md
 - [What's inside the Unitree Go1 robot dog](https://ademvnion.com/inside/unitree-go1/) — reference: https://ademvnion.com/ai/unitree-go1.md
-- [Inside Real Robots: Chips, Prices and Specs Compared](https://ademvnion.com/inside/) — reference: https://ademvnion.com/ai/inside.md
+- [Inside Real Robots: Free Chip, Price and Spec Comparison](https://ademvnion.com/inside/) — reference: https://ademvnion.com/ai/inside.md
 - [Arduino ultrasonic sensor (HC-SR04) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/ultrasonic-sensor/) — reference: https://ademvnion.com/ai/arduino-ultrasonic-sensor.md
 - [Arduino push button — Adem Circuit guide](https://ademvnion.com/arduino-simulator/push-button/) — reference: https://ademvnion.com/ai/arduino-push-button.md
 - [Arduino potentiometer and analogRead() — Adem Circuit guide](https://ademvnion.com/arduino-simulator/potentiometer/) — reference: https://ademvnion.com/ai/arduino-potentiometer.md

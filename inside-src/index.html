@@ -5,8 +5,8 @@
 <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside Real Robots: Chips, Prices and Specs Compared</title>
-<meta name="description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
+<title>Inside Real Robots: Free Chip, Price and Spec Comparison</title>
+<meta name="description" content="Free robot teardowns. Compare chips, maker prices, weight, batteries and shared parts inside real robots.">
 <link rel="canonical" href="https://ademvnion.com/inside/">
 <meta name="theme-color" content="#07080b">
 <!-- Umami. Every page needs its own copy: four static builds, no shared include. -->
@@ -15,15 +15,15 @@
 <meta property="og:site_name" content="Ademvnion">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ademvnion.com/inside/">
-<meta property="og:title" content="Inside Real Robots: Chips, Prices and Specs Compared">
-<meta property="og:description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
+<meta property="og:title" content="Inside Real Robots: Free Chip, Price and Spec Comparison">
+<meta property="og:description" content="Free robot teardowns. Compare chips, maker prices, weight, batteries and shared parts inside real robots.">
 <meta property="og:image" content="https://ademvnion.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ademvnion — Human, enhanced">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Inside Real Robots: Chips, Prices and Specs Compared">
-<meta name="twitter:description" content="Free robot teardowns, side by side. Compare computer chips, connectivity, batteries, documented costs and the parts shared across real robots.">
+<meta name="twitter:title" content="Inside Real Robots: Free Chip, Price and Spec Comparison">
+<meta name="twitter:description" content="Free robot teardowns. Compare chips, maker prices, weight, batteries and shared parts inside real robots.">
 <meta name="twitter:image" content="https://ademvnion.com/img/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"}]}</script>
 <link rel="icon" href="/img/favicon.ico" sizes="32x32">
@@ -249,57 +249,87 @@ i.st.n{opacity:.3}
 .btabs button i.s-x{border-radius:2px}
 .btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
 .btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+.price-fact{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+tr[id^="component-"]{scroll-margin-top:90px}
+tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
 
 </style>
 <!-- css:end -->
 <style>
-.collection main{max-width:1280px}
-.collection .intro{padding:22px 0 4px}
-.collection .lede{max-width:78ch}
-.collection .top nav a:first-child{display:block}
-.collection .section-title{margin-top:18px}
-.collection .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.collection{font-variant-numeric:tabular-nums}
+.collection main{max-width:1240px}
+.collection .crumbs{padding-top:16px;color:var(--muted)}
+.collection .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:8px 0 12px}
+.collection h1{font-size:clamp(34px,3.5vw,46px);margin:0;max-width:none}
+.collection .lede{margin-top:10px;max-width:50ch;font-size:17px}
+.collection .stat-strip{font-size:13px;margin-top:12px;max-width:60ch}
+.collection .stat-strip b{font-weight:650}
+.collection .compare-jump{display:inline-block;margin-top:9px;font-weight:600;font-size:14px;text-underline-offset:4px}
+.collection .hero-images{display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;border-radius:12px;background:var(--bg2)}
+.collection .hero-images img{width:33.333%;height:auto;aspect-ratio:8/5;object-fit:contain;mix-blend-mode:lighten}
+.collection h2{margin:52px 0 8px}
+.collection .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.collection .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
 .collection [hidden]{display:none!important}
-.collection .filters button{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:40px;font:inherit;cursor:pointer}
+.collection .filters button{display:inline-flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line2);color:var(--muted);padding:7px 13px;border-radius:40px;font:inherit;cursor:pointer;font-size:13px}
 .collection .filters button[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:rgba(125,211,252,.08)}
-.collection .filters button:hover{color:var(--fg)}
-.collection a:focus-visible,.collection button:focus-visible,.collection .tablewrap:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.collection :is(a,button,select,.tablewrap):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .collection .shape{display:inline-block;width:9px;height:9px;flex:none;background:currentColor;border-radius:50%}
 .collection .shape.humanoid{border-radius:0;transform:rotate(45deg) scale(.8)}
-.collection .shape.dog{border-radius:50%}
 .collection .shape.arm{border-radius:1px}
 .collection .shape.home{border-radius:9px 9px 0 0;height:7px}
-.collection .robot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.collection .robot-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);position:relative}
-.collection .robot-type{display:flex;align-items:center;gap:8px;font:12px "Space Mono",monospace;color:var(--muted)}
-.collection .robot-card h3{font-size:18px;line-height:1.3;margin:12px 0 6px;overflow-wrap:anywhere}
-.collection .robot-card h3 a{color:var(--fg);text-decoration:none}
-.collection .robot-card h3 a:hover{color:var(--accent)}
-.collection .price{font-size:13px;color:var(--fg)}
-.collection .robot-card dl{margin:10px 0 6px;width:100%}
-.collection .robot-card dt{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.collection .robot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+.collection .robot-card{min-width:0;display:grid;grid-template-rows:auto auto minmax(2.5em,auto) auto auto 1fr auto;align-items:start;padding:12px 17px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);text-decoration:none;color:var(--fg)}
+.collection .robot-card:hover,.collection .robot-card:focus-visible{border-color:var(--accent);background:#10141a}
+.collection .robot-type{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.collection .robot-image{width:100%;height:144px;object-fit:contain;mix-blend-mode:lighten}
+.collection .robot-card h3{font-size:19px;line-height:1.3;margin:5px 0 0;overflow-wrap:anywhere}
+.collection .robot-card .price{font-size:17px;font-weight:650;color:var(--fg);margin:3px 0 8px}
+.collection .robot-card dl{margin:0 0 6px;min-height:58px}
+.collection .robot-card dt{color:var(--muted);font-size:12px}
 .collection .robot-card dd{font-weight:650;color:var(--accent);overflow-wrap:anywhere}
-.collection .key-parts{font-size:14px;margin-bottom:16px}
-.collection .teardown-link{margin-top:auto;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding-top:10px;text-decoration:none;border-top:1px solid var(--line2);width:100%}
-.collection .teardown-link:hover{text-decoration:underline}
-.collection .robot-image{width:100px;height:70px;object-fit:cover;position:absolute;right:12px;top:8px}
-.collection .robot-card:has(.robot-image) h3{padding-right:90px}
-.collection .tablewrap{max-width:100%;overscroll-behavior-inline:contain}
-.collection table{min-width:980px;table-layout:auto}
+.collection .robot-card dd.muted{color:var(--muted)}
+.collection .key-parts{font-size:13px;line-height:1.45;margin:0 0 12px}
+.collection .teardown-link{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding-top:10px;color:var(--accent);border-top:1px solid var(--line2)}
+.collection .tablewrap{max-width:100%;max-height:440px;overflow:auto;overscroll-behavior-inline:contain;position:relative}
+.collection table{min-width:1080px;border-collapse:separate;border-spacing:0;table-layout:auto}
 .collection th{color:var(--muted)}
-.collection tbody th{font-size:13px;letter-spacing:normal;text-transform:none;min-width:132px}
+.collection thead th{position:sticky;top:0;z-index:2;background:#171a21;vertical-align:middle}
+.collection th:first-child{position:sticky;left:0;background:#11141b;z-index:1;box-shadow:1px 0 var(--line2)}
+.collection thead th:first-child{z-index:3;background:#171a21}
+.collection tbody th{font-size:13px;letter-spacing:normal;text-transform:none;min-width:124px;max-width:150px}
 .collection tbody th a{text-decoration:none;color:var(--fg)}
 .collection tbody th a:hover{text-decoration:underline}
+.collection th button{background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:30px}
+.collection th button span{color:var(--accent)}
+.collection #compare{scroll-margin-top:68px}
+.collection .pair-controls,.collection .pair-only{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.collection .pair-controls{margin-top:16px}
+.collection .pair-controls label{display:grid;gap:5px;color:var(--muted);font-size:12px}
+.collection select{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line2);border-radius:9px;padding:10px;min-width:0;width:100%;font-size:14px}
+.collection #pair-results{margin-top:12px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.collection .pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 16px;border-bottom:1px solid var(--line2)}
+.collection .pair-row h3{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px;font-weight:500}
+.collection .pair-row p{color:var(--fg);font-size:14px;overflow-wrap:anywhere}
+.collection .pair-shared,.collection .pair-only{padding:14px 16px}
+.collection .pair-shared{background:rgba(125,211,252,.055);border-bottom:1px solid var(--line2)}
+.collection .part-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.collection .part-chips li{font-size:12px;line-height:1.4;padding:5px 8px;border:1px solid var(--line2);border-radius:8px;overflow-wrap:anywhere;max-width:100%;color:var(--muted)}
+.collection .pair-shared li{border-color:var(--accent);color:var(--fg)}
+.collection .pair-only h3,.collection .pair-shared h3{font-size:14px}
 .collection .shared-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.collection .shared-part{padding:16px 18px;border-radius:14px;background:var(--bg2);min-width:0;overflow-wrap:anywhere}
-.collection .shared-part h3{font-size:15px;line-height:1.5}
+.collection .shared-part{padding:16px 18px;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);min-width:0;overflow-wrap:anywhere}
+.collection .shared-part h3{font-size:16px;line-height:1.45;margin:0}
+.collection .shared-count{font-size:13px;color:var(--accent);margin:3px 0 8px}
 .collection .shared-part ul{list-style:none}
 .collection .shared-part li{margin-top:8px;color:var(--muted);font-size:13px}
 .collection .shared-part li a{font-size:14px;text-decoration:none;display:block}
-.collection .qanote{margin-top:16px;font-size:13px}
+.collection .shared-part li a:hover{text-decoration:underline}
+.collection .fine,.collection .qanote{color:var(--muted);margin-top:12px;font-size:12px}
 .collection footer{padding:22px var(--gutter);border-top:1px solid var(--line);color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
-@media(max-width:930px){.collection .robot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.collection .robot-grid,.collection .shared-grid{grid-template-columns:minmax(0,1fr)}.collection .intro{padding-top:24px}.collection .filters{gap:6px}.collection .filters button{padding:7px 11px}.collection .robot-card{padding:18px}.collection .top nav{font-size:12px}}
+@media(max-width:930px){.collection .robot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.collection .hero-images{display:none}.collection .intro{grid-template-columns:1fr}}
+@media(max-width:600px){.collection .robot-grid,.collection .shared-grid{grid-template-columns:minmax(0,1fr)}.collection .intro{padding:7px 0}.collection .filters{gap:6px;margin:9px 0 12px}.collection .filters button{padding:6px 10px}.collection .robot-card{padding:13px 16px;grid-template-rows:auto auto auto auto auto 1fr auto}.collection .robot-image{height:130px}.collection .top nav{font-size:12px}.collection h2{margin-top:38px}.collection .pair-row{padding:7px 12px}.collection .pair-shared,.collection .pair-only{padding:10px 12px}.collection .pair-only{gap:8px}.collection .tablewrap{max-height:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.collection *, .collection *::before,.collection *::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="collection">
@@ -310,11 +340,18 @@ i.st.n{opacity:.3}
 <main>
   <p class="crumbs"><a href="/">Home</a> / Inside real robots</p>
   <section class="intro">
-    <h1>Every robot, opened up</h1>
-    <p class="lede">Explore real robots for free. Compare their computer chips, documented prices, batteries, radios and shared parts side by side, then open any full teardown to learn how it works.</p>
+    <div><h1>Every robot, opened up</h1>
+    <p class="lede">Free robot teardowns. Compare chips, prices and the parts inside real robots.</p>
+    <p class="stat-strip"><!-- stats:start -->
+<b>6</b> robots &middot; <b>92</b> parts identified &middot; <b>8</b> parts found in more than one robot
+<!-- stats:end --></p>
+    <a class="compare-jump" href="#compare">Compare two robots &#8594;</a></div>
+    <div class="hero-images"><!-- hero-images:start -->
+<img src="/img/robots/unitree-g1-card.webp" alt="Unitree G1 rendered from our 3D model" width="640" height="400" decoding="async"><img src="/img/robots/unitree-go2-card.webp" alt="Unitree Go2 rendered from our 3D model" width="640" height="400" decoding="async"><img src="/img/robots/unitree-go1-card.webp" alt="Unitree Go1 rendered from our 3D model" width="640" height="400" decoding="async">
+<!-- hero-images:end --></div>
   </section>
   <section aria-labelledby="robots-heading">
-    <h2 class="section-title" id="robots-heading">Robot collection</h2>
+    <h2 class="section-title visually-hidden" id="robots-heading">Robot collection</h2>
     <div class="filters" role="group" aria-label="Filter robots by type" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="humanoid" aria-pressed="false"><i class="shape humanoid" aria-hidden="true"></i>Humanoids</button>
@@ -324,93 +361,110 @@ i.st.n{opacity:.3}
     </div>
     <div class="robot-grid">
 <!-- cards:start -->
-    <article class="robot-card" data-type="humanoid">
+<a class="robot-card" data-type="humanoid" href="/inside/unitree-g1/">
       <p class="robot-type"><i class="shape humanoid" aria-hidden="true"></i>Humanoid robot</p>
-      <h3><a href="/inside/unitree-g1/">Unitree G1</a></h3>
-      <dl><dt>Main computer</dt><dd>Rockchip RK3588S</dd></dl>
+      <img class="robot-image" src="/img/robots/unitree-g1-card.webp" alt="Unitree G1 rendered from our 3D model" width="640" height="400" loading="eager" decoding="async">
+      <h3>Unitree G1</h3>
+      <p class="price">From $13,500</p>
+      <dl><dt>Main computer</dt><dd class="">Rockchip RK3588S</dd></dl>
       <p class="key-parts">711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module</p>
-      <a class="teardown-link" href="/inside/unitree-g1/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="robot-card" data-type="dog">
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
+<a class="robot-card" data-type="dog" href="/inside/unitree-go2/">
       <p class="robot-type"><i class="shape dog" aria-hidden="true"></i>Robot dog</p>
-      <h3><a href="/inside/unitree-go2/">Unitree Go2</a></h3>
-      <dl><dt>Main computer</dt><dd>Rockchip RK3588S (matched)</dd></dl>
+      <img class="robot-image" src="/img/robots/unitree-go2-card.webp" alt="Unitree Go2 rendered from our 3D model" width="640" height="400" loading="eager" decoding="async">
+      <h3>Unitree Go2</h3>
+      <p class="price">From $1,600</p>
+      <dl><dt>Main computer</dt><dd class="">Rockchip RK3588S (matched)</dd></dl>
       <p class="key-parts">Quectel EG25-G, Realtek RTL8852BU, 12 leg motors</p>
-      <a class="teardown-link" href="/inside/unitree-go2/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="robot-card" data-type="dog">
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
+<a class="robot-card" data-type="dog" href="/inside/unitree-go1/">
       <p class="robot-type"><i class="shape dog" aria-hidden="true"></i>Robot dog</p>
-      <h3><a href="/inside/unitree-go1/">Unitree Go1</a></h3>
-      <dl><dt>Main computer</dt><dd>NVIDIA Tegra X1, Broadcom BCM2711</dd></dl>
+      <img class="robot-image" src="/img/robots/unitree-go1-card.webp" alt="Unitree Go1 rendered from our 3D model" width="640" height="400" loading="eager" decoding="async">
+      <h3>Unitree Go1</h3>
+      <p class="price">$2,700 (launch; out of stock)</p>
+      <dl><dt>Main computer</dt><dd class="">NVIDIA Tegra X1, Broadcom BCM2711</dd></dl>
       <p class="key-parts">Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras</p>
-      <a class="teardown-link" href="/inside/unitree-go1/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="robot-card" data-type="arm">
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
+<a class="robot-card" data-type="arm" href="/inside/so-arm101/">
       <p class="robot-type"><i class="shape arm" aria-hidden="true"></i>Robot arm</p>
-      <img class="robot-image" src="/img/arm-poster.webp" alt="SO-ARM101" width="120" height="82" loading="lazy" decoding="async"><h3><a href="/inside/so-arm101/">SO-ARM101</a></h3>
-      <p class="price">≈$146 to build</p><dl><dt>Main computer</dt><dd>— (external computer)</dd></dl>
+      <img class="robot-image" src="/img/robots/so-arm101-card.webp" alt="SO-ARM101 rendered from our 3D model" width="640" height="400" loading="lazy" decoding="async">
+      <h3>SO-ARM101</h3>
+      <p class="price">≈$146 to build</p>
+      <dl><dt>Main computer</dt><dd class="muted">Runs from your computer (USB)</dd></dl>
       <p class="key-parts">6 STS3215 servos, Waveshare Bus Servo Adapter (A), printed links</p>
-      <a class="teardown-link" href="/inside/so-arm101/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="robot-card" data-type="home">
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
+<a class="robot-card" data-type="home" href="/inside/segway-navimow-x3/">
       <p class="robot-type"><i class="shape home" aria-hidden="true"></i>Robot lawn mower</p>
-      <h3><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a></h3>
-      <dl><dt>Main computer</dt><dd>Allwinner MR527</dd></dl>
+      <img class="robot-image" src="/img/robots/segway-navimow-x3-card.svg" alt="Segway Navimow X3 line illustration" width="640" height="400" loading="lazy" decoding="async">
+      <h3>Segway Navimow X3</h3>
+      <p class="price">From $1,999 (X315; sold out)</p>
+      <dl><dt>Main computer</dt><dd class="">Allwinner MR527</dd></dl>
       <p class="key-parts">Quectel EC25, GigaDevice GD32F427, NBCF2213A battery</p>
-      <a class="teardown-link" href="/inside/segway-navimow-x3/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="robot-card" data-type="home">
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
+<a class="robot-card" data-type="home" href="/inside/roborock-qrevo-curv-2-flow/">
       <p class="robot-type"><i class="shape home" aria-hidden="true"></i>Robot vacuum</p>
-      <h3><a href="/inside/roborock-qrevo-curv-2-flow/">Roborock Qrevo Curv 2 Flow</a></h3>
-      <dl><dt>Main computer</dt><dd>Unknown (—)</dd></dl>
+      <img class="robot-image" src="/img/robots/roborock-qrevo-curv-2-flow-card.svg" alt="Roborock Qrevo Curv 2 Flow line illustration" width="640" height="400" loading="lazy" decoding="async">
+      <h3>Roborock Qrevo Curv 2 Flow</h3>
+      <p class="price">From $599.99</p>
+      <dl><dt>Main computer</dt><dd class="muted">Main chip under shield</dd></dl>
       <p class="key-parts">Beryl Lite main board, shielded processor, DY-07 LiDAR, blower fan</p>
-      <a class="teardown-link" href="/inside/roborock-qrevo-curv-2-flow/">Full teardown <span aria-hidden="true">↗</span></a>
-    </article>
+      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+    </a>
 <!-- cards:end -->
     </div>
   </section>
+  <section id="compare" aria-labelledby="pair-heading">
+    <h2 id="pair-heading">Compare two robots</h2>
+    <p class="sub">Choose any two robots to compare their specs and identified components. Only-in lists reflect what each teardown identifies.</p>
+    <!-- pair:start -->
+<div class="pair-controls">
+<label>Robot A<select id="robot-a" disabled><option value="unitree-g1" selected>Unitree G1</option><option value="unitree-go2">Unitree Go2</option><option value="unitree-go1">Unitree Go1</option><option value="so-arm101">SO-ARM101</option><option value="segway-navimow-x3">Segway Navimow X3</option><option value="roborock-qrevo-curv-2-flow">Roborock Qrevo Curv 2 Flow</option></select></label>
+<label>Robot B<select id="robot-b" disabled><option value="unitree-g1">Unitree G1</option><option value="unitree-go2" selected>Unitree Go2</option><option value="unitree-go1">Unitree Go1</option><option value="so-arm101">SO-ARM101</option><option value="segway-navimow-x3">Segway Navimow X3</option><option value="roborock-qrevo-curv-2-flow">Roborock Qrevo Curv 2 Flow</option></select></label>
+</div><div id="pair-results" aria-live="polite"><div class="pair-row"><h3>Type</h3><p>Humanoid robot</p><p>Robot dog</p></div><div class="pair-row"><h3>Price / build cost</h3><p>From $13,500</p><p>From $1,600</p></div><div class="pair-row"><h3>Main computer chip</h3><p>Rockchip RK3588S</p><p>Rockchip RK3588S (matched)</p></div><div class="pair-row"><h3>Connectivity</h3><p>Wi-Fi 6, Bluetooth, remote radio</p><p>4G, Wi-Fi 6, Bluetooth, UWB, Ethernet</p></div><div class="pair-row"><h3>Battery / power</h3><p>46.8 V nominal, 9,000 mAh (13-cell series)</p><p>29.6 V, 8,000 mAh (236.8 Wh)</p></div><div class="pair-row"><h3>Weight</h3><p>≈35 kg</p><p>≈15 kg</p></div><div class="pair-row"><h3>Parts identified</h3><p>15</p><p>17</p></div><div class="pair-shared"><div><h3>Parts they share</h3><ul class="part-chips"><li>XF_RK_Core_Board_V10 core board</li><li>Rockchip RK3588S</li><li>Realtek RTL8852BU Wi-Fi 6</li><li>YS.PPRF remote radio board</li></ul></div></div><div class="pair-only"><div><h3>Only in Unitree G1</h3><ul class="part-chips"><li>Memory ×2: Biwin BWMZCX32H2A-32G-X</li><li>Storage: Biwin BWCTAKJ11X64G (64 GB)</li><li>Power chip: Rockchip RK806 (likely)</li><li>Main board: 711 MAIN BOARD · ver 0.16 · 2024/8/15</li><li>Underside chips: (ground blank)</li><li>Big joint driver: 711A_MDRV_V1.1 · 2024/7/9</li><li>Small joint driver: 711B MDRV V1.0 · 2024/5/27</li><li>IMU board: 711-EXT-IMU V0.1 · 2024/9/25</li><li>Battery board: 711 BAT BOARD V0.2</li><li>Light controller: 711 LED CTL V0.1 · 2024/6/28</li><li>Antenna board: 711 ANT BOARD V0.2</li></ul></div><div><h3>Only in Unitree Go2</h3><ul class="part-chips"><li>Quectel EG25-G 4G card</li><li>Qualcomm MDM9207 modem</li><li>Nanya NM1282KSLAXAL-3B modem memory</li><li>Qorvo 77031 / 77033 amplifiers</li><li>712 main board</li><li>Qualcomm WTR2965</li><li>LB-Link BL-M8852BU1</li><li>UWB board</li><li>12 leg motor drivers</li><li>LD BOT V0.2.6</li><li>712 ETH FPC</li><li>Two blower fans</li><li>Antennas</li></ul></div></div></div><script type="application/json" id="compare-data">{"robots": [{"slug": "unitree-g1", "name": "Unitree G1", "kind": "Humanoid robot", "count": 15, "brain": "Rockchip RK3588S", "parts": "711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module", "connectivity": "Wi-Fi 6, Bluetooth, remote radio", "price": "From $13,500", "price_value": 13500, "weight": "≈35 kg", "weight_value": 35, "battery": "46.8 V nominal, 9,000 mAh (13-cell series)", "sources": {"Price / weight / battery capacity": "https://www.unitree.com/g1/", "Battery and charger manual": "https://marketing.unitree.com/article/en/G1/Battery_Charger.html"}, "image": "/img/robots/unitree-g1-card.webp", "image_alt": "Unitree G1 rendered from our 3D model", "group": "humanoid", "identified": {"xf-rk-core-board": "XF_RK_Core_Board_V10 core board", "rockchip-rk3588s": "Rockchip RK3588S", "unitree-g1-2": "Memory ×2: Biwin BWMZCX32H2A-32G-X", "unitree-g1-3": "Storage: Biwin BWCTAKJ11X64G (64 GB)", "unitree-g1-4": "Power chip: Rockchip RK806 (likely)", "unitree-g1-5": "Main board: 711 MAIN BOARD · ver 0.16 · 2024/8/15", "unitree-g1-6": "Underside chips: (ground blank)", "unitree-g1-7": "Big joint driver: 711A_MDRV_V1.1 · 2024/7/9", "unitree-g1-8": "Small joint driver: 711B MDRV V1.0 · 2024/5/27", "unitree-g1-9": "IMU board: 711-EXT-IMU V0.1 · 2024/9/25", "unitree-g1-10": "Battery board: 711 BAT BOARD V0.2", "unitree-g1-11": "Light controller: 711 LED CTL V0.1 · 2024/6/28", "unitree-g1-12": "Antenna board: 711 ANT BOARD V0.2", "realtek-rtl8852bu": "Realtek RTL8852BU Wi-Fi 6", "unitree-ys-pprf": "YS.PPRF remote radio board"}}, {"slug": "unitree-go2", "name": "Unitree Go2", "kind": "Robot dog", "brain": "Rockchip RK3588S (matched)", "connectivity": "4G, Wi-Fi 6, Bluetooth, UWB, Ethernet", "parts": "Quectel EG25-G, Realtek RTL8852BU, 12 leg motors", "count": 17, "price": "From $1,600", "price_value": 1600, "weight": "≈15 kg", "weight_value": 15, "battery": "29.6 V, 8,000 mAh (236.8 Wh)", "sources": {"Price / weight": "https://www.unitree.com/go2/", "Battery": "https://www.unitree.com/go2/battery/"}, "image": "/img/robots/unitree-go2-card.webp", "image_alt": "Unitree Go2 rendered from our 3D model", "group": "dog", "identified": {"quectel-eg25-g": "Quectel EG25-G 4G card", "qualcomm-mdm9207": "Qualcomm MDM9207 modem", "nanya-nm1282kslaxal": "Nanya NM1282KSLAXAL-3B modem memory", "qorvo-77031-77033": "Qorvo 77031 / 77033 amplifiers", "rockchip-rk3588s": "Rockchip RK3588S", "xf-rk-core-board": "XF_RK_Core_Board_V10 core board", "realtek-rtl8852bu": "Realtek RTL8852BU Wi-Fi 6", "unitree-ys-pprf": "YS.PPRF remote radio board", "unitree-go2-0": "712 main board", "unitree-go2-1": "Qualcomm WTR2965", "unitree-go2-2": "LB-Link BL-M8852BU1", "unitree-go2-3": "UWB board", "unitree-go2-4": "12 leg motor drivers", "unitree-go2-5": "LD BOT V0.2.6", "unitree-go2-6": "712 ETH FPC", "unitree-go2-7": "Two blower fans", "unitree-go2-8": "Antennas"}}, {"slug": "unitree-go1", "name": "Unitree Go1", "kind": "Robot dog", "count": 12, "brain": "NVIDIA Tegra X1, Broadcom BCM2711", "parts": "Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras", "connectivity": "4G, Wi-Fi, UWB, GPS", "price": "$2,700 (launch; out of stock)", "price_value": 2700, "weight": "12 kg", "weight_value": 12, "battery": "22.2 V nominal, 6,000 mAh (133.2 Wh)", "sources": {"Launch price": "https://www.unitree.com/mobile/go1/", "Availability": "https://shop.unitree.com/apps/geo/products/unitreeyushutechnologydog-artificial-intelligence-companion-bionic-companion-intelligent-robot-go1-quadruped-robot-dog", "Weight": "https://www.unitree.com/go1/", "Battery (voltage calculated from rated Wh / Ah)": "https://www.unitree.com/mobile/go1/battery/"}, "image": "/img/robots/unitree-go1-card.webp", "image_alt": "Unitree Go1 rendered from our 3D model", "group": "dog", "identified": {"nvidia-tegra-x1": "Vision computer: NVIDIA TM660M-A2 (Tegra X1)", "raspberry-pi-cm4": "Network computer: Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3", "unitree-go1-2": "CM4 processor: Broadcom BCM2711 (2711ZPKFSB06C0T)", "quectel-eg25-g": "Quectel EG25-G 4G card", "qualcomm-mdm9207": "Qualcomm MDM9207 modem", "nanya-nm1282kslaxal": "Nanya NM1282KSLAXAL-3B modem memory", "qorvo-77031-77033": "Qorvo 77031 / 77033 amplifiers", "unitree-go1-7": "Cameras: stereo fisheye pairs", "unitree-go1-8": "Leg motor driver: MDRV_TINY V0.6", "unitree-go1-9": "Current sensors: 3 × 1R5m (1.5 mΩ)", "unitree-go1-10": "Wi-Fi module: (chip too small to read)", "unitree-go1-11": "Antennas: UWB ×3, GPS, LTE, Wi-Fi"}}, {"slug": "so-arm101", "name": "SO-ARM101", "kind": "Robot arm", "brain": "Runs from your computer (USB)", "connectivity": "USB-C / serial bus", "battery": "Wall adapter (5 V, 5 A)", "price": "≈$146 to build", "parts": "6 STS3215 servos, Waveshare Bus Servo Adapter (A), printed links", "count": 18, "price_value": 146, "weight": "≈0.754 kg (build estimate)", "weight_value": 0.754, "sources": {"Build estimate / weight / power": "https://ademvnion.com/inside/so-arm101/"}, "image": "/img/robots/so-arm101-card.webp", "image_alt": "SO-ARM101 rendered from our 3D model", "group": "arm", "identified": {"so-arm101-sts3215": "Feetech STS3215 serial bus servo (7.4 V, 1:345)", "so-arm101-waveshare_board": "Waveshare Bus Servo Adapter (A)", "so-arm101-power_supply": "Power supply 5 V, 5 A (barrel jack)", "so-arm101-usb_cable": "USB-C cable", "so-arm101-servo_cables": "3-pin servo bus cables", "so-arm101-base_so101_v2": "Base", "so-arm101-base_motor_holder_so101_v1": "Base motor holder", "so-arm101-motor_holder_so101_base_v1": "Shoulder motor holder", "so-arm101-rotation_pitch_so101_v1": "Shoulder pitch bracket", "so-arm101-upper_arm_so101_v1": "Upper arm", "so-arm101-under_arm_so101_v1": "Lower arm", "so-arm101-motor_holder_so101_wrist_v1": "Wrist motor holder", "so-arm101-wrist_roll_pitch_so101_v2": "Wrist", "so-arm101-wrist_roll_follower_so101_v1": "Gripper body (fixed jaw)", "so-arm101-moving_jaw_so101_v1": "Moving jaw", "so-arm101-waveshare_mounting_plate_so101_v2": "Control board mounting plate", "so-arm101-servo_screws": "Servo screws (ship with the servos)", "so-arm101-table_clamp": "Table clamps"}}, {"slug": "segway-navimow-x3", "name": "Segway Navimow X3", "kind": "Robot lawn mower", "count": 17, "brain": "Allwinner MR527", "parts": "Quectel EC25, GigaDevice GD32F427, NBCF2213A battery", "connectivity": "4G, Wi-Fi, Bluetooth, sub-GHz radio", "battery": "21.6 V, 12,800 mAh (276.5 Wh; X390)", "price": "From $1,999 (X315; sold out)", "price_value": 1999, "weight": "19.90 kg (X390)", "weight_value": 19.9, "sources": {"Price (lowest US listing, sold out)": "https://navimow.com/products/segway-navimow-x315", "Available X330 ($2,299)": "https://navimow.com/collections/navimow/products/segway-navimow-x330", "Weight and battery (X390, manual pages 14-15)": "https://segwaynavimow.zendesk.com/hc/en-us/article_attachments/55079391185945#page=14", "Battery (X390 test unit)": "https://ademvnion.com/inside/segway-navimow-x3/"}, "image": "/img/robots/segway-navimow-x3-card.svg", "image_alt": "Segway Navimow X3 line illustration", "group": "home", "identified": {"segway-navimow-x3-0": "Computer board: Chameleon_cpu", "allwinner-mr527": "Processor: Allwinner MR527", "segway-navimow-x3-2": "Memory: Rayson RS1G32LX4D4BNR-53BT (4 GB LPDDR4X)", "segway-navimow-x3-3": "Storage: Rayson RS70B32G4 (32 GB eMMC)", "segway-navimow-x3-4": "Power chip: X-Powers AXP717B", "quectel-ec25": "4G module: Quectel EC25 (EC25-AF…)", "qualcomm-mdm9207": "Qualcomm MDM9207 modem", "segway-navimow-x3-7": "Modem memory: ESMT FM6BD1G1GMB", "segway-navimow-x3-8": "4G front end: Qorvo QM56020", "segway-navimow-x3-9": "Wi-Fi / BT module: EA6621QF", "segway-navimow-x3-10": "Driver board: Chameleon_DRIVER_HP", "gigadevice-gd32f427": "Motor controller: GigaDevice GD32F427ZGT6", "segway-navimow-x3-12": "Motor drives ×3: three transistor banks", "segway-navimow-x3-13": "Sub-GHz radio: 44632A (Si4463-type)", "segway-navimow-x3-14": "Radio antenna: PCA8530-2A", "segway-navimow-x3-15": "Battery: NBCF2213A, 21.6 V, 12,800 mAh, 276.5 Wh", "segway-navimow-x3-16": "Battery cells: 6INR19/66-4 (24 × 18650-size)"}}, {"slug": "roborock-qrevo-curv-2-flow", "name": "Roborock Qrevo Curv 2 Flow", "kind": "Robot vacuum", "count": 13, "brain": "Main chip under shield", "parts": "Beryl Lite main board, shielded processor, DY-07 LiDAR, blower fan", "connectivity": "Wi-Fi", "battery": "14.4 V, 5200 mAh (74.88 Wh)", "price": "From $599.99", "price_value": 599.99, "weight": "14.33 kg (with dock)", "weight_value": 14.33, "sources": {"Price": "https://us.roborock.com/a/shop/products/roborock-qrevo-curv-2-flow", "Weight / battery capacity": "https://us.roborock.com/products/roborock-qrevo-curv-2-flow", "Battery voltage": "https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/"}, "image": "/img/robots/roborock-qrevo-curv-2-flow-card.svg", "image_alt": "Roborock Qrevo Curv 2 Flow line illustration", "group": "home", "identified": {"roborock-qrevo-curv-2-flow-0": "Battery: BRR-42C-5200AD · 14.4 V · 5200 mAh · 74.88 Wh", "roborock-qrevo-curv-2-flow-1": "Battery cells: 4ICR19/66-2 (8 × 18650-size)", "roborock-qrevo-curv-2-flow-2": "Battery maker: Huizhou Desay Battery", "roborock-qrevo-curv-2-flow-3": "LiDAR board: DY-07 · 301010527 · V1.2 · 2025-04-22", "roborock-qrevo-curv-2-flow-4": "Main board: BERYL LITE_MAIN B1 · Seegem", "roborock-qrevo-curv-2-flow-5": "Processor: (under a metal shield)", "roborock-qrevo-curv-2-flow-6": "Wi-Fi module: (chip too small to read)", "roborock-qrevo-curv-2-flow-7": "Wi-Fi antenna: Coral Pro WIFI V0.3", "roborock-qrevo-curv-2-flow-8": "Service port: USB-C on the main board", "roborock-qrevo-curv-2-flow-9": "Suction fan: (label partly legible)", "roborock-qrevo-curv-2-flow-10": "Water pump: PUMP DC12V · CJVP20-AB12A", "roborock-qrevo-curv-2-flow-11": "Key board: Beryl Lite_Key B1 · Seegem", "roborock-qrevo-curv-2-flow-12": "LiDAR link board: BERYL LITE_LDS-B B1 · Seegem"}}], "fields": [["kind", "Type"], ["price", "Price / build cost"], ["brain", "Main computer chip"], ["connectivity", "Connectivity"], ["battery", "Battery / power"], ["weight", "Weight"], ["count", "Parts identified"]]}</script>
+<!-- pair:end -->
+  </section>
   <section aria-labelledby="comparison-heading">
     <h2 id="comparison-heading">Compare the specs</h2>
-    <p class="sub">Maker prices are shown where documented. The SO-101 figure is the estimated cost to build one arm.</p>
+    <p class="sub">Maker prices in USD, checked December 19, 2026. <a href="/ai/inside.md#specification-sources">Specification sources</a>.</p>
     <div class="tablewrap" tabindex="0" role="region" aria-labelledby="comparison-heading">
       <table>
 <!-- comparison:start -->
-<thead><tr><th scope="col">Robot</th><th scope="col">Type</th><th scope="col">Price / build cost</th><th scope="col">Main computer chip</th><th scope="col">Connectivity</th><th scope="col">Battery / power</th><th scope="col">Parts catalogued</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="/inside/unitree-g1/">Unitree G1</a></th><td>Humanoid robot</td><td>—</td><td>Rockchip RK3588S</td><td>Wi-Fi 6, Bluetooth, remote radio</td><td>—</td><td>15</td></tr>
-<tr><th scope="row"><a href="/inside/unitree-go2/">Unitree Go2</a></th><td>Robot dog</td><td>—</td><td>Rockchip RK3588S (matched)</td><td>4G, Wi-Fi 6, Bluetooth, UWB, Ethernet</td><td>—</td><td>17</td></tr>
-<tr><th scope="row"><a href="/inside/unitree-go1/">Unitree Go1</a></th><td>Robot dog</td><td>—</td><td>NVIDIA Tegra X1, Broadcom BCM2711</td><td>4G, Wi-Fi, UWB, GPS</td><td>—</td><td>12</td></tr>
-<tr><th scope="row"><a href="/inside/so-arm101/">SO-ARM101</a></th><td>Robot arm</td><td>≈$146 to build</td><td>— (external computer)</td><td>USB-C / serial bus</td><td>Wall adapter (5 V, 5 A)</td><td>18</td></tr>
-<tr><th scope="row"><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a></th><td>Robot lawn mower</td><td>—</td><td>Allwinner MR527</td><td>4G, Wi-Fi, Bluetooth, sub-GHz radio</td><td>21.6 V, 12,800 mAh (276.5 Wh)</td><td>17</td></tr>
-<tr><th scope="row"><a href="/inside/roborock-qrevo-curv-2-flow/">Roborock Qrevo Curv 2 Flow</a></th><td>Robot vacuum</td><td>—</td><td>—</td><td>Wi-Fi</td><td>14.4 V, 5200 mAh (74.88 Wh)</td><td>13</td></tr>
-</tbody>
+<thead><tr><th scope="col">Robot</th><th scope="col">Type</th><th scope="col" aria-sort="none"><button type="button" data-sort="price">Price / build cost <span aria-hidden="true">&#8597;</span></button></th><th scope="col">Main computer chip</th><th scope="col">Connectivity</th><th scope="col">Battery / power</th><th scope="col" aria-sort="none"><button type="button" data-sort="weight">Weight <span aria-hidden="true">&#8597;</span></button></th><th scope="col" aria-sort="none"><button type="button" data-sort="count">Parts identified <span aria-hidden="true">&#8597;</span></button></th></tr></thead><tbody><tr data-price="13500" data-weight="35" data-count="15"><th scope="row"><a href="/inside/unitree-g1/">Unitree G1</a></th><td>Humanoid robot</td><td>From $13,500</td><td>Rockchip RK3588S</td><td>Wi-Fi 6, Bluetooth, remote radio</td><td>46.8 V nominal, 9,000 mAh (13-cell series)</td><td>≈35 kg</td><td>15</td></tr><tr data-price="1600" data-weight="15" data-count="17"><th scope="row"><a href="/inside/unitree-go2/">Unitree Go2</a></th><td>Robot dog</td><td>From $1,600</td><td>Rockchip RK3588S (matched)</td><td>4G, Wi-Fi 6, Bluetooth, UWB, Ethernet</td><td>29.6 V, 8,000 mAh (236.8 Wh)</td><td>≈15 kg</td><td>17</td></tr><tr data-price="2700" data-weight="12" data-count="12"><th scope="row"><a href="/inside/unitree-go1/">Unitree Go1</a></th><td>Robot dog</td><td>$2,700 (launch; out of stock)</td><td>NVIDIA Tegra X1, Broadcom BCM2711</td><td>4G, Wi-Fi, UWB, GPS</td><td>22.2 V nominal, 6,000 mAh (133.2 Wh)</td><td>12 kg</td><td>12</td></tr><tr data-price="146" data-weight="0.754" data-count="18"><th scope="row"><a href="/inside/so-arm101/">SO-ARM101</a></th><td>Robot arm</td><td>≈$146 to build</td><td>Runs from your computer (USB)</td><td>USB-C / serial bus</td><td>Wall adapter (5 V, 5 A)</td><td>≈0.754 kg (build estimate)</td><td>18</td></tr><tr data-price="1999" data-weight="19.9" data-count="17"><th scope="row"><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a></th><td>Robot lawn mower</td><td>From $1,999 (X315; sold out)</td><td>Allwinner MR527</td><td>4G, Wi-Fi, Bluetooth, sub-GHz radio</td><td>21.6 V, 12,800 mAh (276.5 Wh; X390)</td><td>19.90 kg (X390)</td><td>17</td></tr><tr data-price="599.99" data-weight="14.33" data-count="13"><th scope="row"><a href="/inside/roborock-qrevo-curv-2-flow/">Roborock Qrevo Curv 2 Flow</a></th><td>Robot vacuum</td><td>From $599.99</td><td>Main chip under shield</td><td>Wi-Fi</td><td>14.4 V, 5200 mAh (74.88 Wh)</td><td>14.33 kg (with dock)</td><td>13</td></tr></tbody>
 <!-- comparison:end -->
       </table>
     </div>
     <p class="fine">
 <!-- count-note:start -->
-Counts are teardown table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means the detail is unavailable in the teardown.
+Counts are teardown table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means no reliable figure is available. Prices are US maker listings checked 2026-12-19, before tax and shipping; the arm is a build estimate. Specs and internals may vary by version.
 <!-- count-note:end -->
     </p>
   </section>
   <section aria-labelledby="shared-heading">
-    <h2 id="shared-heading">Same part in several robots</h2>
-    <p class="sub">Follow the chips, modules and boards across different machines. Each entry links to the teardown where we found it, with the original reading or match.</p>
+    <h2 id="shared-heading"><!-- shared-heading:start -->
+8 parts turn up in more than one robot
+<!-- shared-heading:end --></h2>
+    <p class="sub">Follow the chips, modules and boards across different machines. Open the exact part in each teardown to see the original reading or match.</p>
     <div class="shared-grid">
 <!-- shared:start -->
-<article class="shared-part"><h3>Qualcomm MDM9207 modem</h3><ul><li><a href="/inside/segway-navimow-x3/">Segway Navimow X3</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Qualcomm MDM9207 modem</span></li></ul></article>
-<article class="shared-part"><h3>XF_RK_Core_Board_V10 core board (chips ground blank)</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Core board: XF_RK_Core_Board_V10 · 8+64G</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>XF_RK_Core_Board_V10 core board (chips ground blank)</span></li></ul></article>
-<article class="shared-part"><h3>Realtek RTL8852BU Wi-Fi 6</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Wi-Fi module: Realtek RTL8852-series</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Realtek RTL8852BU Wi-Fi 6</span></li></ul></article>
-<article class="shared-part"><h3>YS.PPRF remote radio board</h3><ul><li><a href="/inside/unitree-g1/">Unitree G1</a><span>Remote radio: YS.PPRF</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>YS.PPRF remote radio board</span></li></ul></article>
-<article class="shared-part"><h3>Quectel EG25-G 4G card</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>4G card: Quectel EG25-G · EG25GGB-MINIPCIE</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Quectel EG25-G 4G card</span></li></ul></article>
-<article class="shared-part"><h3>Nanya NM1282KSLAXAL-3B modem memory</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Modem memory: Nanya NM1282KSLAXAL</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Nanya NM1282KSLAXAL-3B modem memory</span></li></ul></article>
-<article class="shared-part"><h3>Qorvo 77031 / 77033 amplifiers</h3><ul><li><a href="/inside/unitree-go1/">Unitree Go1</a><span>Power amplifiers: Qorvo 77031, 77033</span></li><li><a href="/inside/unitree-go2/">Unitree Go2</a><span>Qorvo 77031 / 77033 amplifiers</span></li></ul></article>
+<article class="shared-part"><h3>Qualcomm MDM9207 modem</h3><p class="shared-count">In 3 robots</p><ul><li><a href="/inside/segway-navimow-x3/#component-qualcomm-mdm9207">Segway Navimow X3</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go1/#component-qualcomm-mdm9207">Unitree Go1</a><span>Modem chip: Qualcomm MDM9207</span></li><li><a href="/inside/unitree-go2/#component-qualcomm-mdm9207">Unitree Go2</a><span>Qualcomm MDM9207 modem</span></li></ul></article>
+<article class="shared-part"><h3>XF_RK_Core_Board_V10 core board</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-g1/#component-xf-rk-core-board">Unitree G1</a><span>Core board: XF_RK_Core_Board_V10 · 8+64G</span></li><li><a href="/inside/unitree-go2/#component-xf-rk-core-board">Unitree Go2</a><span>XF_RK_Core_Board_V10 core board (chips ground blank)</span></li></ul></article>
+<article class="shared-part"><h3>Rockchip RK3588S</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-g1/#component-rockchip-rk3588s">Unitree G1</a><span>Processor: Rockchip RK3588S</span></li><li><a href="/inside/unitree-go2/#component-rockchip-rk3588s">Unitree Go2</a><span>Rockchip RK3588S (matched from the identical G1 board)</span></li></ul></article>
+<article class="shared-part"><h3>Realtek RTL8852BU Wi-Fi 6</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-g1/#component-realtek-rtl8852bu">Unitree G1</a><span>Wi-Fi module: Realtek RTL8852-series</span></li><li><a href="/inside/unitree-go2/#component-realtek-rtl8852bu">Unitree Go2</a><span>Realtek RTL8852BU Wi-Fi 6</span></li></ul></article>
+<article class="shared-part"><h3>YS.PPRF remote radio board</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-g1/#component-unitree-ys-pprf">Unitree G1</a><span>Remote radio: YS.PPRF</span></li><li><a href="/inside/unitree-go2/#component-unitree-ys-pprf">Unitree Go2</a><span>YS.PPRF remote radio board</span></li></ul></article>
+<article class="shared-part"><h3>Quectel EG25-G 4G card</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-go1/#component-quectel-eg25-g">Unitree Go1</a><span>4G card: Quectel EG25-G · EG25GGB-MINIPCIE</span></li><li><a href="/inside/unitree-go2/#component-quectel-eg25-g">Unitree Go2</a><span>Quectel EG25-G 4G card</span></li></ul></article>
+<article class="shared-part"><h3>Nanya NM1282KSLAXAL-3B modem memory</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-go1/#component-nanya-nm1282kslaxal">Unitree Go1</a><span>Modem memory: Nanya NM1282KSLAXAL</span></li><li><a href="/inside/unitree-go2/#component-nanya-nm1282kslaxal">Unitree Go2</a><span>Nanya NM1282KSLAXAL-3B modem memory</span></li></ul></article>
+<article class="shared-part"><h3>Qorvo 77031 / 77033 amplifiers</h3><p class="shared-count">In 2 robots</p><ul><li><a href="/inside/unitree-go1/#component-qorvo-77031-77033">Unitree Go1</a><span>Power amplifiers: Qorvo 77031, 77033</span></li><li><a href="/inside/unitree-go2/#component-qorvo-77031-77033">Unitree Go2</a><span>Qorvo 77031 / 77033 amplifiers</span></li></ul></article>
 <!-- shared:end -->
     </div>
   </section>
 <!-- qa:start -->
-<section id="questions" class="qa"><div class="wrap"><h2>Questions</h2><details open><summary>Which robots use the same chips?</summary><p>The Unitree G1 and Go2 share the Rockchip RK3588S core board (read directly on the G1 and matched on the Go2). The Unitree Go1, Go2 and Segway Navimow X3 use the Qualcomm MDM9207 modem. The Go1 and Go2 also share the Quectel EG25-G 4G card.</p></details><details open><summary>How much does the SO-ARM101 cost to build?</summary><p>The documented estimate is about $146 for one follower arm, including six servos, a driver board, a power supply, cables and 3D printing.</p></details><details open><summary>Are these teardowns free?</summary><p>Yes. All robot teardowns and the comparison are free to explore in a browser, with no account or download.</p></details><p class="qanote">Plain-text version for AI tools: <a href="/ai/inside.md">/ai/inside.md</a> &middot; <a href="/ai/llms.txt">all references</a></p></div></section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which robots use the same chips?","acceptedAnswer":{"@type":"Answer","text":"The Unitree G1 and Go2 share the Rockchip RK3588S core board (read directly on the G1 and matched on the Go2). The Unitree Go1, Go2 and Segway Navimow X3 use the Qualcomm MDM9207 modem. The Go1 and Go2 also share the Quectel EG25-G 4G card."}},{"@type":"Question","name":"How much does the SO-ARM101 cost to build?","acceptedAnswer":{"@type":"Answer","text":"The documented estimate is about $146 for one follower arm, including six servos, a driver board, a power supply, cables and 3D printing."}},{"@type":"Question","name":"Are these teardowns free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All robot teardowns and the comparison are free to explore in a browser, with no account or download."}}]}</script><!-- qa:end -->
+<section id="questions" class="qa"><div class="wrap"><h2>Questions</h2><details open><summary>How much does the Unitree G1 cost?</summary><p>Unitree lists the G1 from $13,500 before tax and shipping, checked 2026-12-19. Inside the test unit we identified the Rockchip RK3588S, two sizes of joint driver, the 711-EXT-IMU and a Realtek wireless module.</p></details><details open><summary>What chip is inside the Unitree G1 and Go2?</summary><p>Both use the Rockchip RK3588S. We read it directly on the G1 and matched it on the Go2 using the identical core board, whose chip markings were ground blank.</p></details><details open><summary>Which robots share the same parts?</summary><p>8 identified parts appear in more than one robot. The Qualcomm MDM9207 modem appears in the Go1, Go2 and Segway Navimow X3. The Go1 and Go2 share the Quectel EG25-G 4G card, and the G1 and Go2 share the same core board.</p></details><p class="qanote">Plain-text version for AI tools: <a href="/ai/inside.md">/ai/inside.md</a> &middot; <a href="/ai/llms.txt">all references</a></p></div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does the Unitree G1 cost?","acceptedAnswer":{"@type":"Answer","text":"Unitree lists the G1 from $13,500 before tax and shipping, checked 2026-12-19. Inside the test unit we identified the Rockchip RK3588S, two sizes of joint driver, the 711-EXT-IMU and a Realtek wireless module."}},{"@type":"Question","name":"What chip is inside the Unitree G1 and Go2?","acceptedAnswer":{"@type":"Answer","text":"Both use the Rockchip RK3588S. We read it directly on the G1 and matched it on the Go2 using the identical core board, whose chip markings were ground blank."}},{"@type":"Question","name":"Which robots share the same parts?","acceptedAnswer":{"@type":"Answer","text":"8 identified parts appear in more than one robot. The Qualcomm MDM9207 modem appears in the Go1, Go2 and Segway Navimow X3. The Go1 and Go2 share the Quectel EG25-G 4G card, and the G1 and Go2 share the same core board."}}]}</script><!-- qa:end -->
 </main>
 <footer><span>© 2026 Adem · Free robot teardowns</span><a href="mailto:hello@ademvnion.com">hello@ademvnion.com</a></footer>
 <script>
@@ -419,6 +473,66 @@ Counts are teardown table entries for commercial robots and model parts shown fo
   const buttons = filters.querySelectorAll('button');
   const cards = document.querySelectorAll('.robot-card');
   filters.hidden = false;
+  const tbody = document.querySelector('.tablewrap tbody');
+  const sortButtons = document.querySelectorAll('[data-sort]');
+  sortButtons.forEach(button => button.addEventListener('click', () => {
+    const th = button.closest('th'), key = button.dataset.sort;
+    const asc = th.getAttribute('aria-sort') !== 'ascending';
+    sortButtons.forEach(el => {el.closest('th').setAttribute('aria-sort','none');el.querySelector('span').textContent='\u2195';});
+    th.setAttribute('aria-sort',asc?'ascending':'descending');
+    button.querySelector('span').textContent=asc?'\u2191':'\u2193';
+    const rows = Array.from(tbody.rows);
+    rows.sort((a,b) => {
+      const x=a.dataset[key],y=b.dataset[key];
+      if(x==='')return y===''?0:1;
+      if(y==='')return -1;
+      return (Number(x)-Number(y))*(asc?1:-1);
+    });
+    tbody.append(...rows);
+  }));
+  const data = JSON.parse(document.getElementById('compare-data').textContent);
+  const a = document.getElementById('robot-a'), b = document.getElementById('robot-b');
+  const result = document.getElementById('pair-results');
+  a.disabled = b.disabled = false;
+  function element(tag, text, cls) {
+    const el=document.createElement(tag);
+    if(text!==undefined)el.textContent=text;
+    if(cls)el.className=cls;
+    return el;
+  }
+  function list(title, parts) {
+    const box=element('div'), ul=element('ul',undefined,'part-chips');
+    box.append(element('h3',title),ul);
+    (parts.length?parts:['None identified']).forEach(part=>ul.append(element('li',part)));
+    return box;
+  }
+  function render() {
+    const left=data.robots.find(r=>r.slug===a.value), right=data.robots.find(r=>r.slug===b.value);
+    const shared=[], onlyA=[], onlyB=[];
+    Object.entries(left.identified).forEach(([key,value])=>(Object.hasOwn(right.identified,key)?shared:onlyA).push(value));
+    Object.entries(right.identified).forEach(([key,value])=>{if(!Object.hasOwn(left.identified,key))onlyB.push(value)});
+    const specs=data.fields.map(([key,label])=>{
+      const row=element('div',undefined,'pair-row');
+      row.append(element('h3',label),element('p',left[key]),element('p',right[key]));
+      return row;
+    });
+    const common=element('div',undefined,'pair-shared'), only=element('div',undefined,'pair-only');
+    common.append(list('Parts they share',shared));
+    only.append(list('Only in '+left.name,onlyA),list('Only in '+right.name,onlyB));
+    result.replaceChildren(...specs,common,only);
+  }
+  function loadHash() {
+    const match=location.hash.match(/^#compare=([^,]+),([^,]+)$/);
+    if(match && data.robots.some(r=>r.slug===match[1]) && data.robots.some(r=>r.slug===match[2])) {
+      a.value=match[1];b.value=match[2];render();
+      document.getElementById('compare').scrollIntoView({behavior:'instant'});
+    }
+  }
+  [a,b].forEach(select=>select.addEventListener('change',()=>{
+    render();history.replaceState(null,'','#compare='+a.value+','+b.value);
+  }));
+  window.addEventListener('hashchange',loadHash);
+  loadHash();
   buttons.forEach(button => button.addEventListener('click', () => {
     buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     cards.forEach(card => {

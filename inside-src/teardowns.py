@@ -27,6 +27,7 @@ GO2_KEYS = {
         'qualcomm-mdm9207': 'Qualcomm MDM9207 modem',
         'nanya-nm1282kslaxal': 'Nanya NM1282KSLAXAL-3B modem memory',
         'qorvo-77031-77033': 'Qorvo 77031 / 77033 amplifiers',
+        'rockchip-rk3588s': 'Rockchip RK3588S (matched from the identical G1 board)',
         'xf-rk-core-board': 'XF_RK_Core_Board_V10 core board (chips ground blank)',
         'realtek-rtl8852bu': 'Realtek RTL8852BU Wi-Fi 6',
         'unitree-ys-pprf': 'YS.PPRF remote radio board',
