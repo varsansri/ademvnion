@@ -267,7 +267,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     </div>
     <div>
       <div class="stats"><div class="stat"><b>5,200 mAh</b><span>14.4 V battery, 8 cylindrical cells, by Desay</span></div><div class="stat"><b>LiDAR</b><span>its own board, dated April 2025, every signal labelled</span></div><div class="stat"><b>Beryl Lite</b><span>the U-shaped main board, made by Seegem</span></div><div class="stat"><b>1 shield</b><span>over the processor, so the brain is not visible</span></div></div>
-      <div class="legend"><span><i style="--c:var(--read)"></i>Read</span><span><i style="--c:var(--inferred)"></i>Inferred</span><span><i style="--c:var(--unseen)"></i>Not visible</span></div>
+      <div class="legend"><span><i class="st h" aria-hidden="true"></i>Read</span><span><i class="st i" aria-hidden="true"></i>Inferred</span><span><i class="st n" aria-hidden="true"></i>Not visible</span></div>
     </div>
   </section>
 
@@ -306,39 +306,39 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <p class="sub"><b>Read</b>: the name is printed on the part and legible. <b>Inferred</b>: our best reading, explained. <b>Not visible</b>: under a shield or too small to read.</p>
   <div class="parts">
   <article class="part" id="p-battery">
-    <h3>Battery: BRR-42C-5200AD <span class="conf h">Read</span></h3>
+    <h3>Battery: BRR-42C-5200AD <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A Roborock lithium-ion pack, model <b>BRR-42C-5200AD</b>: <b>14.4 V</b> rated, <b>5,200 mAh</b> typical (4,900 mAh rated), <b>74.88 Wh</b>, 70.56 Wh nominal, charged to at most 16.8 V. Made by <b>Huizhou Desay Battery</b>.</p><p>Its cell code, <b>4ICR19/66-2</b>, means eight cylindrical 18650-size cells: four in series, two in parallel. The 5,200 mAh matches the capacity Roborock advertises for this model.</p>
   </article>
   <article class="part" id="p-lidar">
-    <h3>LiDAR: board DY-07, dated 2025-04-22 <span class="conf h">Read</span></h3>
+    <h3>LiDAR: board DY-07, dated 2025-04-22 <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>The laser distance sensor on top sits on a round board marked <b>DY-07</b>, part code <b>301010527</b>, version <b>V1.2</b>, dated <b>2025-04-22</b>. Its test pads are labelled by signal: <b>VCC_LD</b> (laser diode power), <b>DET_PWR</b> (detector power), <b>ANGLE</b> (angle sensor), <b>MOT+ / MOT−</b> and <b>PWM_CTL</b> (the spin motor and its speed), <b>TXD / RXD</b> (the serial link to the main board) and <b>BOOT</b>.</p><p><b>What that tells you.</b> A laser, a light detector, a motor that spins them and a sensor that knows the angle: the robot measures the distance at every angle, many times a second, and builds the map from that.</p>
   </article>
   <article class="part" id="p-main">
-    <h3>Main board: &quot;BERYL LITE_MAIN B1&quot; <span class="conf h">Read</span></h3>
+    <h3>Main board: &quot;BERYL LITE_MAIN B1&quot; <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A U-shaped board about 22 cm across, silkscreened <b>BERYL LITE_MAIN B1</b> and made by <b>Seegem</b>. "Beryl Lite" looks like Roborock's internal name for the platform. One arm carries the computer, the other the power circuits for the wheels, brushes, fan and pump.</p><p>A USB-C socket on the board is not reachable from outside the robot, so it is most likely for factory programming and service.</p>
   </article>
   <article class="part" id="p-soc">
-    <h3>Processor: under a metal shield <span class="conf n">Not visible</span></h3>
+    <h3>Processor: under a metal shield <span class="conf n"><i class="st n" aria-hidden="true"></i>Not visible</span></h3>
     <p>The processor and its memory sit under a soldered metal can. The lab photographed the can, not what is under it, so the chip is not named here. A memory chip outside the can and a microcontroller on the underside are visible, but their markings are too small to read in the photos.</p>
   </article>
   <article class="part" id="p-wifi">
-    <h3>Wi-Fi: soldered module <span class="conf n">Not visible</span></h3>
+    <h3>Wi-Fi: soldered module <span class="conf n"><i class="st n" aria-hidden="true"></i>Not visible</span></h3>
     <p>A small square module next to the USB-C socket carries the Wi-Fi radio, with a cable to a separate printed antenna. The antenna is marked <b>Coral Pro WIFI V0.3</b>, a name that points to another Roborock project, reused here. The chip on the module is too small to read in the photos.</p>
   </article>
   <article class="part" id="p-fan">
-    <h3>Suction fan <span class="conf i">Inferred</span></h3>
+    <h3>Suction fan <span class="conf i"><i class="st i" aria-hidden="true"></i>Inferred</span></h3>
     <p>A blower module: a round motor at one end driving an impeller in a spiral housing. Its label is only partly legible, so we do not give a part number.</p>
   </article>
   <article class="part" id="p-pump">
-    <h3>Water pump: DC12V, CJVP20-AB12A <span class="conf h">Read</span></h3>
+    <h3>Water pump: DC12V, CJVP20-AB12A <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A small black motor on a white pump body, labelled <b>PUMP</b>, <b>DC12V</b>, <b>CJVP20-AB12A</b>. It is a 12 V pump; on a robot that washes its roller mop with fresh water as it cleans, it most likely feeds that water to the mop. The job is our reading, the label is not.</p>
   </article>
   <article class="part" id="p-key">
-    <h3>Key board: &quot;Beryl Lite_Key B1&quot; <span class="conf h">Read</span></h3>
+    <h3>Key board: &quot;Beryl Lite_Key B1&quot; <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>The two buttons on top sit on their own small board, silkscreened <b>Beryl Lite_Key B1</b> and made by <b>Seegem</b>, like the main board. It is the same "Beryl Lite" family name.</p>
   </article>
   <article class="part" id="p-ldsb">
-    <h3>LiDAR link board: &quot;BERYL LITE_LDS-B B1&quot; <span class="conf h">Read</span></h3>
+    <h3>LiDAR link board: &quot;BERYL LITE_LDS-B B1&quot; <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A strip board about 6 cm long, silkscreened <b>BERYL LITE_LDS-B B1</b> (LDS is the usual name for a laser distance sensor), with a four-wire cable: black, yellow, blue and white. It sits between the LiDAR and the main board.</p>
   </article>
   </div>
@@ -349,7 +349,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <h2>All parts in one table</h2>
   <div class="tablewrap"><table>
     <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
-    <tbody><tr><td>Battery</td><td>BRR-42C-5200AD · 14.4 V · 5,200 mAh · 74.88 Wh</td><td>Power</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Battery cells</td><td>4ICR19/66-2 (8 × 18650-size)</td><td>Inside the pack</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Battery maker</td><td>Huizhou Desay Battery</td><td>Pack supplier</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>LiDAR board</td><td>DY-07 · 301010527 · V1.2 · 2025-04-22</td><td>Laser distance sensor</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Main board</td><td>BERYL LITE_MAIN B1 · Seegem</td><td>Connects everything</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Processor</td><td>(under a metal shield)</td><td>Navigation, app</td><td><i class="dot" style="--c:var(--unseen)"></i>Not visible</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>App connection</td><td><i class="dot" style="--c:var(--unseen)"></i>Not visible</td></tr><tr><td>Wi-Fi antenna</td><td>Coral Pro WIFI V0.3</td><td>Wi-Fi</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Service port</td><td>USB-C on the main board</td><td>Factory programming</td><td><i class="dot" style="--c:var(--inferred)"></i>Inferred</td></tr><tr><td>Suction fan</td><td>(label partly legible)</td><td>Suction</td><td><i class="dot" style="--c:var(--inferred)"></i>Inferred</td></tr><tr><td>Water pump</td><td>PUMP DC12V · CJVP20-AB12A</td><td>Water for the mop (our reading)</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Key board</td><td>Beryl Lite_Key B1 · Seegem</td><td>The two top buttons</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>LiDAR link board</td><td>BERYL LITE_LDS-B B1 · Seegem</td><td>Joins the LiDAR to the main board</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr></tbody>
+    <tbody><tr><td>Battery</td><td>BRR-42C-5200AD · 14.4 V · 5,200 mAh · 74.88 Wh</td><td>Power</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Battery cells</td><td>4ICR19/66-2 (8 × 18650-size)</td><td>Inside the pack</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Battery maker</td><td>Huizhou Desay Battery</td><td>Pack supplier</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>LiDAR board</td><td>DY-07 · 301010527 · V1.2 · 2025-04-22</td><td>Laser distance sensor</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Main board</td><td>BERYL LITE_MAIN B1 · Seegem</td><td>Connects everything</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Processor</td><td>(under a metal shield)</td><td>Navigation, app</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>App connection</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Wi-Fi antenna</td><td>Coral Pro WIFI V0.3</td><td>Wi-Fi</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Service port</td><td>USB-C on the main board</td><td>Factory programming</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><td>Suction fan</td><td>(label partly legible)</td><td>Suction</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><td>Water pump</td><td>PUMP DC12V · CJVP20-AB12A</td><td>Water for the mop (our reading)</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Key board</td><td>Beryl Lite_Key B1 · Seegem</td><td>The two top buttons</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>LiDAR link board</td><td>BERYL LITE_LDS-B B1 · Seegem</td><td>Joins the LiDAR to the main board</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr></tbody>
   </table></div>
 
   <h2>Replacing parts</h2>
@@ -361,7 +361,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   </section>
 
   <h2>More robots, taken apart</h2>
-  <div class="more"><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
+  <div class="more"><a href="/inside/unitree-r1/"><span>Humanoid robot</span><b>Unitree R1</b><small>Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.</small></a><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
 
   <p class="fine" style="margin-top:40px">Based on laboratory teardown photographs of a test unit, 2025. The photos are not reproduced here; sizes are approximate. Production units may differ. Not affiliated with Roborock. Spotted a mistake? Tell us and we will fix it.</p>
   <p class="fine">Plain-text version for AI tools: <a href="/ai/roborock-qrevo-curv-2-flow.md">/ai/roborock-qrevo-curv-2-flow.md</a> &middot; <a href="/ai/llms.txt">all references</a></p>

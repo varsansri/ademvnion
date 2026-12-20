@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#0d0f14"/>
+  <g fill="#0d0f14" stroke="#c7cbd0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="319" cy="365" rx="103" ry="10" fill="none" stroke-opacity=".25"/>
+    <!-- Far arm and leg, viewed from slightly above and to the right. -->
+    <path d="M330 109 Q351 99 365 115 L377 159 365 179 351 173 338 132Z"/>
+    <circle cx="369" cy="171" r="11"/>
+    <path d="M370 180 L386 190 395 222 387 234 374 230 361 190Z"/>
+    <path d="M386 232 L394 237 397 249 388 255 378 248 377 233Z"/>
+    <path d="M316 202 L350 209 354 236 347 269 330 282 315 271 318 240Z"/>
+    <circle cx="331" cy="278" r="14"/>
+    <path d="M320 287 L345 285 348 307 338 339 321 342 316 322Z"/>
+    <path d="M321 337 L338 337 350 350 350 357 313 357 306 350Z"/>
+    <!-- Waist, front torso with shell panels and external joint housings. -->
+    <path d="M287 183 L329 181 341 199 336 217 307 224 279 211 278 194Z"/>
+    <path d="M295 188 L318 188 326 200 321 209 298 210 286 201Z"/>
+    <path d="M277 100 Q299 91 322 96 L345 106 351 128 340 160 327 185 294 189 278 171 262 136 263 117Z"/>
+    <path d="M277 100 L292 115 322 115 345 106 M292 115 L283 145 297 177 321 177 337 145 322 115"/>
+    <path d="M267 134 L283 145 M337 145 L345 135 M298 178 L295 188 M321 177 L327 185"/>
+    <path d="M300 125 L318 125 M298 130 L320 130 M300 135 L318 135" stroke-opacity=".5"/>
+    <path d="M297 88 L318 88 323 101 291 101Z"/>
+    <!-- Distinctive rounded helmet with a broad dark face and two camera apertures. -->
+    <path d="M282 42 Q297 28 320 33 Q339 37 345 55 L344 73 Q341 89 322 93 L300 93 Q281 87 277 72 L277 57Z"/>
+    <path d="M282 52 Q297 43 318 45 L334 51 336 71 Q331 82 318 83 L295 81 281 72Z" fill="#22262d"/>
+    <circle cx="297" cy="62" r="3.5"/><circle cx="320" cy="62" r="3.5"/>
+    <path d="M339 54 L344 55 M339 75 L343 73 M296 84 L319 86" stroke-opacity=".65"/>
+    <!-- Near leg and arm. -->
+    <path d="M280 211 L306 222 307 241 294 272 270 277 264 261 270 229Z"/>
+    <path d="M277 226 L286 232 277 256 M296 232 L292 244"/>
+    <circle cx="277" cy="277" r="15"/><circle cx="277" cy="277" r="7"/>
+    <path d="M265 288 L285 288 290 306 280 338 259 342 254 324Z"/>
+    <path d="M265 297 L273 302 266 328 M284 302 L280 314"/>
+    <path d="M260 337 L279 337 293 354 292 363 247 363 239 356 246 345Z"/>
+    <path d="M239 356 L276 356 293 354 M260 337 L257 349"/>
+    <circle cx="261" cy="119" r="17"/><circle cx="261" cy="119" r="9"/>
+    <path d="M248 129 L267 135 259 164 246 180 232 171 235 151Z"/>
+    <path d="M248 140 L243 159 M264 143 L257 162"/>
+    <circle cx="239" cy="179" r="12"/><circle cx="239" cy="179" r="5"/>
+    <path d="M228 186 L248 187 253 219 245 233 226 230 220 216Z"/>
+    <path d="M228 195 L225 213 232 220 M247 204 L247 219"/>
+    <path d="M229 231 L245 233 249 245 241 255 226 252 221 242Z"/>
+    <path d="M226 242 L241 244 M241 244 L245 250"/>
+  </g>
+</svg>

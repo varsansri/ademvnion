@@ -2,7 +2,7 @@
 
 > Adem builds Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: Adem Forge for designing robots against real physics, Adem Circuit, an Arduino simulator with a guide for each common part, and interactive teardowns of real robots.
 
-Updated 2026-12-19. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
+Updated 2026-12-20. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
 
 ## Pages
 
@@ -10,6 +10,7 @@ Updated 2026-12-19. Each reference below is a plain-text twin of a canonical HTM
 - [Adem Circuit — free online Arduino simulator](https://ademvnion.com/arduino-simulator/) — reference: https://ademvnion.com/ai/arduino-simulator.md
 - [Inside the SO-101 robot arm (SO-ARM101) — every part of an open-source robot arm](https://ademvnion.com/inside/so-arm101/) — reference: https://ademvnion.com/ai/so-arm101.md
 - [What's inside the Unitree Go2 — every chip, rebuilt in 3D](https://ademvnion.com/inside/unitree-go2/) — reference: https://ademvnion.com/ai/unitree-go2.md
+- [What's inside the Unitree R1 humanoid robot](https://ademvnion.com/inside/unitree-r1/) — reference: https://ademvnion.com/ai/unitree-r1.md
 - [What's inside the Segway Navimow X3 robot mower](https://ademvnion.com/inside/segway-navimow-x3/) — reference: https://ademvnion.com/ai/segway-navimow-x3.md
 - [What's inside the Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) — reference: https://ademvnion.com/ai/roborock-qrevo-curv-2-flow.md
 - [What's inside the Unitree G1 humanoid](https://ademvnion.com/inside/unitree-g1/) — reference: https://ademvnion.com/ai/unitree-g1.md

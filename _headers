@@ -22,6 +22,11 @@
   Link: <https://ademvnion.com/inside/unitree-go2/>; rel="canonical"
   Cache-Control: public, max-age=3600
 
+/ai/unitree-r1.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://ademvnion.com/inside/unitree-r1/>; rel="canonical"
+  Cache-Control: public, max-age=3600
+
 /ai/segway-navimow-x3.md
   Content-Type: text/markdown; charset=utf-8
   Link: <https://ademvnion.com/inside/segway-navimow-x3/>; rel="canonical"

@@ -19,7 +19,7 @@ from collection import (COMPARISON, COUNT_NOTE, UNKNOWN, CHECKED, ILLUSTRATED,
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 SITE = 'https://ademvnion.com'
-UPDATED = '2026-12-19'
+UPDATED = '2026-12-20'
 CSS = io.open(os.path.join(HERE, 'teardown.css'), encoding='utf-8').read()
 
 STATUS = {
@@ -47,6 +47,7 @@ STATIC_CARDS = [
      'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
 CARD_BLURB = {
+    'unitree-r1': 'Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.',
     'segway-navimow-x3': 'Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.',
     'roborock-qrevo-curv-2-flow': 'The 5,200 mAh battery, the LiDAR board and every signal on it, and the "Beryl Lite" main board.',
     'unitree-g1': 'The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.',
@@ -63,7 +64,7 @@ def price_fact(slug):
     row = ROWS[slug]
     sources = row.get('sources', {})
     source = next(iter(sources.values()), '')
-    link = f' · <a href="{e(source)}">Source</a>, checked {CHECKED}' if source and slug != 'so-arm101' else ''
+    link = f' · <a href="{e(source)}">Source</a>, checked {row.get("checked", CHECKED)}' if source and slug != 'so-arm101' else ''
     return f'<p class="price-fact"><b>Price</b> · {e(row["price"])}{link}</p>'
 
 
@@ -164,7 +165,7 @@ def page(t):
         if row[3] not in used:
             used.append(row[3])
     used = [s for s in 'hmxin' if s in used]
-    legend = ''.join(f'<span><i style="--c:{STATUS[s][1]}"></i>{STATUS[s][0]}</span>' for s in used)
+    legend = ''.join(f'<span><i class="st {s}" aria-hidden="true"></i>{STATUS[s][0]}</span>' for s in used)
     stats = ''.join(f'<div class="stat"><b>{e(b)}</b><span>{e(sp)}</span></div>' for b, sp in t['stats'])
     short = ''.join(f'<div><span>{e(a)}</span><b>{e(b)}</b><small>{e(c)}</small></div>' for a, b, c in t['short'])
 
@@ -196,7 +197,7 @@ def page(t):
         if p.get('bullets'):
             body += '<ul>' + ''.join(f'<li>{b}</li>' for b in p['bullets']) + '</ul>'
         out.append(f'  <article class="part" id="p-{p["id"]}">\n'
-                   f'    <h3>{e(p["title"])} <span class="conf {p["status"]}">{STATUS[p["status"]][0]}</span></h3>\n'
+                   f'    <h3>{e(p["title"])} <span class="conf {p["status"]}"><i class="st {p["status"]}" aria-hidden="true"></i>{STATUS[p["status"]][0]}</span></h3>\n'
                    f'    {body}\n  </article>\n')
     out.append('  </div>\n\n')
 
@@ -206,7 +207,7 @@ def page(t):
 
     rows = ''.join(
         f'<tr{f" id={part_anchor(key)}" if key else ""}><td>{e(part)}</td><td>{e(printed)}</td><td>{e(role)}</td>'
-        f'<td><i class="dot" style="--c:{STATUS[st][1]}"></i>{STATUS[st][0]}</td></tr>'
+        f'<td><i class="st {st}" aria-hidden="true"></i>{STATUS[st][0]}</td></tr>'
         for part, printed, role, st, key in t['table'])
     out.append('  <h2>All parts in one table</h2>\n  <div class="tablewrap"><table>\n'
                '    <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>\n'
@@ -399,7 +400,7 @@ for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', '2026-12-19', 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
+         ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
          ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402

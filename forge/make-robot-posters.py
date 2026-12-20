@@ -34,7 +34,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in ("segway-navimow-x3", "roborock-qrevo-curv-2-flow"):
+        for slug in ("segway-navimow-x3", "roborock-qrevo-curv-2-flow", "unitree-r1"):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"

@@ -17,6 +17,8 @@ HAND_BUILT = [
 ]
 
 SPECS = {
+    'unitree-r1': dict(brain='Rockchip RK3588S2 + RDK X5', connectivity='Wi-Fi 6, Bluetooth 5.2, remote radio',
+                       parts='Separate head computer, Realtek RTL8852BU, optional EDU Orin'),
     'unitree-g1': dict(brain='Rockchip RK3588S', connectivity='Wi-Fi 6, Bluetooth, remote radio',
                        parts='711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module'),
     'unitree-go1': dict(brain='NVIDIA Tegra X1, Broadcom BCM2711', connectivity='4G, Wi-Fi, UWB, GPS',
@@ -31,6 +33,9 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'unitree-r1': dict(price='From $4,900 (Air)', price_value=4900, weight='≈27 kg (Air); ≈29 kg (R1/EDU)', weight_value=27,
+                       battery='Quick-release lithium battery; ≈1 h', checked='2026-12-20',
+                       sources={'Price / weight / runtime / specs': 'https://www.unitree.com/R1/'}),
     'unitree-g1': dict(price='From $13,500', price_value=13500, weight='≈35 kg', weight_value=35,
                        battery='46.8 V nominal, 9,000 mAh (13-cell series)',
                        sources={'Price / weight / battery capacity': 'https://www.unitree.com/g1/',
@@ -60,7 +65,7 @@ MAKER = {
                       sources={'Build estimate / weight / power': 'https://ademvnion.com/inside/so-arm101/'}),
 }
 
-ILLUSTRATED = {'segway-navimow-x3', 'roborock-qrevo-curv-2-flow'}
+ILLUSTRATED = {'segway-navimow-x3', 'roborock-qrevo-curv-2-flow', 'unitree-r1'}
 
 TYPE_GROUPS = {'Humanoid robot': 'humanoid', 'Robot dog': 'dog', 'Robot arm': 'arm',
                'Robot vacuum': 'home', 'Robot lawn mower': 'home'}
@@ -71,7 +76,7 @@ COMPARISON = [('name', 'Robot'), ('kind', 'Type'), ('price', 'Price / build cost
 
 COUNT_NOTE = ('Counts are teardown table entries for commercial robots and model parts shown for the arm. '
               'Entries can include groups of parts and components whose markings are unreadable. '
-              'A dash means no reliable figure is available. Prices are US maker listings checked 2026-12-19, before tax and shipping; the arm is a build estimate. Specs and internals may vary by version.')
+              'A dash means no reliable figure is available. Prices are US maker listings checked 2026-12-19–20, before tax and shipping; the arm is a build estimate. Specs and internals may vary by version.')
 
 
 def robots():
@@ -105,7 +110,7 @@ def comparison_markdown():
     lines += ['', COUNT_NOTE, '', '### Specification sources', '']
     for row in robots():
         sources = '; '.join(f'[{label}]({url})' for label, url in row.get('sources', {}).items())
-        lines.append(f"- {row['name']} ({CHECKED}): {sources}.")
+        lines.append(f"- {row['name']} ({row.get('checked', CHECKED)}): {sources}.")
     lines += ['', '## Key parts by robot', '']
     lines += [f"- {row['name']}: {row['parts']}." for row in robots()]
     lines += ['', '## Same part in several robots', '']

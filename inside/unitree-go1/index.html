@@ -267,7 +267,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     </div>
     <div>
       <div class="stats"><div class="stat"><b>Jetson</b><span>NVIDIA TM660M-A2 (Tegra X1) modules with fans</span></div><div class="stat"><b>CM4</b><span>a Raspberry Pi Compute Module 4 Lite on board</span></div><div class="stat"><b>EG25-G</b><span>the same 4G card, chip for chip, as the Go2</span></div><div class="stat"><b>MDRV_TINY</b><span>a driver board on the back of every leg motor</span></div></div>
-      <div class="legend"><span><i style="--c:var(--read)"></i>Read</span><span><i style="--c:var(--unseen)"></i>Not visible</span></div>
+      <div class="legend"><span><i class="st h" aria-hidden="true"></i>Read</span><span><i class="st n" aria-hidden="true"></i>Not visible</span></div>
     </div>
   </section>
 
@@ -302,31 +302,31 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <p class="sub"><b>Read</b>: the name is printed on the part and legible. <b>Not visible</b>: under a shield or too small to read.</p>
   <div class="parts">
   <article class="part" id="p-jetson">
-    <h3>Vision computers: NVIDIA Jetson modules <span class="conf h">Read</span></h3>
+    <h3>Vision computers: NVIDIA Jetson modules <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>Compute modules on SO-DIMM edge connectors, each under a heatsink and fan, carry a chip marked <b>NVIDIA TM660M-A2</b>: the Tegra X1 used on the Jetson Nano, four Arm Cortex-A57 cores and a 128-core NVIDIA GPU. More than one module is photographed.</p><p><b>Why several.</b> The Go1 splits its camera processing across these modules instead of doing it on one chip; the Go2 later did all of it on a single RK3588S.</p>
   </article>
   <article class="part" id="p-pi">
-    <h3>Network computer: Raspberry Pi Compute Module 4 <span class="conf h">Read</span></h3>
+    <h3>Network computer: Raspberry Pi Compute Module 4 <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A green <b>Raspberry Pi Compute Module 4</b>, marked <b>RPI-CM4Lite-R1.3</b>, with a Broadcom <b>BCM2711</b> (printed 2711ZPKFSB06C0T). "Lite" means no built-in storage chip, so it boots from elsewhere on the carrier board.</p><p>It sits on its own carrier board next to the 4G card and a coin-cell battery for the clock.</p>
   </article>
   <article class="part" id="p-4g">
-    <h3>4G: Quectel EG25-G mini PCIe card <span class="conf h">Read</span></h3>
+    <h3>4G: Quectel EG25-G mini PCIe card <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>A standard mini PCIe card, labelled <b>EG25GGB-MINIPCIE</b>, with sockets marked MAIN, GNSS and DIV. With the lid off: a <b>Qualcomm MDM9207</b> modem, <b>Nanya NM1282KSLAXAL</b> memory and <b>Qorvo 77031 and 77033</b> amplifiers.</p><p>That is the same card, chip for chip, that Unitree put in the Go2 three years later. A GPS antenna and an LTE antenna are fitted.</p>
   </article>
   <article class="part" id="p-cams">
-    <h3>Stereo fisheye cameras <span class="conf h">Read</span></h3>
+    <h3>Stereo fisheye cameras <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>Camera boards with <b>two wide-angle lenses side by side</b> are fitted in the head and the body. Two lenses a known distance apart give depth, the same way two eyes do, which is how the Go1 sees steps and obstacles.</p>
   </article>
   <article class="part" id="p-motor">
-    <h3>Leg motor driver: &quot;MDRV_TINY V0.6&quot; <span class="conf h">Read</span></h3>
+    <h3>Leg motor driver: &quot;MDRV_TINY V0.6&quot; <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>The leg motor was opened: copper stator windings, and on its back a round driver board marked <b>MDRV_TINY V0.6</b>. It has <b>six power transistors</b> (two per motor phase), <b>three 1.5 mΩ current-sense resistors</b> (marked 1R5m), phase pads <b>A, B, C</b>, and power connectors in and out so the motors chain on one cable.</p><p>The control chip on it carries no readable marking in the photos.</p>
   </article>
   <article class="part" id="p-wifi">
-    <h3>Wi-Fi module <span class="conf n">Not visible</span></h3>
+    <h3>Wi-Fi module <span class="conf n"><i class="st n" aria-hidden="true"></i>Not visible</span></h3>
     <p>A small blue module with two antenna sockets and a square radio chip. Its marking is too small to read in the photos.</p>
   </article>
   <article class="part" id="p-uwb">
-    <h3>UWB antennas in the head <span class="conf h">Read</span></h3>
+    <h3>UWB antennas in the head <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
     <p>Three UWB antennas sit in the head, marked on the teardown. UWB measures distance and direction to a tag, which is how the Go1 follows its remote.</p>
   </article>
   </div>
@@ -337,7 +337,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <h2>All parts in one table</h2>
   <div class="tablewrap"><table>
     <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
-    <tbody><tr id=component-nvidia-tegra-x1><td>Vision computer</td><td>NVIDIA TM660M-A2 (Tegra X1)</td><td>Camera processing</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-raspberry-pi-cm4><td>Network computer</td><td>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td>App, network</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>CM4 processor</td><td>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td>Inside the CM4</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-quectel-eg25-g><td>4G card</td><td>Quectel EG25-G · EG25GGB-MINIPCIE</td><td>Mobile data</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-qualcomm-mdm9207><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-nanya-nm1282kslaxal><td>Modem memory</td><td>Nanya NM1282KSLAXAL</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr id=component-qorvo-77031-77033><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Cameras</td><td>stereo fisheye pairs</td><td>Depth and obstacles</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Leg motor driver</td><td>MDRV_TINY V0.6</td><td>Drives one joint</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Current sensors</td><td>3 × 1R5m (1.5 mΩ)</td><td>Motor current</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>Wi-Fi</td><td><i class="dot" style="--c:var(--unseen)"></i>Not visible</td></tr><tr><td>Antennas</td><td>UWB ×3, GPS, LTE, Wi-Fi</td><td>Radios</td><td><i class="dot" style="--c:var(--read)"></i>Read</td></tr></tbody>
+    <tbody><tr id=component-nvidia-tegra-x1><td>Vision computer</td><td>NVIDIA TM660M-A2 (Tegra X1)</td><td>Camera processing</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-raspberry-pi-cm4><td>Network computer</td><td>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td>App, network</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>CM4 processor</td><td>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td>Inside the CM4</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-quectel-eg25-g><td>4G card</td><td>Quectel EG25-G · EG25GGB-MINIPCIE</td><td>Mobile data</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qualcomm-mdm9207><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-nanya-nm1282kslaxal><td>Modem memory</td><td>Nanya NM1282KSLAXAL</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qorvo-77031-77033><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Cameras</td><td>stereo fisheye pairs</td><td>Depth and obstacles</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Leg motor driver</td><td>MDRV_TINY V0.6</td><td>Drives one joint</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Current sensors</td><td>3 × 1R5m (1.5 mΩ)</td><td>Motor current</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>Wi-Fi</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Antennas</td><td>UWB ×3, GPS, LTE, Wi-Fi</td><td>Radios</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr></tbody>
   </table></div>
 
   <h2>Same part, other robots</h2>
@@ -350,7 +350,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   </section>
 
   <h2>More robots, taken apart</h2>
-  <div class="more"><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
+  <div class="more"><a href="/inside/unitree-r1/"><span>Humanoid robot</span><b>Unitree R1</b><small>Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.</small></a><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
 
   <p class="fine" style="margin-top:40px">Based on laboratory teardown photographs of a Go1 test unit, 2021. The photos are not reproduced here; sizes are approximate. Production units and Go1 variants (Air, Pro, Edu) may differ. Not affiliated with Unitree. Spotted a mistake? Tell us and we will fix it.</p>
   <p class="fine">Plain-text version for AI tools: <a href="/ai/unitree-go1.md">/ai/unitree-go1.md</a> &middot; <a href="/ai/llms.txt">all references</a></p>
