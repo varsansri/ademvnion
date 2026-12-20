@@ -9,8 +9,11 @@ from playwright.sync_api import sync_playwright
 OUT = Path("img/robots")
 OUT.mkdir(exist_ok=True)
 parser = argparse.ArgumentParser()
-parser.add_argument("--illustrations-only", action="store_true",
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--illustrations-only", action="store_true",
                     help="Refresh SVG Open Graph previews without loading the 3D models.")
+mode.add_argument("--r1-only", action="store_true", help="Render only the procedural R1 model.")
+parser.add_argument("--port", type=int, default=8777)
 args = parser.parse_args()
 
 with sync_playwright() as p:
@@ -21,9 +24,10 @@ with sync_playwright() as p:
     try:
         page = browser.new_page()
         if not args.illustrations_only:
-            page.goto("http://127.0.0.1:8777/forge/robot-poster.html")
+            page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
             page.wait_for_function("typeof window.capture === 'function'")
-            for slug in ("unitree-g1", "unitree-go2", "unitree-go1", "so-arm101"):
+            models = ("unitree-r1",) if args.r1_only else ("unitree-g1", "unitree-go2", "unitree-go1", "so-arm101", "unitree-r1")
+            for slug in models:
                 for suffix, width, height in (("card", 640, 400), ("og", 1200, 630)):
                     png = page.evaluate("args => window.capture(...args)", [slug, width, height])
                     im = Image.open(BytesIO(base64.b64decode(png.split(",", 1)[1])))
@@ -34,7 +38,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in ("segway-navimow-x3", "roborock-qrevo-curv-2-flow", "unitree-r1"):
+        for slug in (() if args.r1_only else ("segway-navimow-x3", "roborock-qrevo-curv-2-flow")):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"

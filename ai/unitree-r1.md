@@ -6,7 +6,7 @@ Publisher: Adem (ademvnion.com)
 
 ## What it is
 
-Free part-by-part teardown of the Unitree R1 humanoid. The test unit has the EDU compute box; the main electronics are common to the R1 family and the camera variants are shown separately.
+The Unitree R1 has a Rockchip RK3588S2 in its torso and a D-Robotics RDK X5 module in its head. Only the EDU offers an optional third computer, an NVIDIA Orin on the back. The test unit was an R1 EDU. The R1 and EDU use two lenses for stereo vision. The Air has a single lens. Unitree lists 20 joints for the Air, 26 for the R1 and 26–40 for the EDU.
 
 ## Facts
 
@@ -63,7 +63,7 @@ Production hardware may differ. Head processor matched from the RDK X5 module, b
 
 ## Citation-ready
 
-"Inside the Unitree R1: Brain: Rockchip RK3588S2 (XF_RK_Core_Board_V11, 8+64G); Head: D-Robotics RDK X5 (Sunrise 5 chip matched from module identity); Wi-Fi + Bluetooth: Realtek RTL8852BU (two Wi-Fi antenna connections); Remote link: YS.PPRF_23 (radio board; chip numbers unreadable); Vision: Stereo camera (Air has a monocular camera instead); Extra compute: Orin (EDU only) (40 TOPS Nano and 100 TOPS NX labels)." (https://ademvnion.com/inside/unitree-r1/)
+"Inside the Unitree R1: Torso: Rockchip RK3588S2 (XF_RK_Core_Board_V11, 8+64G); Head: D-Robotics RDK X5 (Sunrise 5 chip matched from module identity); Wi-Fi 6: Realtek RTL8852BU (two Wi-Fi antenna connections); Remote: YS.PPRF_23 (radio chip numbers unreadable); Vision: Stereo camera (single lens on the Air); EDU option: NVIDIA Orin (40 TOPS Nano and 100 TOPS NX labels)." (https://ademvnion.com/inside/unitree-r1/)
 
 ---
 

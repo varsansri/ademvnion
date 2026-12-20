@@ -30,11 +30,11 @@ STATUS = {
     'n': ('Not visible', 'var(--unseen)'),
 }
 STATUS_HELP = {
-    'h': '<b>Read</b>: the name is printed on the part and legible.',
-    'm': '<b>Matched</b>: not fully legible here, identified another way.',
-    'x': '<b>Ground blank</b>: the maker removed the marking.',
-    'i': '<b>Inferred</b>: our best reading, explained.',
-    'n': '<b>Not visible</b>: under a shield or too small to read.',
+    'h': 'The marking is legible.',
+    'm': 'Other evidence identifies the part.',
+    'x': 'The maker removed the marking.',
+    'i': 'The evidence suggests a likely identity or role.',
+    'n': 'The marking is hidden or too small to read.',
 }
 
 # Hand-built pages that are part of the library too.
@@ -60,11 +60,14 @@ SHARED = shared_index()
 ROWS = {r['slug']: r for r in robots()}
 
 
-def price_fact(slug):
+def price_fact(slug, *, wrap_date=False):
     row = ROWS[slug]
     sources = row.get('sources', {})
     source = next(iter(sources.values()), '')
-    link = f' · <a href="{e(source)}">Source</a>, checked {row.get("checked", CHECKED)}' if source and slug != 'so-arm101' else ''
+    date = row.get('checked', CHECKED)
+    if wrap_date:
+        date = f'<time datetime="{date}">{date}</time>'
+    link = f' · <a href="{e(source)}">Source</a>, checked {date}' if source and slug != 'so-arm101' else ''
     return f'<p class="price-fact"><b>Price</b> · {e(row["price"])}{link}</p>'
 
 
@@ -165,39 +168,54 @@ def page(t):
         if row[3] not in used:
             used.append(row[3])
     used = [s for s in 'hmxin' if s in used]
-    legend = ''.join(f'<span><i class="st {s}" aria-hidden="true"></i>{STATUS[s][0]}</span>' for s in used)
-    stats = ''.join(f'<div class="stat"><b>{e(b)}</b><span>{e(sp)}</span></div>' for b, sp in t['stats'])
-    short = ''.join(f'<div><span>{e(a)}</span><b>{e(b)}</b><small>{e(c)}</small></div>' for a, b, c in t['short'])
+    markers = {s: f'<i class="st {s}" aria-hidden="true"></i>{STATUS[s][0]}' for s in used}
+    links = t.get('short_links')
+    if links:
+        items = ''.join(f'<a href="#p-{links[label]}"><span>{e(label)}</span><b>{e(value)}</b>'
+                        '<span aria-hidden="true">↓</span></a>' for label, value, _ in t['short'])
+        overview = ('<nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2>'
+                    f'<a href="#parts-table">All {len(t["table"])} entries <span aria-hidden="true">↓</span></a>'
+                    f'</div>{items}</nav>')
+    else:
+        legend = ''.join(f'<span>{markers[s]}</span>' for s in used)
+        stats = ''.join(f'<div class="stat"><b>{e(b)}</b><span>{e(sp)}</span></div>' for b, sp in t['stats'])
+        overview = f'<div><div class="stats">{stats}</div>\n      <div class="legend">{legend}</div></div>'
 
-    out = [head(t), '<body>\n<header class="top">\n'
+    out = [head(t), '<body class="teardown">\n<header class="top">\n'
            '  <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>\n'
-           '  <nav><a href="/inside/">All robots</a><a href="/app/">Forge — design your own</a></nav>\n</header>\n<main>\n',
-           f'  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / {e(t["name"])}</p>\n',
-           '  <section class="hero">\n    <div>\n'
-           f'      <p class="eyebrow">Teardown · {e(t["kind"])}</p>\n'
+           '  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>\n</header>\n<main>\n',
+           f'  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>{e(t["name"])}</span></p>\n',
+           '  <section class="hero">\n    <div>\n',
+           '' if links else f'      <p class="eyebrow">Teardown · {e(t["kind"])}</p>\n',
            f'      <h1>{t["h1"]}</h1>\n'
-           f'      <p class="lede">{t["lede"]}</p>\n'
-           f'      {price_fact(t["slug"])}\n'
-           '    </div>\n    <div>\n'
-           f'      <div class="stats">{stats}</div>\n'
-           f'      <div class="legend">{legend}</div>\n'
-           '    </div>\n  </section>\n\n',
-           viewer(t),
-           f'  <h2>The short answer</h2>\n  <div class="short">{short}</div>\n\n']
+           f'      <p class="lede">{t["lede"]}</p>\n',
+           f'      <p class="variants">{e(t["variants"])}</p>\n' if links else '',
+           f'      {price_fact(t["slug"], wrap_date=True)}\n'
+           f'    </div>\n    {overview}\n  </section>\n\n',
+           viewer(t)]
+
+    if not links:
+        short = ''.join(f'<div><span>{e(a)}</span><b>{e(b)}</b><small>{e(c)}</small></div>' for a, b, c in t['short'])
+        out.append(f'  <h2>The short answer</h2>\n  <div class="short">{short}</div>\n\n')
 
     if t.get('boards'):
         cards = ''.join(f'<div><b>{e(n)}</b><span>{e(sub)}</span><p>{e(note)}</p></div>' for n, sub, note in t['boards'])
-        out.append('  <h2>The boards</h2>\n  <p class="sub">Board names as printed on the boards; sizes are approximate.</p>\n'
-                   f'  <div class="boards">{cards}</div>\n\n')
+        out.append('  <h2>The boards</h2>\n')
+        if links:
+            out.append(f'  <div class="board-list">{cards}</div>\n\n')
+        else:
+            out.append('  <p class="sub">Board names as printed on the boards; sizes are approximate.</p>\n'
+                       f'  <div class="boards">{cards}</div>\n\n')
 
+    guide = ''.join(f'<div><dt>{markers[s]}</dt><dd>{STATUS_HELP[s]}</dd></div>' for s in used)
     out.append('  <h2>Every part, and how sure we are</h2>\n'
-               f'  <p class="sub">{" ".join(STATUS_HELP[s] for s in used)}</p>\n  <div class="parts">\n')
+               f'  <dl class="confidence-key">{guide}</dl>\n  <div class="parts">\n')
     for p in t['parts']:
         body = ''.join(f'<p>{x}</p>' for x in p['paras'])
         if p.get('bullets'):
             body += '<ul>' + ''.join(f'<li>{b}</li>' for b in p['bullets']) + '</ul>'
         out.append(f'  <article class="part" id="p-{p["id"]}">\n'
-                   f'    <h3>{e(p["title"])} <span class="conf {p["status"]}"><i class="st {p["status"]}" aria-hidden="true"></i>{STATUS[p["status"]][0]}</span></h3>\n'
+                   f'    <h3>{e(p["title"])} <span class="conf {p["status"]}">{markers[p["status"]]}</span></h3>\n'
                    f'    {body}\n  </article>\n')
     out.append('  </div>\n\n')
 
@@ -206,11 +224,13 @@ def page(t):
         out.append(f'  <h2>{e(title)}</h2>\n  <div class="callout"><div class="ico" aria-hidden="true"></div><p>{text}</p></div>\n\n')
 
     rows = ''.join(
-        f'<tr{f" id={part_anchor(key)}" if key else ""}><td>{e(part)}</td><td>{e(printed)}</td><td>{e(role)}</td>'
-        f'<td><i class="st {st}" aria-hidden="true"></i>{STATUS[st][0]}</td></tr>'
+        f'<tr{f" id={part_anchor(key)}" if key else ""}><th scope="row">{e(part)}</th>'
+        f'<td><span aria-hidden="true">Identification</span>{e(printed)}</td>'
+        f'<td><span aria-hidden="true">Role</span>{e(role)}</td><td>{markers[st]}</td></tr>'
         for part, printed, role, st, key in t['table'])
-    out.append('  <h2>All parts in one table</h2>\n  <div class="tablewrap"><table>\n'
-               '    <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>\n'
+    out.append('  <h2 id="parts-table">All parts in one table</h2>\n  <div class="tablewrap"><table aria-labelledby="parts-table">\n'
+               '    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th>'
+               '<th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>\n'
                f'    <tbody>{rows}</tbody>\n  </table></div>\n\n')
 
     same = []

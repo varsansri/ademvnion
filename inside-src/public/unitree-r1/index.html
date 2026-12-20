@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://ademvnion.com/img/robots/unitree-r1-og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Unitree R1 line illustration">
+<meta property="og:image:alt" content="Unitree R1 rendered from our 3D model">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What&#x27;s inside the Unitree R1 humanoid robot">
 <meta name="twitter:description" content="Free Unitree R1 robot teardown: Rockchip RK3588S2, RDK X5 head computer, Wi-Fi, joint boards and prices. Compare the R1 Air, R1 and G1.">
@@ -190,6 +190,91 @@ h2{font-size:clamp(21px,2.4vw,28px)}
 .short span{letter-spacing:.06em}
 .short b{font-weight:700;font-size:15px}
 
+/* Generated teardowns only. Keep these rules out of the hand-built Go2 page. */
+html:has(> body.teardown){scroll-behavior:auto;scroll-padding-top:72px}
+.teardown :is(.part,tr[id^="component-"]){scroll-margin-top:0}
+.teardown th,.teardown :is(.crumbs,.fine,.conf,.hint,.k),.teardown .short span,.teardown .boards span,.teardown .more span{
+  font:500 14px/1.5 "Space Grotesk",system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--muted)
+}
+.teardown .price-fact time{white-space:nowrap}
+.teardown :is(.part p,.part ul,.repair p,.qa p,.variants,.board-list p){
+  max-width:65ch;font-size:1rem;line-height:1.55;text-wrap:pretty
+}
+.teardown :is(.part,.boards,.same,.callout,.short,.stat,.board-list){overflow-wrap:anywhere}
+.teardown :is(h1,h2,h3){text-wrap:balance}
+.teardown .part h3{flex-wrap:wrap;row-gap:4px}
+.teardown .part .conf{color:var(--fg)}
+.teardown .variants{margin-top:12px}
+.teardown .hero:has(.finder){align-items:start}
+.teardown .hero:has(.finder) .lede{font-size:1.125rem;line-height:1.5;color:var(--fg);text-wrap:balance}
+.teardown .finder div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.teardown .finder h2{font-size:1.375rem;margin:0}
+.teardown .finder a{display:flex;align-items:center;gap:8px;text-decoration:none}
+.teardown .finder>a{display:grid;grid-template-columns:1fr auto auto;font-size:1rem}
+.teardown .finder>a span:first-child{color:var(--muted)}
+.teardown .finder b{font-weight:550}
+.teardown .board-list{margin-top:16px;display:grid;gap:20px;font-size:1rem}
+.teardown .board-list div{display:grid;grid-template-columns:1.2fr 1fr 2.4fr;gap:4px 24px}
+.teardown .board-list span{color:var(--muted)}
+.teardown .confidence-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:14px 0 24px}
+.teardown .confidence-key div{display:grid;grid-template-columns:8rem 1fr}
+.teardown .confidence-key dt{font-weight:600}
+.teardown .confidence-key dd{color:var(--muted)}
+.teardown i.st.n{opacity:.5}
+.teardown table{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.teardown tbody th{font-weight:600;color:var(--fg);background:none}
+.teardown tbody tr:nth-child(even) th{background:rgba(255,255,255,.018)}
+.teardown tbody tr:target th{background:rgba(125,211,252,.09)}
+.teardown td:last-child{white-space:nowrap}
+.teardown td span{display:none}
+@media(max-width:980px){
+  .teardown .hero{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .teardown .hero:has(.finder){padding-top:4px}
+  .teardown .hero:has(.finder) .lede{text-wrap:pretty}
+  .teardown .finder{max-width:520px}
+  .teardown .confidence-key{grid-template-columns:1fr}
+  .teardown .board-list div{grid-template-columns:1fr auto}
+  .teardown .board-list p{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .teardown .board-list div{grid-template-columns:1fr;gap:0}
+  .teardown .board-list span{font-size:14px;margin-bottom:4px}
+  .teardown .confidence-key div{grid-template-columns:7.25rem 1fr}
+  .teardown thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .teardown :is(table,tbody){display:block}
+  .teardown tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:16px}
+  .teardown tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+  .teardown tbody tr:target{background:rgba(125,211,252,.09)}
+  .teardown .tablewrap tbody tr :is(td,th){padding:0;background:none}
+  .teardown tbody th{font-size:1rem;margin-bottom:4px}
+  .teardown td:last-child{grid-area:1/2;color:var(--fg)}
+  .teardown td:not(:last-child){grid-column:1/-1;display:grid;grid-template-columns:6.25rem minmax(0,1fr);color:var(--fg)}
+  .teardown td span{display:block;color:var(--muted)}
+}
+.teardown .top nav a,.teardown .info a,.teardown .crumbs a{display:inline-flex;align-items:center}
+.teardown :is(.brand,.top nav a,.info a,.crumbs a,.finder a,.bar button,.plist button,summary){min-height:44px;min-width:44px}
+.teardown .crumbs{padding-top:12px}
+.teardown .crumbs span{display:inline-block}
+.teardown .qa details{padding:0}
+.teardown .qa summary{padding:14px 16px}
+.teardown .qa details p{margin:0;padding:0 16px 16px}
+.teardown :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.teardown .more a,.teardown .pin{transition:none}
+.teardown :is(a,summary,button):active{background-color:rgba(255,255,255,.12)}
+.teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .teardown .finder a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:none}
+}
+@media(max-width:380px){
+  .teardown .top,.teardown .top nav{gap:10px}
+  .teardown .brand{gap:5px;letter-spacing:0}
+  .teardown .finder>a{font-size:15px;gap:5px}
+  .teardown .bar button{padding-inline:9px}
+}
+
 /* ---- Teardown template additions (build_teardowns.py) ---- */
 :root{--unseen:#8a93a3}
 .conf.n{color:var(--unseen)}
@@ -209,7 +294,7 @@ h2{font-size:clamp(21px,2.4vw,28px)}
 .repair p{font-size:14px}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
 .more a{display:block;text-decoration:none;background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px;transition:background .2s}
-.more a:hover{background:rgba(255,255,255,.05)}
+@media(hover:hover) and (pointer:fine){.more a:hover{background:rgba(255,255,255,.05)}}
 .more span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:"Space Mono",ui-monospace,monospace}
 .more b{display:block;color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;margin-top:4px}
 .more small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
@@ -251,35 +336,28 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
 
 </style>
 </head>
-<body>
+<body class="teardown">
 <header class="top">
   <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>
-  <nav><a href="/inside/">All robots</a><a href="/app/">Forge — design your own</a></nav>
+  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>
 </header>
 <main>
-  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / Unitree R1</p>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>Unitree R1</span></p>
   <section class="hero">
     <div>
-      <p class="eyebrow">Teardown · Humanoid robot</p>
       <h1>What's inside the <span>Unitree R1</span></h1>
-      <p class="lede">The R1 has a Rockchip computer in its chest and a second computer behind its eyes. The test unit has the stereo camera and the optional back-mounted computer of the <b>R1 EDU</b>. The Air camera is pictured separately. The main electronics are common to all three versions, but the Air has fewer joints.</p>
-      <p class="price-fact"><b>Price</b> · From $4,900 (Air) · <a href="https://www.unitree.com/R1/">Source</a>, checked 2026-12-20</p>
+      <p class="lede">The Unitree R1 has a Rockchip RK3588S2 in its torso and a D-Robotics RDK X5 module in its head. Only the EDU offers an optional third computer, an NVIDIA Orin on the back.</p>
+      <p class="variants">The test unit was an R1 EDU. The R1 and EDU use two lenses for stereo vision. The Air has a single lens. Unitree lists 20 joints for the Air, 26 for the R1 and 26–40 for the EDU.</p>
+      <p class="price-fact"><b>Price</b> · From $4,900 (Air) · <a href="https://www.unitree.com/R1/">Source</a>, checked <time datetime="2026-12-20">2026-12-20</time></p>
     </div>
-    <div>
-      <div class="stats"><div class="stat"><b>RK3588S2</b><span>Rockchip torso computer, 8 GB + 64 GB as marked on the board</span></div><div class="stat"><b>RDK X5</b><span>separate head computer, with its own fan</span></div><div class="stat"><b>Wi-Fi 6</b><span>Realtek RTL8852BU, plus handheld remote radio</span></div><div class="stat"><b>20–40 joints</b><span>20 Air, 26 R1, 26–40 EDU, according to Unitree</span></div></div>
-      <div class="legend"><span><i class="st h" aria-hidden="true"></i>Read</span><span><i class="st m" aria-hidden="true"></i>Matched</span><span><i class="st i" aria-hidden="true"></i>Inferred</span><span><i class="st n" aria-hidden="true"></i>Not visible</span></div>
-    </div>
+    <nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2><a href="#parts-table">All 24 entries <span aria-hidden="true">↓</span></a></div><a href="#p-brain"><span>Torso</span><b>Rockchip RK3588S2</b><span aria-hidden="true">↓</span></a><a href="#p-head"><span>Head</span><b>D-Robotics RDK X5</b><span aria-hidden="true">↓</span></a><a href="#p-wifi"><span>Wi-Fi 6</span><b>Realtek RTL8852BU</b><span aria-hidden="true">↓</span></a><a href="#p-radio"><span>Remote</span><b>YS.PPRF_23</b><span aria-hidden="true">↓</span></a><a href="#p-camera"><span>Vision</span><b>Stereo camera</b><span aria-hidden="true">↓</span></a><a href="#p-orin"><span>EDU option</span><b>NVIDIA Orin</b><span aria-hidden="true">↓</span></a></nav>
   </section>
 
-  <h2>The short answer</h2>
-  <div class="short"><div><span>Brain</span><b>Rockchip RK3588S2</b><small>XF_RK_Core_Board_V11, 8+64G</small></div><div><span>Head</span><b>D-Robotics RDK X5</b><small>Sunrise 5 chip matched from module identity</small></div><div><span>Wi-Fi + Bluetooth</span><b>Realtek RTL8852BU</b><small>two Wi-Fi antenna connections</small></div><div><span>Remote link</span><b>YS.PPRF_23</b><small>radio board; chip numbers unreadable</small></div><div><span>Vision</span><b>Stereo camera</b><small>Air has a monocular camera instead</small></div><div><span>Extra compute</span><b>Orin (EDU only)</b><small>40 TOPS Nano and 100 TOPS NX labels</small></div></div>
-
   <h2>The boards</h2>
-  <p class="sub">Board names as printed on the boards; sizes are approximate.</p>
-  <div class="boards"><div><b>711 MAIN BOARD, ver 0.21</b><span>Torso carrier</span><p>Holds the Rockchip module, wireless radios, power connectors and a fan.</p></div><div><b>XF_RK_Core_Board_V11</b><span>8+64G computer module</span><p>The main processor, two Biwin memory packages, NAND and power management.</p></div><div><b>RDS3 Head Main Board V1.0</b><span>Head carrier</span><p>Holds the RDK X5, with camera, Ethernet, fan and debug connectors.</p></div><div><b>RDS3_INTERFACE_OUT V0.3</b><span>External sockets</span><p>RJ45 and a connected Type_C V0.3 board.</p></div><div><b>RDS3_PWR_OUT V1.1</b><span>Power output board</span><p>A separate board with large soldered power connections.</p></div></div>
+  <div class="board-list"><div><b>711 MAIN BOARD, ver 0.21</b><span>Torso carrier</span><p>Holds the Rockchip module, wireless radios, power connectors and a fan.</p></div><div><b>XF_RK_Core_Board_V11</b><span>8+64G computer module</span><p>The main processor, two Biwin memory packages, NAND and power management.</p></div><div><b>RDS3 Head Main Board V1.0</b><span>Head carrier</span><p>Holds the RDK X5, with camera, Ethernet, fan and debug connectors.</p></div><div><b>RDS3_INTERFACE_OUT V0.3</b><span>External sockets</span><p>RJ45 and a connected Type_C V0.3 board.</p></div><div><b>RDS3_PWR_OUT V1.1</b><span>Power output board</span><p>A separate board with large soldered power connections.</p></div></div>
 
   <h2>Every part, and how sure we are</h2>
-  <p class="sub"><b>Read</b>: the name is printed on the part and legible. <b>Matched</b>: not fully legible here, identified another way. <b>Inferred</b>: our best reading, explained. <b>Not visible</b>: under a shield or too small to read.</p>
+  <dl class="confidence-key"><div><dt><i class="st h" aria-hidden="true"></i>Read</dt><dd>The marking is legible.</dd></div><div><dt><i class="st m" aria-hidden="true"></i>Matched</dt><dd>Other evidence identifies the part.</dd></div><div><dt><i class="st i" aria-hidden="true"></i>Inferred</dt><dd>The evidence suggests a likely identity or role.</dd></div><div><dt><i class="st n" aria-hidden="true"></i>Not visible</dt><dd>The marking is hidden or too small to read.</dd></div></dl>
   <div class="parts">
   <article class="part" id="p-brain">
     <h3>The brain: Rockchip RK3588S2 <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
@@ -319,13 +397,10 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   </article>
   </div>
 
-  <h2>Two computers in a smaller humanoid</h2>
-  <div class="callout"><div class="ico" aria-hidden="true"></div><p>The R1 uses a newer revision of the Rockchip core board seen in the G1 and Go2, with a dedicated RDK X5 in the head. EDU adds an optional third computer on the back.</p></div>
-
-  <h2>All parts in one table</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
-    <tbody><tr><td>Torso processor</td><td>Rockchip RK3588S2</td><td>Main computer</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Core board</td><td>XF_RK_Core_Board_V11 · 8+64G</td><td>Computer module</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Memory ×2</td><td>Biwin BWMZAX32H2A-32Gb-X</td><td>Working memory</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Storage</td><td>Biwin BWCTAKC11X64G</td><td>Software</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Power chip</td><td>Rockchip RK806-1</td><td>Processor power</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Main board</td><td>711 MAIN BOARD · ver 0.21</td><td>Torso carrier</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Main board control chips</td><td>(markings too small)</td><td>Control and power</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Head module</td><td>D-Robotics RDK X5 Module</td><td>Head computer</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Head processor</td><td>Sunrise 5 (matched from module)</td><td>Head processing</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><td>Head board</td><td>RDS3 Head Main Board V1.0</td><td>Camera and module carrier</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Head fan</td><td>DC 5V</td><td>Cooling</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-realtek-rtl8852bu><td>Wi-Fi chip</td><td>Realtek RTL8852BU</td><td>Wi-Fi 6</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Remote radio board</td><td>YS.PPRF_23</td><td>Remote link</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Remote radio chips</td><td>(markings too small)</td><td>Wireless control</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Air camera board</td><td>A01DM232 V1.0</td><td>Monocular vision</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>R1 / EDU camera</td><td>(sensor markings not visible)</td><td>Binocular vision</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>EDU compute box</td><td>100Tops NX / 40Tops Nano</td><td>Optional Orin compute</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><td>Pelvis board</td><td>(markings too small)</td><td>Likely balance sensing</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><td>Joint motors and drivers</td><td>(part numbers not visible)</td><td>Motion</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Capacitor bank</td><td>six cylindrical capacitors</td><td>Likely motor power buffer</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><td>Interface board</td><td>RDS3_INTERFACE_OUT V0.3</td><td>External connections</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>USB-C board</td><td>Type_C V0.3</td><td>External USB-C</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Power output board</td><td>RDS3_PWR_OUT V1.1</td><td>Power distribution</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Battery</td><td>(pack label not shown)</td><td>Removable lithium battery</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr></tbody>
+  <h2 id="parts-table">All parts in one table</h2>
+  <div class="tablewrap"><table aria-labelledby="parts-table">
+    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th><th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>
+    <tbody><tr><th scope="row">Torso processor</th><td><span aria-hidden="true">Identification</span>Rockchip RK3588S2</td><td><span aria-hidden="true">Role</span>Main computer</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Core board</th><td><span aria-hidden="true">Identification</span>XF_RK_Core_Board_V11 · 8+64G</td><td><span aria-hidden="true">Role</span>Computer module</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Memory ×2</th><td><span aria-hidden="true">Identification</span>Biwin BWMZAX32H2A-32Gb-X</td><td><span aria-hidden="true">Role</span>Working memory</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Storage</th><td><span aria-hidden="true">Identification</span>Biwin BWCTAKC11X64G</td><td><span aria-hidden="true">Role</span>Software</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Power chip</th><td><span aria-hidden="true">Identification</span>Rockchip RK806-1</td><td><span aria-hidden="true">Role</span>Processor power</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Main board</th><td><span aria-hidden="true">Identification</span>711 MAIN BOARD · ver 0.21</td><td><span aria-hidden="true">Role</span>Torso carrier</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Main board control chips</th><td><span aria-hidden="true">Identification</span>(markings too small)</td><td><span aria-hidden="true">Role</span>Control and power</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Head module</th><td><span aria-hidden="true">Identification</span>D-Robotics RDK X5 Module</td><td><span aria-hidden="true">Role</span>Head computer</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Head processor</th><td><span aria-hidden="true">Identification</span>Sunrise 5 (matched from module)</td><td><span aria-hidden="true">Role</span>Head processing</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><th scope="row">Head board</th><td><span aria-hidden="true">Identification</span>RDS3 Head Main Board V1.0</td><td><span aria-hidden="true">Role</span>Camera and module carrier</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Head fan</th><td><span aria-hidden="true">Identification</span>DC 5V</td><td><span aria-hidden="true">Role</span>Cooling</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-realtek-rtl8852bu><th scope="row">Wi-Fi chip</th><td><span aria-hidden="true">Identification</span>Realtek RTL8852BU</td><td><span aria-hidden="true">Role</span>Wi-Fi 6</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Remote radio board</th><td><span aria-hidden="true">Identification</span>YS.PPRF_23</td><td><span aria-hidden="true">Role</span>Remote link</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Remote radio chips</th><td><span aria-hidden="true">Identification</span>(markings too small)</td><td><span aria-hidden="true">Role</span>Wireless control</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Air camera board</th><td><span aria-hidden="true">Identification</span>A01DM232 V1.0</td><td><span aria-hidden="true">Role</span>Monocular vision</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">R1 / EDU camera</th><td><span aria-hidden="true">Identification</span>(sensor markings not visible)</td><td><span aria-hidden="true">Role</span>Binocular vision</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">EDU compute box</th><td><span aria-hidden="true">Identification</span>100Tops NX / 40Tops Nano</td><td><span aria-hidden="true">Role</span>Optional Orin compute</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><th scope="row">Pelvis board</th><td><span aria-hidden="true">Identification</span>(markings too small)</td><td><span aria-hidden="true">Role</span>Likely balance sensing</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><th scope="row">Joint motors and drivers</th><td><span aria-hidden="true">Identification</span>(part numbers not visible)</td><td><span aria-hidden="true">Role</span>Motion</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Capacitor bank</th><td><span aria-hidden="true">Identification</span>six cylindrical capacitors</td><td><span aria-hidden="true">Role</span>Likely motor power buffer</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><th scope="row">Interface board</th><td><span aria-hidden="true">Identification</span>RDS3_INTERFACE_OUT V0.3</td><td><span aria-hidden="true">Role</span>External connections</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">USB-C board</th><td><span aria-hidden="true">Identification</span>Type_C V0.3</td><td><span aria-hidden="true">Role</span>External USB-C</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Power output board</th><td><span aria-hidden="true">Identification</span>RDS3_PWR_OUT V1.1</td><td><span aria-hidden="true">Role</span>Power distribution</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Battery</th><td><span aria-hidden="true">Identification</span>(pack label not shown)</td><td><span aria-hidden="true">Role</span>Removable lithium battery</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr></tbody>
   </table></div>
 
   <h2>Same part, other robots</h2>
@@ -343,7 +418,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <h2>More robots, taken apart</h2>
   <div class="more"><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
 
-  <p class="fine" style="margin-top:40px">Based on teardown photographs of an R1 family test unit, 2026. The installed Orin identifies the EDU configuration; the Air camera is shown separately. Production units may differ. Spotted a mistake? Tell us and we will fix it.</p>
+  <p class="fine" style="margin-top:40px">Based on 2026 teardown photographs. The installed Orin identifies the test unit as an R1 EDU. Production units may differ.</p>
   <p class="fine">Plain-text version for AI tools: <a href="/ai/unitree-r1.md">/ai/unitree-r1.md</a> &middot; <a href="/ai/llms.txt">all references</a></p>
 </main>
 </body>

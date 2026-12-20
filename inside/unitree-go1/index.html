@@ -190,6 +190,91 @@ h2{font-size:clamp(21px,2.4vw,28px)}
 .short span{letter-spacing:.06em}
 .short b{font-weight:700;font-size:15px}
 
+/* Generated teardowns only. Keep these rules out of the hand-built Go2 page. */
+html:has(> body.teardown){scroll-behavior:auto;scroll-padding-top:72px}
+.teardown :is(.part,tr[id^="component-"]){scroll-margin-top:0}
+.teardown th,.teardown :is(.crumbs,.fine,.conf,.hint,.k),.teardown .short span,.teardown .boards span,.teardown .more span{
+  font:500 14px/1.5 "Space Grotesk",system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--muted)
+}
+.teardown .price-fact time{white-space:nowrap}
+.teardown :is(.part p,.part ul,.repair p,.qa p,.variants,.board-list p){
+  max-width:65ch;font-size:1rem;line-height:1.55;text-wrap:pretty
+}
+.teardown :is(.part,.boards,.same,.callout,.short,.stat,.board-list){overflow-wrap:anywhere}
+.teardown :is(h1,h2,h3){text-wrap:balance}
+.teardown .part h3{flex-wrap:wrap;row-gap:4px}
+.teardown .part .conf{color:var(--fg)}
+.teardown .variants{margin-top:12px}
+.teardown .hero:has(.finder){align-items:start}
+.teardown .hero:has(.finder) .lede{font-size:1.125rem;line-height:1.5;color:var(--fg);text-wrap:balance}
+.teardown .finder div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.teardown .finder h2{font-size:1.375rem;margin:0}
+.teardown .finder a{display:flex;align-items:center;gap:8px;text-decoration:none}
+.teardown .finder>a{display:grid;grid-template-columns:1fr auto auto;font-size:1rem}
+.teardown .finder>a span:first-child{color:var(--muted)}
+.teardown .finder b{font-weight:550}
+.teardown .board-list{margin-top:16px;display:grid;gap:20px;font-size:1rem}
+.teardown .board-list div{display:grid;grid-template-columns:1.2fr 1fr 2.4fr;gap:4px 24px}
+.teardown .board-list span{color:var(--muted)}
+.teardown .confidence-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:14px 0 24px}
+.teardown .confidence-key div{display:grid;grid-template-columns:8rem 1fr}
+.teardown .confidence-key dt{font-weight:600}
+.teardown .confidence-key dd{color:var(--muted)}
+.teardown i.st.n{opacity:.5}
+.teardown table{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.teardown tbody th{font-weight:600;color:var(--fg);background:none}
+.teardown tbody tr:nth-child(even) th{background:rgba(255,255,255,.018)}
+.teardown tbody tr:target th{background:rgba(125,211,252,.09)}
+.teardown td:last-child{white-space:nowrap}
+.teardown td span{display:none}
+@media(max-width:980px){
+  .teardown .hero{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .teardown .hero:has(.finder){padding-top:4px}
+  .teardown .hero:has(.finder) .lede{text-wrap:pretty}
+  .teardown .finder{max-width:520px}
+  .teardown .confidence-key{grid-template-columns:1fr}
+  .teardown .board-list div{grid-template-columns:1fr auto}
+  .teardown .board-list p{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .teardown .board-list div{grid-template-columns:1fr;gap:0}
+  .teardown .board-list span{font-size:14px;margin-bottom:4px}
+  .teardown .confidence-key div{grid-template-columns:7.25rem 1fr}
+  .teardown thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .teardown :is(table,tbody){display:block}
+  .teardown tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:16px}
+  .teardown tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+  .teardown tbody tr:target{background:rgba(125,211,252,.09)}
+  .teardown .tablewrap tbody tr :is(td,th){padding:0;background:none}
+  .teardown tbody th{font-size:1rem;margin-bottom:4px}
+  .teardown td:last-child{grid-area:1/2;color:var(--fg)}
+  .teardown td:not(:last-child){grid-column:1/-1;display:grid;grid-template-columns:6.25rem minmax(0,1fr);color:var(--fg)}
+  .teardown td span{display:block;color:var(--muted)}
+}
+.teardown .top nav a,.teardown .info a,.teardown .crumbs a{display:inline-flex;align-items:center}
+.teardown :is(.brand,.top nav a,.info a,.crumbs a,.finder a,.bar button,.plist button,summary){min-height:44px;min-width:44px}
+.teardown .crumbs{padding-top:12px}
+.teardown .crumbs span{display:inline-block}
+.teardown .qa details{padding:0}
+.teardown .qa summary{padding:14px 16px}
+.teardown .qa details p{margin:0;padding:0 16px 16px}
+.teardown :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.teardown .more a,.teardown .pin{transition:none}
+.teardown :is(a,summary,button):active{background-color:rgba(255,255,255,.12)}
+.teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .teardown .finder a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:none}
+}
+@media(max-width:380px){
+  .teardown .top,.teardown .top nav{gap:10px}
+  .teardown .brand{gap:5px;letter-spacing:0}
+  .teardown .finder>a{font-size:15px;gap:5px}
+  .teardown .bar button{padding-inline:9px}
+}
+
 /* ---- Teardown template additions (build_teardowns.py) ---- */
 :root{--unseen:#8a93a3}
 .conf.n{color:var(--unseen)}
@@ -209,7 +294,7 @@ h2{font-size:clamp(21px,2.4vw,28px)}
 .repair p{font-size:14px}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
 .more a{display:block;text-decoration:none;background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px;transition:background .2s}
-.more a:hover{background:rgba(255,255,255,.05)}
+@media(hover:hover) and (pointer:fine){.more a:hover{background:rgba(255,255,255,.05)}}
 .more span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:"Space Mono",ui-monospace,monospace}
 .more b{display:block;color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;margin-top:4px}
 .more small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
@@ -251,24 +336,22 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
 
 </style>
 </head>
-<body>
+<body class="teardown">
 <header class="top">
   <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>
-  <nav><a href="/inside/">All robots</a><a href="/app/">Forge — design your own</a></nav>
+  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>
 </header>
 <main>
-  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / Unitree Go1</p>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>Unitree Go1</span></p>
   <section class="hero">
     <div>
       <p class="eyebrow">Teardown · Robot dog</p>
       <h1>What's inside the <span>Unitree Go1</span></h1>
       <p class="lede">The Go1 came apart into more computers than any robot in this library: NVIDIA Jetson modules for the cameras and a Raspberry Pi for the rest. Nothing is ground blank. Set it next to the Go2 and you can see exactly what Unitree changed: the brains were replaced, the 4G card was not.</p>
-      <p class="price-fact"><b>Price</b> · $2,700 (launch; out of stock) · <a href="https://www.unitree.com/mobile/go1/">Source</a>, checked 2026-12-19</p>
+      <p class="price-fact"><b>Price</b> · $2,700 (launch; out of stock) · <a href="https://www.unitree.com/mobile/go1/">Source</a>, checked <time datetime="2026-12-19">2026-12-19</time></p>
     </div>
-    <div>
-      <div class="stats"><div class="stat"><b>Jetson</b><span>NVIDIA TM660M-A2 (Tegra X1) modules with fans</span></div><div class="stat"><b>CM4</b><span>a Raspberry Pi Compute Module 4 Lite on board</span></div><div class="stat"><b>EG25-G</b><span>the same 4G card, chip for chip, as the Go2</span></div><div class="stat"><b>MDRV_TINY</b><span>a driver board on the back of every leg motor</span></div></div>
-      <div class="legend"><span><i class="st h" aria-hidden="true"></i>Read</span><span><i class="st n" aria-hidden="true"></i>Not visible</span></div>
-    </div>
+    <div><div class="stats"><div class="stat"><b>Jetson</b><span>NVIDIA TM660M-A2 (Tegra X1) modules with fans</span></div><div class="stat"><b>CM4</b><span>a Raspberry Pi Compute Module 4 Lite on board</span></div><div class="stat"><b>EG25-G</b><span>the same 4G card, chip for chip, as the Go2</span></div><div class="stat"><b>MDRV_TINY</b><span>a driver board on the back of every leg motor</span></div></div>
+      <div class="legend"><span><i class="st h" aria-hidden="true"></i>Read</span><span><i class="st n" aria-hidden="true"></i>Not visible</span></div></div>
   </section>
 
   <section class="viewer" id="toon-3d" aria-label="3D model of the Unitree Go1 with its parts marked">
@@ -299,7 +382,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <div class="short"><div><span>Vision computers</span><b>NVIDIA Jetson modules</b><small>TM660M-A2 chip, the Jetson Nano&#x27;s Tegra X1</small></div><div><span>Network computer</span><b>Raspberry Pi CM4 Lite</b><small>Broadcom BCM2711</small></div><div><span>Mobile data</span><b>Quectel EG25-G</b><small>mini PCIe, Qualcomm MDM9207 inside</small></div><div><span>Eyes</span><b>Stereo fisheye cameras</b><small>camera pairs in the head and body</small></div><div><span>Legs</span><b>MDRV_TINY V0.6</b><small>six transistors, three current sensors per motor</small></div><div><span>Positioning</span><b>UWB + GPS antennas</b><small>for follow mode and location</small></div></div>
 
   <h2>Every part, and how sure we are</h2>
-  <p class="sub"><b>Read</b>: the name is printed on the part and legible. <b>Not visible</b>: under a shield or too small to read.</p>
+  <dl class="confidence-key"><div><dt><i class="st h" aria-hidden="true"></i>Read</dt><dd>The marking is legible.</dd></div><div><dt><i class="st n" aria-hidden="true"></i>Not visible</dt><dd>The marking is hidden or too small to read.</dd></div></dl>
   <div class="parts">
   <article class="part" id="p-jetson">
     <h3>Vision computers: NVIDIA Jetson modules <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
@@ -334,10 +417,10 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
   <h2>Go1 to Go2: what Unitree changed</h2>
   <div class="callout"><div class="ico" aria-hidden="true"></div><p>The Go1 needed several NVIDIA Jetson modules plus a Raspberry Pi, each with its own cooling. The Go2 replaced all of them with one Rockchip RK3588S core board. The leg driver moved from MDRV_TINY to M12_MDRV. The 4G card did not change at all: the same Quectel EG25-G with the same Qualcomm, Nanya and Qorvo chips inside.</p></div>
 
-  <h2>All parts in one table</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Part</th><th>What is printed on it</th><th>Role</th><th>Sure?</th></tr></thead>
-    <tbody><tr id=component-nvidia-tegra-x1><td>Vision computer</td><td>NVIDIA TM660M-A2 (Tegra X1)</td><td>Camera processing</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-raspberry-pi-cm4><td>Network computer</td><td>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td>App, network</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>CM4 processor</td><td>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td>Inside the CM4</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-quectel-eg25-g><td>4G card</td><td>Quectel EG25-G · EG25GGB-MINIPCIE</td><td>Mobile data</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qualcomm-mdm9207><td>Modem chip</td><td>Qualcomm MDM9207</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-nanya-nm1282kslaxal><td>Modem memory</td><td>Nanya NM1282KSLAXAL</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qorvo-77031-77033><td>Power amplifiers</td><td>Qorvo 77031, 77033</td><td>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Cameras</td><td>stereo fisheye pairs</td><td>Depth and obstacles</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Leg motor driver</td><td>MDRV_TINY V0.6</td><td>Drives one joint</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Current sensors</td><td>3 × 1R5m (1.5 mΩ)</td><td>Motor current</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><td>Wi-Fi module</td><td>(chip too small to read)</td><td>Wi-Fi</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><td>Antennas</td><td>UWB ×3, GPS, LTE, Wi-Fi</td><td>Radios</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr></tbody>
+  <h2 id="parts-table">All parts in one table</h2>
+  <div class="tablewrap"><table aria-labelledby="parts-table">
+    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th><th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>
+    <tbody><tr id=component-nvidia-tegra-x1><th scope="row">Vision computer</th><td><span aria-hidden="true">Identification</span>NVIDIA TM660M-A2 (Tegra X1)</td><td><span aria-hidden="true">Role</span>Camera processing</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-raspberry-pi-cm4><th scope="row">Network computer</th><td><span aria-hidden="true">Identification</span>Raspberry Pi CM4 Lite · RPI-CM4Lite-R1.3</td><td><span aria-hidden="true">Role</span>App, network</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">CM4 processor</th><td><span aria-hidden="true">Identification</span>Broadcom BCM2711 (2711ZPKFSB06C0T)</td><td><span aria-hidden="true">Role</span>Inside the CM4</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-quectel-eg25-g><th scope="row">4G card</th><td><span aria-hidden="true">Identification</span>Quectel EG25-G · EG25GGB-MINIPCIE</td><td><span aria-hidden="true">Role</span>Mobile data</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qualcomm-mdm9207><th scope="row">Modem chip</th><td><span aria-hidden="true">Identification</span>Qualcomm MDM9207</td><td><span aria-hidden="true">Role</span>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-nanya-nm1282kslaxal><th scope="row">Modem memory</th><td><span aria-hidden="true">Identification</span>Nanya NM1282KSLAXAL</td><td><span aria-hidden="true">Role</span>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr id=component-qorvo-77031-77033><th scope="row">Power amplifiers</th><td><span aria-hidden="true">Identification</span>Qorvo 77031, 77033</td><td><span aria-hidden="true">Role</span>Inside the 4G card</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Cameras</th><td><span aria-hidden="true">Identification</span>stereo fisheye pairs</td><td><span aria-hidden="true">Role</span>Depth and obstacles</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Leg motor driver</th><td><span aria-hidden="true">Identification</span>MDRV_TINY V0.6</td><td><span aria-hidden="true">Role</span>Drives one joint</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Current sensors</th><td><span aria-hidden="true">Identification</span>3 × 1R5m (1.5 mΩ)</td><td><span aria-hidden="true">Role</span>Motor current</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Wi-Fi module</th><td><span aria-hidden="true">Identification</span>(chip too small to read)</td><td><span aria-hidden="true">Role</span>Wi-Fi</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Antennas</th><td><span aria-hidden="true">Identification</span>UWB ×3, GPS, LTE, Wi-Fi</td><td><span aria-hidden="true">Role</span>Radios</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr></tbody>
   </table></div>
 
   <h2>Same part, other robots</h2>

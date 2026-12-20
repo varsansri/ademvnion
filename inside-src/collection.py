@@ -65,7 +65,7 @@ MAKER = {
                       sources={'Build estimate / weight / power': 'https://ademvnion.com/inside/so-arm101/'}),
 }
 
-ILLUSTRATED = {'segway-navimow-x3', 'roborock-qrevo-curv-2-flow', 'unitree-r1'}
+ILLUSTRATED = {'segway-navimow-x3', 'roborock-qrevo-curv-2-flow'}
 
 TYPE_GROUPS = {'Humanoid robot': 'humanoid', 'Robot dog': 'dog', 'Robot arm': 'arm',
                'Robot vacuum': 'home', 'Robot lawn mower': 'home'}
