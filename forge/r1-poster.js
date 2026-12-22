@@ -1,10 +1,11 @@
 // Original poster model based on img/robots/unitree-r1-card.svg.
-// Coordinates follow the other Forge posters: X forward, Z up. No runtime asset.
+// Used for the collection render and the live teardown. X forward, Z up.
 import * as T from 'three'
-import { RoundedBoxGeometry } from '/inside-src/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 export function buildR1() {
   const robot = new T.Group()
+  let parent = robot
   const finish = (color, roughness = .65) => new T.MeshStandardMaterial({color, roughness})
   const white = finish(0xc7cbd0), grey = finish(0x989da4), alloy = finish(0x686d74)
   const seal = finish(0x34383e), glass = finish(0x20242b, .23)
@@ -12,7 +13,7 @@ export function buildR1() {
   function add(geometry, material, x, y, z) {
     const mesh = new T.Mesh(geometry, material)
     mesh.position.set(x, y, z)
-    robot.add(mesh)
+    parent.add(mesh)
     return mesh
   }
   // Taper the lower edge of a moulded panel while keeping its rounded seams.
@@ -72,9 +73,17 @@ export function buildR1() {
 
   for (const s of [-1, 1]) {
     const shell = s < 0 ? white : grey
+    // Nested rotations at the shoulder and elbow keep the hand on its forearm.
+    const shoulder = new T.Group(), elbow = new T.Group()
+    shoulder.name = s < 0 ? 'rightShoulder' : 'leftShoulder'
+    elbow.name = s < 0 ? 'rightElbow' : 'leftElbow'
+    robot.add(shoulder)
+    parent = shoulder
     joint(shell, s, 0, 47, 244, 16)
     panel(shell, 0, s*58, 213, 29, 26, 49, 10, .22).rotation.x = s*.34
     panel(alloy, 0, s*70, 214, 8, 2, 27, 1).rotation.x = s*.34
+    shoulder.add(elbow)
+    parent = elbow
     joint(shell, s, 1, 68, 186, 12)
     panel(shell, 6, s*75, 157, 30, 29, 44, 10, .25).rotation.set(s*.22, -.18, 0)
     panel(grey, 8, s*87, 158, 15, 3, 24, 1.5).rotation.x = s*.22
@@ -83,6 +92,11 @@ export function buildR1() {
     panel(shell, 11, s*86, 124, 19, 8, 15, 4)
     for (let i = -1; i <= 1; i++) panel(grey, 11+i*6, s*80, 112, 5, 15, 10, 2)
 
+    parent = robot
+    elbow.position.set(1, s*68, 186)
+    for (const child of elbow.children) child.position.sub(elbow.position)
+    shoulder.position.set(0, s*47, 244)
+    for (const child of shoulder.children) child.position.sub(shoulder.position)
     joint(grey, s, 0, 21, 142, 15)
     panel(shell, 4, s*25, 120, 38, 33, 53, 12, .16).rotation.set(s*.13, -.12, 0)
     panel(grey, 20, s*25, 119, 7, 19, 37, 3, .36).rotation.y = -.15

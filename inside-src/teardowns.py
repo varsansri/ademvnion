@@ -1032,7 +1032,22 @@ MENAGERIE_CREDIT = ("Robot body: Unitree's own published model via "
 DRAWN_CREDIT = ('The 3D model is our own drawing, sized from the rulers in the teardown photos, not the maker\'s CAD. '
                 'Boards, chips and markings are rebuilt as read; where each part sits inside is approximate.')
 
+ORIGINAL_CREDIT = ('Our own interactive 3D model. Part positions are approximate. '
+                   'The numbered parts link to their identification and evidence below.')
+
 MODELS = {
+    'unitree-r1': {
+        'kind': 'original', 'play': 'Wave', 'view': [1.6, -0.96, 0.3], 'credit': ORIGINAL_CREDIT,
+        'pins': [
+            ('camera', 'Stereo cameras', 'The two lenses shown here belong to the standard R1 and EDU. The Air uses a different camera board.', None, None, None),
+            ('head', 'RDK X5 head computer', 'A removable module sits on the carrier behind the faceplate. It has its own cooling fan.', None, None, None),
+            ('brain', 'Rockchip RK3588S2', 'The V11 core module carries this processor, two memory packages and flash storage.', None, None, None),
+            ('main', '711 main board', 'The torso carrier reads ver 0.21. It holds the core module and both radios.', None, None, None),
+            ('wifi', 'Realtek RTL8852BU', 'The Wi-Fi module sits under a shield on the main board.', None, None, None),
+            ('radio', 'YS.PPRF_23 remote radio', 'This smaller module has a separate antenna connection.', None, None, None),
+            ('joints', 'Joint motors', 'The knee is one example of a cylindrical actuator. The driver chip number is unclear.', None, None, None),
+        ],
+    },
     'segway-navimow-x3': {
         'kind': 'mower', 'play': 'Mow', 'view': [0.75, -1.0, 1.55], 'credit': DRAWN_CREDIT,
         'pins': [

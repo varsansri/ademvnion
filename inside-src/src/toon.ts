@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { buildMower, buildVacuum, go1Inside, g1Inside, light } from './rebuilt'
+import { buildOriginal } from './originals'
 
 // The 3D view on every photo-teardown page (/inside/<slug>/). (The file keeps
 // its first name, toon.ts, from a cartoon-shaded version he turned down: it is
@@ -19,7 +20,7 @@ import { buildMower, buildVacuum, go1Inside, g1Inside, light } from './rebuilt'
 
 type Shape = 'h' | 'm' | 'x' | 'i' | 'n'
 interface Pin { n: number; part: string; name: string; text: string; status: Shape; at?: number[]; body?: string }
-interface Cfg { slug: string; kind: 'menagerie' | 'mower' | 'vacuum'; play: string; view: number[]; pins: Pin[] }
+interface Cfg { slug: string; kind: 'menagerie' | 'mower' | 'vacuum' | 'original'; play: string; view: number[]; pins: Pin[] }
 interface Robot {
   group: THREE.Group
   shell: THREE.Material[]                       // faded in X-ray
@@ -46,8 +47,9 @@ const mat = (color: THREE.ColorRepresentation, finish: Finish, shell?: THREE.Mat
 
 async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const robot: Robot = cfg.kind === 'menagerie' ? await menagerie(cfg)
-    : { ...(cfg.kind === 'mower' ? buildMower() : buildVacuum()), anchor: function (this: void) { return robot.group } }
-  stage.querySelector('.load')?.remove()
+    : { ...(cfg.kind === 'original' ? buildOriginal(cfg.slug) : cfg.kind === 'mower' ? buildMower() : buildVacuum()), anchor: () => robot.group }
+  const callouts = cfg.kind === 'original'
+  stage.classList.toggle('callouts', callouts)
 
   const small = matchMedia('(max-width: 900px)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'high-performance' })
@@ -83,6 +85,21 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const dist = sphere.radius / Math.sin(THREE.MathUtils.degToRad(FOV / 2)) * 1.1
   const HOME_CAM = HOME_TGT.clone().add(new THREE.Vector3().fromArray(cfg.view).normalize().multiplyScalar(dist))
   camera.position.copy(HOME_CAM)
+  camera.lookAt(HOME_TGT)
+  camera.updateMatrixWorld()
+  // Frame the actual silhouette and leave room for the controls and numbered callouts.
+  const bounds = new THREE.Box2()
+  if (callouts) {
+    const point = new THREE.Vector3()
+    robot.group.traverseVisible(o => {
+      if (!(o instanceof THREE.Mesh)) return
+      const pos = o.geometry.attributes.position
+      for (let i = 0; i < pos.count; i++) {
+        point.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).project(camera)
+        bounds.expandByPoint(new THREE.Vector2(point.x, point.y))
+      }
+    })
+  }
 
   sun.position.copy(sphere.center).add(new THREE.Vector3(0.6, -0.9, 1.6).multiplyScalar(sphere.radius * 2))
   sun.target.position.copy(sphere.center)
@@ -125,7 +142,14 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const info = root.querySelector('.info') as HTMLElement
   const list = root.querySelector('.plist') as HTMLElement
   const pinFor = new Map<number, HTMLButtonElement>()
+  const leaders = new Map<number, HTMLElement>()
   for (const p of cfg.pins) {
+    if (callouts) {
+      const line = document.createElement('i')
+      line.className = 'leader'
+      pinsEl.prepend(line)
+      leaders.set(p.n, line)
+    }
     const b = document.createElement('button')
     b.type = 'button'
     b.className = 'pin s-' + p.status
@@ -150,8 +174,12 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   function select(n: number) {
     selected = selected === n ? null : n
     const p = cfg.pins.find(x => x.n === selected)
-    pinFor.forEach((b, k) => b.classList.toggle('on', k === selected))
-    list.querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === selected))
+    for (const [k,b] of pinFor) {
+      for (const button of [b, list.querySelector('button[data-n="' + k + '"]')!]) {
+        button.classList.toggle('on', k === selected)
+        button.setAttribute('aria-pressed', String(k === selected))
+      }
+    }
     robot.parts.forEach((o, part) => light(o, !!p && p.part === part))
     if (p && robot.parts.has(p.part) && !xray) setXray(true)
     focus(p ?? null)
@@ -169,7 +197,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     const dir = camera.position.clone().sub(controls.target).normalize()
     const near = pinObj.get(p.n)
     // Close enough to read the markings on a board; further back for big parts.
-    const d = near ? Math.max(near.r * 3.2, dist * 0.12) : dist * 0.62
+    const d = near ? (callouts ? Math.max(near.r * 6 * camera.zoom, dist * .09) : Math.max(near.r * 3.2, dist * 0.12)) : dist * 0.62
     goal = { pos: at.clone().addScaledVector(dir, d), tgt: at }
   }
 
@@ -199,11 +227,17 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     playBtn.classList.toggle('on', playing)
     playBtn.setAttribute('aria-pressed', String(playing))
     playBtn.textContent = playing ? 'Stop' : cfg.play
+    if (!playing) robot.tick(0, false)
     invalidate()
   })
   ;(root.querySelector('[data-act="reset"]') as HTMLButtonElement).addEventListener('click', () => {
-    goal = null; camera.position.copy(HOME_CAM); controls.target.copy(HOME_TGT); controls.update()
+    if (playing) playBtn.click()
     if (selected !== null) select(selected)
+    goal = null
+    controls.enableDamping = false
+    controls.update()
+    controls.enableDamping = true
+    camera.position.copy(HOME_CAM); controls.target.copy(HOME_TGT); controls.update()
     setXray(false)
   })
 
@@ -215,6 +249,12 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.zoom = Math.min(1, camera.aspect / 1.35)
+    if (callouts) {
+      const size = bounds.getSize(new THREE.Vector2())
+      const center = bounds.getCenter(new THREE.Vector2())
+      camera.zoom = Math.min((w-100)*2/h/size.x, (h-90)*2/h/size.y)
+      camera.setViewOffset(w, h, center.x*h*camera.zoom/2, 22-center.y*h*camera.zoom/2, w, h)
+    }
     camera.updateProjectionMatrix()
   }
   resize()
@@ -228,7 +268,29 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const v = new THREE.Vector3()
+  // Split the projected points between two columns, then keep each side in
+  // vertical order. Even neighbouring chips have separate targets on a phone.
+  function placeCallouts() {
+    const points = cfg.pins.map(p => {
+      worldOf(p, v).project(camera)
+      return { n: p.n, x: (v.x+1)*w/2, y: (1-v.y)*h/2, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }
+    }).sort((a,b) => a.x-b.x)
+    const half = Math.ceil(points.length / 2)
+    ;[points.slice(0,half), points.slice(half)].forEach((column, side) => {
+      column.sort((a,b) => a.y-b.y).forEach((p, i) => {
+        const b = pinFor.get(p.n)!, line = leaders.get(p.n)!
+        const x = w/2 + (side ? 1 : -1)*Math.min(w/2 - 28, h*.65)
+        const y = 32 + (h-112)*(i+.5)/column.length
+        b.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)'
+        line.style.visibility = p.visible ? 'visible' : 'hidden'
+        line.style.width = Math.hypot(p.x-x, p.y-y) + 'px'
+        line.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + Math.atan2(p.y-y, p.x-x) + 'rad)'
+        line.classList.toggle('on', selected === p.n)
+      })
+    })
+  }
   const placePins = () => {
+    if (callouts) return placeCallouts()
     for (const p of cfg.pins) {
       worldOf(p, v).project(camera)
       const b = pinFor.get(p.n)!
@@ -242,7 +304,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   renderer.setAnimationLoop(() => {
     if (!visible) return
     if (goal) {
-      camera.position.lerp(goal.pos, 0.12); controls.target.lerp(goal.tgt, 0.12)
+      camera.position.lerp(goal.pos, calm ? 1 : .2); controls.target.lerp(goal.tgt, calm ? 1 : .2)
       if (camera.position.distanceTo(goal.pos) < dist * 0.002) goal = null
       dirty = true
     }
@@ -250,13 +312,13 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     if (!dirty) return
     dirty = false
     controls.update()
+    camera.updateMatrixWorld()
     scene.updateMatrixWorld()
     placePins()
     renderer.render(scene, camera)
   })
 
-  select(cfg.pins[0].n); select(cfg.pins[0].n)   // write the empty-state panel
-  setXray(false)
+  stage.querySelector('.load')?.remove()
   root.classList.add('ready')
   ;(window as any).__toon = { camera, controls, setXray, select, invalidate, robot, play: (on: boolean) => { if (on !== playing) playBtn.click() } }
 }
