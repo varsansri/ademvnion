@@ -299,8 +299,8 @@ TEARDOWNS = [
 {
     'slug': 'mammotion-luba-2-awd', 'updated': '2026-12-22',
     'name': 'Mammotion LUBA 2 AWD', 'brand': 'Mammotion', 'kind': 'Robot lawn mower',
-    'title': 'Inside LUBA 2 AWD (2024) | Free Robot Chip and Price Guide',
-    'description': 'Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and US starting price.',
+    'title': 'Inside LUBA 2 AWD (2024) | Free Robot Chip and Parts Guide',
+    'description': 'Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and mowing specs.',
     'og': "What's inside the Mammotion LUBA 2 AWD (2024)",
     'h1': "What's inside the <span>LUBA 2 AWD</span>",
     'lede': LUBA_ANSWER, 'variants': LUBA_VARIANTS,
@@ -377,7 +377,7 @@ TEARDOWNS = [
     ],
     'qa': [
         ('What processor does the 2024 LUBA 2 AWD use?', 'An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but the chip number is unreadable. The camera processor is also unconfirmed.'),
-        ('How much did the Mammotion LUBA 2 AWD cost?', 'Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series.'),
+        ('How much did the Mammotion LUBA 2 AWD cost?', 'We could not confirm a current maker price for the original 2024 series. Mammotion now lists the later X and HX versions, which are different models.'),
         ('What 4G module is in the LUBA 2 AWD?', 'The test mower carries a Fibocom NL668-AM on a separate board with two antenna connectors.'),
         ('How long can the LUBA 2 AWD mow on one charge?', 'Mammotion lists 120 minutes for the 1000 and 180 minutes for the 3000, 5000 and 10000.'),
     ],

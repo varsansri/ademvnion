@@ -70,8 +70,8 @@ def price_fact(slug, *, wrap_date=False):
     date = row.get('checked', CHECKED)
     if wrap_date:
         date = f'<time datetime="{date}">{date}</time>'
-    link = f' · <a href="{e(source)}">Source</a>, checked {date}' if source and slug != 'so-arm101' else ''
-    return f'<p class="price-fact"><b>Price</b> · {e(row["price"])}{link}</p>'
+    link = f' · <a href="{e(source)}">Source</a>, checked {date}' if source and slug != 'so-arm101' and 'price_value' in row else ''
+    return f'<p class="price-fact"><b>Price</b> · {e(row["price"].replace("Price not", "Not"))}{link}</p>'
 
 
 def head(t):
@@ -339,19 +339,21 @@ for p in (os.path.join(HERE, 'so-arm101', 'index.html'), os.path.join(ROOT, 'ins
 
 # The collection is generated from the same teardown records as the full pages.
 rows = list(ROWS.values())
+# Robots whose own page opens with a 3D model you can turn.
+THREE_D = set(MODELS) | {'unitree-go2', 'so-arm101'}
 cards = []
 for i, r in enumerate(rows):
     url = f"/inside/{r['slug']}/"
     loading = 'eager' if i < 3 else 'lazy'
-    muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] == UNKNOWN else ''
+    muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] in (UNKNOWN, 'Not readable') else ''
     cards.append(f"""<a class="robot-card" data-type="{e(r['group'])}" href="{url}">
-      <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}</p>
+      <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}{'<b class="in3d">3D</b>' if r['slug'] in THREE_D else ''}</p>
       <img class="robot-image" src="{e(r['image'])}" alt="{e(r['image_alt'])}" width="640" height="400" loading="{loading}" decoding="async">
       <h3>{e(r['name'])}</h3>
       <p class="price">{e(r['price'])}</p>
       <dl><dt>Main computer</dt><dd class="{muted}">{e(r['brain'])}</dd></dl>
       <p class="key-parts">{e(r['parts'])}</p>
-      <span class="teardown-link">Full teardown <span aria-hidden="true">&#8599;</span></span>
+      <span class="teardown-link">{'Open the 3D model' if r['slug'] in THREE_D else 'Full teardown'} <span aria-hidden="true">&#8599;</span></span>
     </a>""")
 
 sortable = {'price': 'price_value', 'weight': 'weight_value', 'count': 'count'}

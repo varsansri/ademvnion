@@ -35,7 +35,7 @@ An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but 
 
 ### How much did the Mammotion LUBA 2 AWD cost?
 
-Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series.
+We could not confirm a current maker price for the original 2024 series. Mammotion now lists the later X and HX versions, which are different models.
 
 ### What 4G module is in the LUBA 2 AWD?
 
