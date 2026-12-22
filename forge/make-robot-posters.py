@@ -8,11 +8,14 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path("img/robots")
 OUT.mkdir(exist_ok=True)
+MODELS = ('unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1',
+          'ecovacs-deebot-x8-pro-omni')
 parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--illustrations-only", action="store_true",
                     help="Refresh SVG Open Graph previews without loading the 3D models.")
 mode.add_argument("--r1-only", action="store_true", help="Render only the procedural R1 model.")
+mode.add_argument("--robot", choices=MODELS, help="Render just this robot's card and social preview.")
 parser.add_argument("--port", type=int, default=8777)
 args = parser.parse_args()
 
@@ -26,7 +29,7 @@ with sync_playwright() as p:
         if not args.illustrations_only:
             page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
             page.wait_for_function("typeof window.capture === 'function'")
-            models = ("unitree-r1",) if args.r1_only else ("unitree-g1", "unitree-go2", "unitree-go1", "so-arm101", "unitree-r1")
+            models = ("unitree-r1",) if args.r1_only else (args.robot,) if args.robot else MODELS
             for slug in models:
                 for suffix, width, height in (("card", 640, 400), ("og", 1200, 630)):
                     png = page.evaluate("args => window.capture(...args)", [slug, width, height])
@@ -38,7 +41,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in (() if args.r1_only else ("segway-navimow-x3", "roborock-qrevo-curv-2-flow")):
+        for slug in (() if args.r1_only or args.robot else ("segway-navimow-x3", "roborock-qrevo-curv-2-flow")):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"

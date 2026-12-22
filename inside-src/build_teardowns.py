@@ -19,7 +19,7 @@ from collection import (COMPARISON, COUNT_NOTE, UNKNOWN, CHECKED, ILLUSTRATED,
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 SITE = 'https://ademvnion.com'
-UPDATED = '2026-12-20'
+UPDATED = '2026-12-22'
 CSS = io.open(os.path.join(HERE, 'teardown.css'), encoding='utf-8').read()
 
 STATUS = {
@@ -47,6 +47,7 @@ STATIC_CARDS = [
      'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
 CARD_BLURB = {
+    'ecovacs-deebot-x8-pro-omni': 'Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.',
     'unitree-r1': 'Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.',
     'segway-navimow-x3': 'Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.',
     'roborock-qrevo-curv-2-flow': 'The 5,200 mAh battery, the LiDAR board and every signal on it, and the "Beryl Lite" main board.',
@@ -398,8 +399,8 @@ def compare_markup(a, b):
     return specs + '<div class="pair-shared">' + part_list('Parts they share', shared, 'No identified parts in common.') + '</div><div class="pair-only">' + part_list('Only in ' + a['name'], only_a) + part_list('Only in ' + b['name'], only_b) + '</div>'
 
 pair = f"""<div class="pair-controls">
-<label>Robot A<select id="robot-a" disabled>{options(default_a)}</select></label>
-<label>Robot B<select id="robot-b" disabled>{options(default_b)}</select></label>
+<label>Left<select id="robot-a" disabled>{options(default_a)}</select></label>
+<label>Right<select id="robot-b" disabled>{options(default_b)}</select></label>
 </div><div id="pair-results" aria-live="polite">{compare_markup(default_a, default_b)}</div>{blob}"""
 
 itemlist = {'@context': 'https://schema.org', '@type': 'ItemList',

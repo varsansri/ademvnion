@@ -236,7 +236,7 @@ PAGES = [
         'slug': 'inside',
         'name': 'Inside Real Robots: Free Chip, Price and Spec Comparison',
         'url': SITE + '/inside/',
-        'updated': '2026-12-20',
+        'updated': '2026-12-22',
         'summary': (
             'Every robot, opened up. A free collection of real robot teardowns with a side-by-side comparison '
             'of computer chips, documented prices, connectivity, batteries and parts shared across robots.'),
@@ -320,7 +320,7 @@ for _t in TEARDOWNS:
     _short = '; '.join(f'{a}: {b} ({c})' for a, b, c in _t['short'])
     PAGES.insert(len(PAGES) - 2, {
         'slug': _t['slug'],
-        **({'updated': '2026-12-20'} if _t['slug'] == 'unitree-r1' else {}),
+        'updated': _t.get('updated', '2026-12-20' if _t['slug'] == 'unitree-r1' else UPDATED),
         'name': _t['og'],
         'url': _url,
         'summary': _t['ai']['summary'],

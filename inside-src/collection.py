@@ -17,6 +17,8 @@ HAND_BUILT = [
 ]
 
 SPECS = {
+    'ecovacs-deebot-x8-pro-omni': dict(brain='Rockchip RK3562', connectivity='Wi-Fi, Bluetooth',
+                                      parts='Nidec motor board, roller mop, separate microphone board'),
     'unitree-r1': dict(brain='Rockchip RK3588S2 + RDK X5', connectivity='Wi-Fi 6, Bluetooth 5.2, remote radio',
                        parts='Separate head computer, Realtek RTL8852BU, optional EDU Orin'),
     'unitree-g1': dict(brain='Rockchip RK3588S', connectivity='Wi-Fi 6, Bluetooth, remote radio',
@@ -33,6 +35,12 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'ecovacs-deebot-x8-pro-omni': dict(
+        price='$1,099.99 (out of stock)', price_value=1099.99, weight='5.3 ± 0.1 kg', weight_value=5.3,
+        battery='6,400 mAh (US Pro), 5,200 mAh (test unit)', checked='2026-12-22',
+        sources={'US price, chip, weight and battery': 'https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni',
+                 'Model and wireless setup': 'https://site-static.ecovacs.com/upload/us/file/support/2025/02/12/075606_1778%24DEEBOTX8Family.pdf',
+                 'X8 and X8 Pro differences': 'https://www.ecovacs.com/global/campaign/deebot-x8-family'}),
     'unitree-r1': dict(price='From $4,900 (Air)', price_value=4900, weight='≈27 kg (Air); ≈29 kg (R1/EDU)', weight_value=27,
                        battery='Quick-release lithium battery; ≈1 h', checked='2026-12-20',
                        sources={'Price / weight / runtime / specs': 'https://www.unitree.com/R1/'}),
@@ -76,7 +84,8 @@ COMPARISON = [('name', 'Robot'), ('kind', 'Type'), ('price', 'Price / build cost
 
 COUNT_NOTE = ('Counts are teardown table entries for commercial robots and model parts shown for the arm. '
               'Entries can include groups of parts and components whose markings are unreadable. '
-              'A dash means no reliable figure is available. Prices are US maker listings checked 2026-12-19–20, before tax and shipping; the arm is a build estimate. Specs and internals may vary by version.')
+              'A dash means no reliable figure is available. US maker prices were checked December 19–22, 2026, before tax and shipping. '
+              'The arm is a build estimate. Specs and internals may vary by version.')
 
 
 def robots():

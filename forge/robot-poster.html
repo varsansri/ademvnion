@@ -3,6 +3,7 @@
 <script type="importmap">{"imports":{"three":"/inside-src/node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import * as T from 'three';
+import { posters } from './collection-posters.js';
 import {GLTFLoader} from '/inside-src/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from '/inside-src/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js';
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -73,7 +74,8 @@ async function loadRobot(slug) {
 }
 window.capture = async (slug, width, height) => {
   const arm=slug==='so-arm101', r1=slug==='unitree-r1';
-  const robot=r1 ? (await import('./r1-poster.js')).buildR1() : await loadRobot(slug);
+  const poster=posters[slug];
+  const robot=poster ? poster.build() : r1 ? (await import('./r1-poster.js')).buildR1() : await loadRobot(slug);
   const scene=new T.Scene();scene.background=new T.Color('#0d0f14');scene.add(robot);
   const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
   renderer.setSize(width,height);renderer.setPixelRatio(1);
@@ -86,7 +88,7 @@ window.capture = async (slug, width, height) => {
   const center=box.getCenter(new T.Vector3()), aspect=width/height;
   const camera=new T.OrthographicCamera(-aspect,aspect,1,-1,.001,100);
   camera.up.set(0,0,1);
-  const direction=vector(r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7]).normalize();
+  const direction=vector(poster?.view ?? (r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7])).normalize();
   camera.position.copy(center).addScaledVector(direction,box.getSize(new T.Vector3()).length()*3);
   camera.lookAt(center);camera.updateMatrixWorld(true);
   // Frame actual projected mesh vertices, including the selected home pose.

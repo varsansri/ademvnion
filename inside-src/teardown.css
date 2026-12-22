@@ -1,4 +1,4 @@
-:root{--bg:#07080b;--bg2:#0d0f14;--bg3:#12151c;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#5b6373;--line:#1b1f28;--line2:#262c38;--accent:#7dd3fc;--accent2:#c084fc;--read:#4ade80;--matched:#fbbf24;--hidden:#f87171;--inferred:#c084fc;--gutter:clamp(16px,4vw,40px)}
+:root{--bg:#07080b;--bg2:#0d0f14;--bg3:#12151c;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#5b6373;--line:#1b1f28;--line2:#262c38;--accent:#7dd3fc;--gutter:clamp(16px,4vw,40px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{color-scheme:dark;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
@@ -16,7 +16,6 @@ main{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 70px}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:end;padding:14px 0 6px}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.035em;line-height:1.02;font-weight:650;margin-top:10px}
-h1 span{background:linear-gradient(90deg,#f4f5f7,#9fdcfb 60%,#c9a7fb);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{color:var(--muted);max-width:60ch;margin-top:16px;font-size:16.5px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stat{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#0f1218,#0b0d12);padding:12px 14px}
@@ -72,7 +71,7 @@ p b,li b{color:var(--fg);font-weight:500}
 .bside .blurb{font-size:14px;color:var(--fg)}
 .tg,.ex{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);background:var(--bg3);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;cursor:pointer}
 .tg input{accent-color:var(--accent)}
-.ex input{flex:1;accent-color:var(--accent2)}
+.ex input{flex:1;accent-color:var(--accent)}
 .clist{list-style:none;display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
 .clist button{display:flex;gap:10px;align-items:flex-start;padding:7px 6px}
 .clist b{display:block;color:var(--fg);font-weight:550;font-size:13.5px}
@@ -219,6 +218,7 @@ html:has(> body.teardown){scroll-behavior:auto;scroll-padding-top:72px}
 .teardown :is(.brand,.top nav a,.info a,.crumbs a,.finder a,.bar button,.plist button,summary){min-height:44px;min-width:44px}
 .teardown .crumbs{padding-top:12px}
 .teardown p.crumbs a{min-width:0}
+.teardown p.crumbs a:first-child{padding-left:6px;margin-left:-6px}
 .teardown .crumbs span{display:inline-block}
 .teardown .qa details{padding:0}
 .teardown .qa summary{padding:14px 16px}

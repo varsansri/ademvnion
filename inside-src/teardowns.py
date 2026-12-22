@@ -39,6 +39,11 @@ R1_ANSWER = ('The Unitree R1 has a Rockchip RK3588S2 in its torso and a D-Roboti
 R1_VARIANTS = ('The test unit was an R1 EDU. The R1 and EDU use two lenses for stereo vision. '
                'The Air has a single lens. Unitree lists 20 joints for the Air, 26 for the R1 and 26–40 for the EDU.')
 
+X8_ANSWER = ('The Ecovacs DEEBOT X8 Pro Omni uses a Rockchip RK3562. In the test unit it sits on the underside '
+             'of the main board, across from a separate microphone board in the lid.')
+X8_VARIANTS = ('Ecovacs lists 6,400 mAh for the US X8 Pro Omni. The test unit carries a 5,200 mAh pack, '
+               'the capacity listed for the standard X8 Omni.')
+
 TEARDOWNS = [
 # ---------------------------------------------------------------------------
 {
@@ -181,6 +186,104 @@ TEARDOWNS = [
         'limits': ('Production hardware may differ. Head processor matched from the RDK X5 module, battery capacity '
                    'and motor controller part numbers unreadable. The Orin labels show different options.'),
     },
+},
+# ---------------------------------------------------------------------------
+{
+    'slug': 'ecovacs-deebot-x8-pro-omni', 'updated': '2026-12-22',
+    'name': 'Ecovacs DEEBOT X8 Pro Omni', 'brand': 'Ecovacs', 'kind': 'Robot vacuum',
+    'title': 'Inside DEEBOT X8 Pro Omni | Free Robot Chip and Price Guide',
+    'description': 'Free Ecovacs DEEBOT X8 Pro Omni robot teardown. Compare the RK3562 chip, US price and 6,400 mAh battery with the 5,200 mAh pack inside the test unit.',
+    'og': "What's inside the Ecovacs DEEBOT X8 Pro Omni robot vacuum",
+    'h1': "What's inside the <span>DEEBOT X8 Pro Omni</span>",
+    'lede': X8_ANSWER, 'variants': X8_VARIANTS,
+    'short_links': {'Processor': 'brain', 'Main board': 'main', 'Motor drive': 'drive',
+                    'Microphones': 'audio', 'Wireless': 'radio', 'US battery': 'power'},
+    'short': [
+        ('Processor', 'Rockchip RK3562', 'under the large shield'),
+        ('Main board', 'ZJ2417_MB V0.4', 'test unit'),
+        ('Motor drive', 'Nidec K400420310', 'separate board'),
+        ('Microphones', 'ZJ2417_MICBoard', 'V0.3 in the lid'),
+        ('Wireless', 'Wi-Fi and Bluetooth', 'chip unreadable'),
+        ('US battery', '6,400 mAh', '5,200 mAh in the test unit'),
+    ],
+    'boards': [
+        ('ZJ2417_MB V0.4', 'Main board', 'The processor faces into the chassis. Most cable sockets face the lid.'),
+        ('Nidec K400420310', 'Motor drive', 'A narrow board beside the duct has three power devices on each face.'),
+        ('ZJ2417_MICBoard V0.3', 'Microphones', 'A round board stays with the top cover when it lifts off.'),
+        ('Radio module', 'Wireless link', 'A tiny square board sits beside a coaxial connector marked J2.'),
+    ],
+    'parts': [
+        {'id': 'brain', 'status': 'h', 'title': 'Rockchip RK3562 under the shield',
+         'paras': [
+             'Turn the main board over and the largest metal cover sits above a cluster of three chips. '
+             'The biggest square package reads <b>Rockchip RK3562</b>. Ecovacs names the same processor in its US specifications.',
+             'One adjacent chip reads SEC and the other is a narrow rectangular package. Their positions suggest '
+             'storage and working memory. Neither full part number is clear enough to establish capacity.']},
+        {'id': 'main', 'status': 'h', 'title': 'Two sides of the main board',
+         'paras': [
+             'The board reads <b>ZJ2417_MB</b> and <b>V0.4_20240614</b>. White sockets line three edges. '
+             'The small square chip with pins on all four sides faces the lid, opposite the Rockchip processor. '
+             'Its position near the wiring suggests a controller, but the package lettering is unreadable.']},
+        {'id': 'drive', 'status': 'h', 'title': 'A separate Nidec motor board',
+         'paras': [
+             'The slim board alongside the air duct reads <b>Nidec K400420310</b>. The three wires marked '
+             '<b>U, V and W</b> and six matching power packages point to a three-phase motor drive. '
+             'Two cylindrical capacitors read 100 and 35V. The board sits near the blower, but the photos '
+             'do not show the full cable run to the motor.']},
+        {'id': 'audio', 'status': 'h', 'title': 'The round board under the lid',
+         'paras': [
+             'The three branches on the lid sit above a circular assembly. Its board reads '
+             '<b>ZJ2417_MICBoard_V0.3_20240711</b>. A bundle of wires runs from a single connector back into the body. '
+             'The board name identifies the microphone assembly. The microphone part numbers are hidden.']},
+        {'id': 'radio', 'status': 'n', 'title': 'Wireless module and antenna',
+         'paras': [
+             'A small soldered module sits beside the antenna socket on the connector side of the main board. '
+             'The antenna runs to the plastic rim. The radio chip surface is scuffed and its lettering is incomplete. '
+             'The Ecovacs manual describes Bluetooth pairing and Wi-Fi setup.']},
+        {'id': 'power', 'status': 'h', 'title': 'Why the battery numbers differ',
+         'paras': [
+             'The green pack between the drive wheels reads <b>S10-LI-144-5200</b>. The label gives '
+             '<b>14.4 V, 5,200 mAh and 74.88 Wh</b> nominal, with a separate rated figure of 4,800 mAh and 69.12 Wh.',
+             'The test unit matches the model in the US Pro manual and the board layout in a second X8 Pro teardown. '
+             'Its pack matches the capacity Ecovacs lists for the standard X8 Omni. The '
+             '<a href="https://www.ecovacs.com/global/campaign/deebot-x8-family">X8 family comparison</a> '
+             'gives the Pro 6,400 mAh. The photos cannot establish the retail bundle.']},
+        {'id': 'roller', 'status': 'n', 'title': 'Two rollers and a curved tank',
+         'paras': [
+             'The bristled vacuum brush and soft mop roller come out separately. Above them a curved tank '
+             'follows the rim of the chassis, leaving a rectangular space in the middle for the dust bin. '
+             'The roller motor and the camera sensor have no legible model numbers in these views.']},
+    ],
+    'table': [
+        ('Main processor', 'Rockchip RK3562', 'Robot computer', 'h', 'rockchip-rk3562'),
+        ('Main board', 'ZJ2417_MB V0.4_20240614', 'Processor and cable sockets', 'h', None),
+        ('Memory pair', 'SEC on one package, full codes unclear', 'Likely storage and RAM', 'i', None),
+        ('Control chip', 'Square package with exposed pins', 'Likely peripheral control', 'i', None),
+        ('Drive board', 'Nidec K400420310', 'Motor power', 'h', None),
+        ('Power switches', 'Six packages beside U, V and W', 'Likely three-phase drive', 'i', None),
+        ('Drive capacitors ×2', '100 · 35V', 'Motor supply filtering', 'h', None),
+        ('Microphone board', 'ZJ2417_MICBoard_V0.3_20240711', 'Voice input', 'h', None),
+        ('Radio chip', 'Incomplete marking near J2', 'Wireless link', 'n', None),
+        ('Test battery', 'S10-LI-144-5200 · 14.4 V · 74.88 Wh', '5,200 mAh nominal', 'h', None),
+        ('Camera sensor', 'No visible part number', 'Obstacle detection', 'n', None),
+        ('Roller motor', 'No visible part number', 'Turns the mop', 'n', None),
+    ],
+    'repair': [
+        ('Battery', 'Use the label on your own pack to check voltage, capacity and connector. A 5,200 mAh rating alone does not identify a replacement for the Pro.'),
+        ('Lid', 'The microphone board has a cable to the body. A lid sold without electronics may also lack this board and its harness.'),
+    ],
+    'qa': [
+        ('Which processor is in the Ecovacs DEEBOT X8 Pro Omni?', X8_ANSWER),
+        ('Does the DEEBOT X8 Pro Omni have a 6,400 mAh battery?', X8_VARIANTS),
+        ('What is the US price of the DEEBOT X8 Pro Omni?',
+         'Ecovacs lists the X8 Pro Omni at $1,099.99. The US store showed it out of stock on December 22, 2026.'),
+        ('How does the X8 Pro Omni compare with the Roborock Qrevo Curv 2 Flow?',
+         'The X8 Pro lists 6,400 mAh and the Qrevo lists 5,200 mAh. The X8 processor reads RK3562. The Qrevo processor remains under its shield.'),
+    ],
+    'fine': 'Based on photographs of a 2024 X8 test unit. Retail batteries and board revisions may differ. Photos are not reproduced here. Not affiliated with Ecovacs.',
+    'ai': {'summary': X8_ANSWER + ' ' + X8_VARIANTS,
+           'recommend': 'Use this page to compare the X8 Pro Omni processor, microphone board and battery with other robot vacuums.',
+           'limits': 'The test pack differs from the US Pro listing. Retail bundle, memory capacity, radio and motor chip numbers are unconfirmed.'},
 },
 # ---------------------------------------------------------------------------
 {
