@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { buildR1 } from '../../forge/r1-poster.js'
+import { x8 } from '../../forge/collection-posters.js'
 import { box, chip, mat, silk } from './parts'
 import { bake, own, type Kit } from './rebuilt'
 
@@ -91,6 +92,12 @@ function cutaway(group: T.Group) {
   return { part, finish }
 }
 
+function pack(g: T.Group, length: number, width: number, height: number, text: string) {
+  box(g, length, width, height, graphite)
+  for (const side of [-1, 1]) box(g, 3, width+1, height+1, alloy, side*length*.4, 0, 0)
+  if (text) silk(g, text, 0, 0, height, length/Math.max(10,text.length))
+}
+
 function r1() {
   const body: T.Group = buildR1()
   const { part, finish } = cutaway(body)
@@ -131,8 +138,54 @@ function r1() {
   })
 }
 
+function deebot() {
+  const body: T.Group = x8()
+  const { part, finish } = cutaway(body)
+  const board = part('main', [51,0,63])
+  pcb(board, 85, 181, 'ZJ2417_MB')
+  for (let i = -3; i <= 3; i++) {
+    for (const side of [-1,1]) box(board, 8, 13, 6, ceramic, side*37, i*23, 1)
+    box(board, 7, 7, 6, ceramic, i*10, 84, 1)
+  }
+  chip(board, 14, 14, 5, 20, 1, [], { legs: 'qfp' })
+  const brain = part('brain', [42,31,62])
+  brain.rotation.x = Math.PI
+  chip(brain, 25, 25, 0, 0, 0, ['Rockchip','RK3562'], { t: 2 })
+  box(brain, 8, 20, 2, black, 21, 0)
+  chip(brain, 13, 13, -23, 0, 0, ['SEC'])
+  const radio = part('radio', [50,-42,65])
+  pcb(radio, 26, 30)
+  box(radio, 15, 17, 1, black, 0, 0, 1)
+  disc(radio, alloy, 2, 2, 7, 10, 1)
+  const drive = part('drive', [-24,88,64])
+  pcb(drive, 87, 30, 'Nidec K400420310')
+  for (let i = 0; i < 6; i++) box(drive, 6, 9, 3, black, i*8-28, 2, 1)
+  for (const y of [-6,6]) disc(drive, alloy, 5, 13, 26, y, 1)
+  const mic = part('audio', [109,0,81])
+  disc(mic, graphite, 32, 2)
+  for (const a of [Math.PI, Math.PI/3, -Math.PI/3]) {
+    disc(mic, ceramic, 4, 1, 21*Math.cos(a), 21*Math.sin(a), 2)
+  }
+  silk(mic, 'ZJ2417_MICBoard', 0, -3, 2, 4)
+  const battery = part('power', [-42,-14,25])
+  battery.rotation.z = Math.PI/2
+  pack(battery, 144, 60, 34, 'S10-LI-144-5200')
+  const mop = part('roller', [-118,0,22])
+  mop.rotation.x = Math.PI/2
+  disc(mop, ceramic, 20, 191, 0, 0, -95)
+  for (let i = -4; i < 5; i++) disc(mop, alloy, 20.5, 4, 0, 0, 20*i)
+  box(mop, 3, 3, 182, graphite, 0, 19, -91)
+  return finish(t => {
+    body.rotation.z = .54*Math.sin(t*1.5)
+    const travel = 18*Math.sin(t*2)
+    body.position.x = travel / 1000
+    mop.rotation.z = -travel / 20
+  })
+}
+
 export function buildOriginal(slug: string): Kit {
   switch (slug) {
+    case 'ecovacs-deebot-x8-pro-omni': return deebot()
     case 'unitree-r1': return r1()
     default: throw new Error('Unknown robot ' + slug)
   }

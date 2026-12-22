@@ -1,6 +1,6 @@
-// Original build-time poster geometry. X points forward, Z points up.
+// Shared exterior models for the card renders and live viewers. X forward, Z up.
 import * as T from 'three'
-import { RoundedBoxGeometry } from '/inside-src/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 const finish = (color, roughness = .6) => new T.MeshStandardMaterial({ color, roughness })
 const shell = finish(0xd1d4d8), silver = finish(0x9399a1, .38), trim = finish(0x585d65)
@@ -34,7 +34,7 @@ function studio() {
   return { body, panel, cylinder, rod }
 }
 
-function x8() {
+export function x8() {
   const { body, panel, cylinder, rod } = studio()
   function disc(mat, r, z, h) { cylinder(mat, 0, 0, z, r, h, 'z', 144) }
   disc(rubber, 155, 16, 19)
