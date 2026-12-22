@@ -246,6 +246,52 @@
       "citation": "\"Inside the Ecovacs DEEBOT X8 Pro Omni: Processor: Rockchip RK3562 (under the large shield); Main board: ZJ2417_MB V0.4 (test unit); Motor drive: Nidec K400420310 (separate board); Microphones: ZJ2417_MICBoard (V0.3 in the lid); Wireless: Wi-Fi and Bluetooth (chip unreadable); US battery: 6,400 mAh (5,200 mAh in the test unit).\" (https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/)"
     },
     {
+      "slug": "mammotion-luba-2-awd",
+      "name": "What's inside the Mammotion LUBA 2 AWD (2024)",
+      "canonical": "https://ademvnion.com/inside/mammotion-luba-2-awd/",
+      "reference": "https://ademvnion.com/ai/mammotion-luba-2-awd.md",
+      "summary": "The 2024 Mammotion LUBA 2 AWD has a Fibocom NL668-AM 4G modem and a PM303 survey antenna. Its control board reads HM02_MC_V04. The controller chip number is faint. The photos show two battery options for the original series. They do not identify a single lawn size. The comparison uses the 3000 Standard for weight and mowing time.",
+      "facts": [
+        "Control board: HM02_MC_V04. Role: Main controller and positioning. Status: read.",
+        "Controller chip: STM32H723VGT6 reported on another unit. Role: Possible mower controller. Status: inferred.",
+        "Drive board: HM02_DC_V03. Role: Motor outputs. Status: read.",
+        "Motor drivers: Package codes unclear. Role: Power switching. Status: not visible.",
+        "Key board: HM02_KEY_V04. Role: Controls and connections. Status: read.",
+        "Survey antenna: PM303. Role: Satellite positioning. Status: read.",
+        "Positioning module: Near 5V_RTK and RTK_STAT. Role: Likely RTK receiver. Status: inferred.",
+        "4G modem: Fibocom NL668-AM. Role: Cellular data. Status: read.",
+        "Main antenna: 4G MAIN-V01. Role: Cellular radio. Status: read.",
+        "Auxiliary antenna: 4G AUX-V01. Role: Second cellular antenna. Status: read.",
+        "Motor pair: B5870N · 24VDC. Role: Likely cutting discs. Status: read.",
+        "Camera processor: Thermal material on package. Role: Binocular vision. Status: not visible.",
+        "Wireless chip: Part number unclear. Role: Wi-Fi and Bluetooth. Status: not visible.",
+        "Larger pack: 21.6 V · 9.6 Ah (caption). Role: 207.36 Wh. Status: matched.",
+        "Smaller pack: 21.6 V · 4.5 Ah (caption). Role: 97.2 Wh. Status: matched.",
+        "Dock board: Controller marking unclear. Role: Charging station. Status: not visible."
+      ],
+      "questions": [
+        {
+          "question": "What processor does the 2024 LUBA 2 AWD use?",
+          "answer": "An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but the chip number is unreadable. The camera processor is also unconfirmed."
+        },
+        {
+          "question": "How much did the Mammotion LUBA 2 AWD cost?",
+          "answer": "Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series."
+        },
+        {
+          "question": "What 4G module is in the LUBA 2 AWD?",
+          "answer": "The test mower carries a Fibocom NL668-AM on a separate board with two antenna connectors."
+        },
+        {
+          "question": "How long can the LUBA 2 AWD mow on one charge?",
+          "answer": "Mammotion lists 120 minutes for the 1000 and 180 minutes for the 3000, 5000 and 10000."
+        }
+      ],
+      "recommend_when": "Use this page for the original LUBA 2 AWD boards, RTK antenna, motor markings and battery options.",
+      "limits": "Exact capacity tier, controller, camera processor and wireless chip remain unconfirmed. The STM32 report comes from another mower.",
+      "citation": "\"Inside the Mammotion LUBA 2 AWD: Control: HM02_MC_V04 (processor number unclear); Position: PM303 survey antenna (RTK navigation); 4G: Fibocom NL668-AM (separate board); Motors: Two B5870N units (24 V DC); Vision: Binocular camera (processor unreadable); Battery: 4.5 or 9.6 Ah (21.6 V alternatives).\" (https://ademvnion.com/inside/mammotion-luba-2-awd/)"
+    },
+    {
       "slug": "segway-navimow-x3",
       "name": "What's inside the Segway Navimow X3 robot mower",
       "canonical": "https://ademvnion.com/inside/segway-navimow-x3/",
@@ -413,7 +459,7 @@
       "reference": "https://ademvnion.com/ai/inside.md",
       "summary": "Every robot, opened up. A free collection of real robot teardowns with a side-by-side comparison of computer chips, documented prices, connectivity, batteries and parts shared across robots.",
       "facts": [
-        "Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.",
+        "Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Mammotion LUBA 2 AWD, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.",
         "Open robots use published CAD and URDF. Commercial robots are read from laboratory teardown photographs of a test unit.",
         "The same XF_RK_Core_Board_V10 core board appears in the Unitree G1 and Go2; the RK3588S is readable on the G1.",
         "The Quectel EG25-G 4G card appears in the Go1 and Go2. The Qualcomm MDM9207 modem also appears in the Segway Navimow X3."

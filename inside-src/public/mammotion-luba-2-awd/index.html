@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside LUBA 2 AWD (2024) | Free Robot Chip and Price Guide</title>
+<meta name="description" content="Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and US starting price.">
+<link rel="canonical" href="https://ademvnion.com/inside/mammotion-luba-2-awd/">
+<meta name="theme-color" content="#07080b">
+<meta property="og:site_name" content="Ademvnion">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ademvnion.com/inside/mammotion-luba-2-awd/">
+<meta property="og:title" content="What&#x27;s inside the Mammotion LUBA 2 AWD (2024)">
+<meta property="og:description" content="Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and US starting price.">
+<meta property="og:image" content="https://ademvnion.com/img/robots/mammotion-luba-2-awd-og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mammotion LUBA 2 AWD rendered from our 3D model">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What&#x27;s inside the Mammotion LUBA 2 AWD (2024)">
+<meta name="twitter:description" content="Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and US starting price.">
+<meta name="twitter:image" content="https://ademvnion.com/img/robots/mammotion-luba-2-awd-og.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"},{"@type":"ListItem","position":3,"name":"Mammotion LUBA 2 AWD","item":"https://ademvnion.com/inside/mammotion-luba-2-awd/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What processor does the 2024 LUBA 2 AWD use?","acceptedAnswer":{"@type":"Answer","text":"An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but the chip number is unreadable. The camera processor is also unconfirmed."}},{"@type":"Question","name":"How much did the Mammotion LUBA 2 AWD cost?","acceptedAnswer":{"@type":"Answer","text":"Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series."}},{"@type":"Question","name":"What 4G module is in the LUBA 2 AWD?","acceptedAnswer":{"@type":"Answer","text":"The test mower carries a Fibocom NL668-AM on a separate board with two antenna connectors."}},{"@type":"Question","name":"How long can the LUBA 2 AWD mow on one charge?","acceptedAnswer":{"@type":"Answer","text":"Mammotion lists 120 minutes for the 1000 and 180 minutes for the 3000, 5000 and 10000."}}]}</script>
+<!-- Umami. Every page needs its own copy: static builds, no shared include. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="473ac96b-268f-4710-9840-e8f27f67fac9"></script>
+<script defer src="/hb.js" data-site="ademvnion" data-host="https://hanubees.com"></script>
+<link rel="icon" href="/img/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/img/icon-48.png" sizes="48x48">
+<link rel="icon" type="image/png" href="/img/icon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/img/icon-192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/img/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+:root{--bg:#07080b;--bg2:#0d0f14;--bg3:#12151c;--fg:#f4f5f7;--muted:#9aa3b2;--dim:#5b6373;--line:#1b1f28;--line2:#262c38;--accent:#7dd3fc;--gutter:clamp(16px,4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--gutter);height:56px;border-bottom:1px solid var(--line);background:#07080bcc;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px;text-decoration:none;color:var(--fg)}
+.brand em{font-style:normal;color:var(--muted)}
+.mark{width:26px;height:26px;object-fit:contain;display:block}
+.top nav{display:flex;gap:18px;font-size:13px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--fg)}
+main{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 70px}
+.crumbs{font-size:12px;color:var(--dim);padding-top:26px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:end;padding:14px 0 6px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.035em;line-height:1.02;font-weight:650;margin-top:10px}
+.lede{color:var(--muted);max-width:60ch;margin-top:16px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#0f1218,#0b0d12);padding:12px 14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;font-weight:650}
+.stat span{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px;box-shadow:0 0 10px var(--c)}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.025em;margin:64px 0 6px;font-weight:650}
+.sub{color:var(--muted);max-width:70ch}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+p{color:var(--muted);max-width:72ch}
+p b,li b{color:var(--fg);font-weight:500}
+
+/* 3D stages */
+.viewer,.bench{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;margin-top:18px}
+.stage3d{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:radial-gradient(110% 85% at 50% 15%,#161b27,#090b10 72%);min-height:340px;touch-action:pan-y}
+.stage3d::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(80% 70% at 50% 60%,#000,transparent);pointer-events:none}
+.viewer .stage3d{aspect-ratio:16/10}
+.bench .stage3d{aspect-ratio:16/11}
+.stage3d canvas{position:relative;display:block;width:100%!important;height:100%!important;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:13px}
+.ready .load{display:none}
+.failed .load::after{content:" — could not load the 3D view."}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c);background:#07080bd9;color:var(--fg);font:600 11px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #07080b55,0 0 14px -2px var(--c);transition:width .15s,height .15s,background .15s}
+.pin:hover,.pin.on{background:var(--c);color:#07080b}
+.pin.stem::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;background:linear-gradient(var(--c),transparent);transform:translateX(-50%)}
+.pin.stem::before{content:"";position:absolute;left:50%;top:calc(100% + 12px);width:5px;height:5px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
+#go2-3d.xr .pin:not(.on){width:12px;height:12px;font-size:0;background:var(--c);border-color:#07080b}
+.bar{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.bar button{font:inherit;cursor:pointer;background:#12151ce6;border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:7px 13px;font-size:13px;backdrop-filter:blur(6px)}
+.bar button:hover,.bar button.on{color:var(--fg);border-color:var(--accent)}
+.bar button.on{background:#0f1a24;box-shadow:0 0 16px -4px var(--accent)}
+.hint{position:absolute;right:12px;top:10px;font-size:11.5px;color:var(--dim);pointer-events:none}
+.side3d{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:auto}
+.info h3{font-size:16px;margin:4px 0}
+.info p{font-size:13.5px;margin-top:4px}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{color:var(--c);border:1px solid var(--c);border-radius:99px;padding:1px 8px;letter-spacing:.06em}
+.plist{list-style:none;border-top:1px solid var(--line);padding-top:8px;display:grid;gap:2px}
+.plist button,.clist button{font:inherit;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:var(--muted);border-radius:8px}
+.plist button{font-size:13px;padding:5px 6px;display:flex;gap:8px;align-items:center}
+.plist button:hover,.plist button.on,.clist button:hover,.clist button.on{background:var(--bg3);color:var(--fg)}
+.plist i,.clist i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--c,var(--accent));display:grid;place-items:center;font-size:10.5px;font-weight:600;color:var(--fg)}
+
+.btabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:18px;scrollbar-width:thin}
+.btabs button{flex:none;font:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:13px}
+.btabs button i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.btabs button:hover{color:var(--fg)}
+.btabs button.on{color:var(--fg);border-color:var(--accent);background:#0f1a24}
+.bench .bside{max-height:100%}
+.bside .blurb{font-size:14px;color:var(--fg)}
+.tg,.ex{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);background:var(--bg3);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;cursor:pointer}
+.tg input{accent-color:var(--accent)}
+.ex input{flex:1;accent-color:var(--accent)}
+.clist{list-style:none;display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.clist button{display:flex;gap:10px;align-items:flex-start;padding:7px 6px}
+.clist b{display:block;color:var(--fg);font-weight:550;font-size:13.5px}
+.clist small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.clist button:not(.on) small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* content */
+.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.short div{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0f1218,#0b0d12);padding:14px 16px}
+.short span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.short b{display:block;font-size:16px;margin-top:5px;font-weight:600}
+.short small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+figure.map{border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:14px;margin-top:14px}
+figure.map .scroll{overflow-x:auto}
+figure.map svg{width:100%;min-width:640px;height:auto;display:block}
+figure.map figcaption{font-size:12.5px;color:var(--dim);margin-top:8px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.part{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg2);scroll-margin-top:80px}
+.part:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.part h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.conf{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.conf.h{color:var(--read)}.conf.m{color:var(--matched)}.conf.x{color:var(--hidden)}.conf.i{color:var(--inferred)}
+.part p{margin-top:6px;font-size:14px}
+.part ul{margin:8px 0 0 18px;color:var(--muted);font-size:13.5px}
+.part .see{display:inline-block;margin-top:10px;font-size:12.5px;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit}
+.part .see:hover{color:var(--fg);border-color:var(--accent)}
+.callout{border:1px solid #4a2a2a;background:linear-gradient(180deg,#1a0f10,#120b0c);padding:18px 20px;border-radius:16px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.callout .ico{width:42px;height:42px;border-radius:10px;background:repeating-linear-gradient(135deg,#3a3c42 0 3px,#2c2e33 3px 6px);border:1px solid #55585f}
+.callout p{color:#e2c9c9}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--bg2)}
+td{color:var(--muted)}
+td:first-child{color:var(--fg)}
+tr:last-child td{border-bottom:0}
+td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.qa details{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:13px 16px;margin-top:8px}
+.qa summary{cursor:pointer;font-weight:500}
+.qa details p{margin-top:8px;font-size:14px}
+.fine{font-size:12.5px;color:var(--dim);margin-top:10px;max-width:none}
+.fine a{color:var(--muted)}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.parts{grid-template-columns:1fr}}
+@media (max-width:820px){.viewer,.bench{grid-template-columns:minmax(0,1fr)}.viewer .stage3d,.bench .stage3d{aspect-ratio:4/3.3}.side3d{max-height:none}.hint{display:none}}
+@media (max-width:560px){.top nav a:first-child{display:none}.part h3{flex-direction:column;gap:4px}.stats{grid-template-columns:1fr 1fr}}
+/* One sheet: no borders or divider lines except on buttons.
+   Panels are a faint lift in tone; lists and tables are held by space. */
+.top{border-bottom:0}
+.stat,.short div{border:0;background:rgba(255,255,255,.03)}
+.stage3d{border:0}
+.side3d,figure.map,.part,.qa details{border:0;background:rgba(255,255,255,.028)}
+.part:target{box-shadow:none;background:rgba(125,211,252,.07)}
+.plist,.clist{border-top:0;padding-top:2px}
+.chip{border:0;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.conf{border:0;background:color-mix(in srgb,currentColor 14%,transparent)}
+.plist i,.clist i{border:0;background:color-mix(in srgb,var(--c,var(--accent)) 22%,transparent)}
+.callout{border:0}
+.callout .ico{border:0}
+.tablewrap{border:0;background:rgba(255,255,255,.02)}
+th,td{border-bottom:0}
+th{background:rgba(255,255,255,.035)}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.stage3d::before{display:none}
+.stage3d{min-width:0;width:100%}
+.fine a,.crumbs a,p a{text-decoration:none;color:var(--accent)}
+/* Type: Space Mono for titles, labels and highlights; Space Grotesk for reading. */
+@font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(/fonts/space-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(/fonts/space-mono-700.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2")}
+body{font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,h5,.eyebrow,.brand,th{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+h1,h2{font-weight:700;letter-spacing:-.045em}
+h3{font-weight:700;letter-spacing:-.02em}
+.eyebrow,.brand,th{letter-spacing:.06em}
+h1{font-size:clamp(30px,4.7vw,52px);line-height:1.05}
+h2{font-size:clamp(21px,2.4vw,28px)}
+.stat b,.short span,.short b,.chip,.conf,.bar button,.btabs button,.part .see,.qa summary,.side3d .k,.hint{font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace}
+.stat b{font-weight:700;letter-spacing:-.03em}
+.short span{letter-spacing:.06em}
+.short b{font-weight:700;font-size:15px}
+
+/* Generated teardowns only. Keep these rules out of the hand-built Go2 page. */
+html:has(> body.teardown){scroll-behavior:auto;scroll-padding-top:72px}
+.teardown :is(.part,tr[id^="component-"]){scroll-margin-top:0}
+.teardown th,.teardown :is(.crumbs,.fine,.conf,.hint,.k),.teardown .short span,.teardown .boards span,.teardown .more span{
+  font:500 14px/1.5 "Space Grotesk",system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--muted)
+}
+.teardown .price-fact time{white-space:nowrap}
+.teardown :is(.part p,.part ul,.repair p,.qa p,.variants,.board-list p){
+  max-width:65ch;font-size:1rem;line-height:1.55;text-wrap:pretty
+}
+.teardown :is(.part,.boards,.same,.callout,.short,.stat,.board-list){overflow-wrap:anywhere}
+.teardown :is(h1,h2,h3){text-wrap:balance}
+.teardown .part h3{flex-wrap:wrap;row-gap:4px}
+.teardown .part .conf{color:var(--fg)}
+.teardown .variants{margin-top:12px}
+.teardown .hero:has(.finder){align-items:start}
+.teardown .hero:has(.finder) .lede{font-size:1.125rem;line-height:1.5;color:var(--fg);text-wrap:balance}
+.teardown .finder div{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.teardown .finder h2{font-size:1.375rem;margin:0}
+.teardown .finder a{display:flex;align-items:center;gap:8px;text-decoration:none}
+.teardown .finder>a{display:grid;grid-template-columns:1fr auto auto;font-size:1rem}
+.teardown .finder>a span:first-child{color:var(--muted)}
+.teardown .finder b{font-weight:550}
+.teardown .board-list{margin-top:16px;display:grid;gap:20px;font-size:1rem}
+.teardown .board-list div{display:grid;grid-template-columns:1.2fr 1fr 2.4fr;gap:4px 24px}
+.teardown .board-list span{color:var(--muted)}
+.teardown .confidence-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:14px 0 24px}
+.teardown .confidence-key div{display:grid;grid-template-columns:8rem 1fr}
+.teardown .confidence-key dt{font-weight:600}
+.teardown .confidence-key dd{color:var(--muted)}
+.teardown i.st.n{opacity:.5}
+.teardown table{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.teardown tbody th{font-weight:600;color:var(--fg);background:none}
+.teardown tbody tr:nth-child(even) th{background:rgba(255,255,255,.018)}
+.teardown tbody tr:target th{background:rgba(125,211,252,.09)}
+.teardown td:last-child{white-space:nowrap}
+.teardown td span{display:none}
+@media(max-width:980px){
+  .teardown .hero{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .teardown .hero:has(.finder){padding-top:4px}
+  .teardown .hero:has(.finder) .lede{text-wrap:pretty}
+  .teardown .finder{max-width:520px}
+  .teardown .confidence-key{grid-template-columns:1fr}
+  .teardown .board-list div{grid-template-columns:1fr auto}
+  .teardown .board-list p{grid-column:1/-1}
+}
+@media(max-width:720px){
+  .teardown .board-list div{grid-template-columns:1fr;gap:0}
+  .teardown .board-list span{font-size:14px;margin-bottom:4px}
+  .teardown .confidence-key div{grid-template-columns:7.25rem 1fr}
+  .teardown thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .teardown :is(table,tbody){display:block}
+  .teardown tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:16px}
+  .teardown tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+  .teardown tbody tr:target{background:rgba(125,211,252,.09)}
+  .teardown .tablewrap tbody tr :is(td,th){padding:0;background:none}
+  .teardown tbody th{font-size:1rem;margin-bottom:4px}
+  .teardown td:last-child{grid-area:1/2;color:var(--fg)}
+  .teardown td:not(:last-child){grid-column:1/-1;display:grid;grid-template-columns:6.25rem minmax(0,1fr);color:var(--fg)}
+  .teardown td span{display:block;color:var(--muted)}
+}
+.teardown .top nav a,.teardown .info a,.teardown .crumbs a{display:inline-flex;align-items:center}
+.teardown :is(.brand,.top nav a,.info a,.crumbs a,.finder a,.bar button,.plist button,summary){min-height:44px;min-width:44px}
+.teardown .crumbs{padding-top:12px}
+.teardown p.crumbs a{min-width:0}
+.teardown p.crumbs a:first-child{padding-left:6px;margin-left:-6px}
+.teardown .crumbs span{display:inline-block}
+.teardown .qa details{padding:0}
+.teardown .qa summary{padding:14px 16px}
+.teardown .qa details p{margin:0;padding:0 16px 16px}
+.teardown :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.teardown .more a,.teardown .pin{transition:none}
+.teardown :is(a,summary,button):active{background-color:rgba(255,255,255,.12)}
+.teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .teardown .finder a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .teardown :is(.brand,.top nav a,.bar button,.more a):active{transform:none}
+}
+@media(max-width:380px){
+  .teardown .top,.teardown .top nav{gap:10px}
+  .teardown .brand{gap:5px;letter-spacing:0}
+  .teardown .finder>a{font-size:15px;gap:5px}
+  .teardown .bar button{padding-inline:9px}
+}
+
+/* ---- Teardown template additions (build_teardowns.py) ---- */
+:root{--unseen:#8a93a3}
+.conf.n{color:var(--unseen)}
+.legend i.n{--c:var(--unseen)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:14px}
+.boards div{background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px}
+.boards b{display:block;font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--fg);word-break:break-word}
+.boards span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:4px;font-family:"Space Mono",ui-monospace,monospace}
+.boards p{font-size:13.5px;margin-top:8px}
+.same{list-style:none;display:grid;gap:8px;margin-top:14px}
+.same li{background:rgba(255,255,255,.028);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted)}
+.same li b{color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;font-weight:700}
+.same a{color:var(--accent);text-decoration:none}
+.repair{display:grid;gap:10px;margin-top:14px}
+.repair div{background:rgba(125,211,252,.05);border-radius:14px;padding:14px 18px}
+.repair h3{font-size:15px}
+.repair p{font-size:14px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.more a{display:block;text-decoration:none;background:rgba(255,255,255,.028);border-radius:14px;padding:14px 16px;transition:background .2s}
+@media(hover:hover) and (pointer:fine){.more a:hover{background:rgba(255,255,255,.05)}}
+.more span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:"Space Mono",ui-monospace,monospace}
+.more b{display:block;color:var(--fg);font-family:"Space Mono",ui-monospace,monospace;margin-top:4px}
+.more small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.callout.plain{grid-template-columns:1fr}
+
+/* ---- One colour, shapes not colours ----
+   Status is carried by shape: Read = solid circle, Matched = half circle,
+   Ground blank = solid square, Inferred = diamond, Not visible = faint circle. */
+:root{--read:#e9edf3;--matched:#e9edf3;--hidden:#e9edf3;--inferred:#e9edf3;--unseen:#e9edf3}
+h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent);-webkit-text-fill-color:currentColor}
+i.st{display:inline-block;flex:none;width:9px;height:9px;margin-right:7px;vertical-align:0;background:#e9edf3;border-radius:50%;box-shadow:none}
+i.st.m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+i.st.x{border-radius:2px}
+i.st.i{border-radius:1px;transform:rotate(45deg) scale(.82)}
+i.st.n{opacity:.3}
+.legend i.st{box-shadow:none}
+.conf,.conf.h,.conf.m,.conf.x,.conf.i,.conf.n{color:var(--muted);background:rgba(255,255,255,.06)}
+.conf i.st{width:7px;height:7px;margin-right:6px}
+.chip{color:var(--fg);background:rgba(255,255,255,.07)}
+.chip i.st{width:7px;height:7px;margin-right:6px}
+.callout{background:rgba(255,255,255,.028);grid-template-columns:1fr}
+.callout p{color:var(--muted)}
+.callout .ico{display:none}
+.pin.s-m{background:linear-gradient(90deg,rgba(233,237,243,.3) 50%,#07080bd9 50%)}
+.pin.s-x{border-radius:6px}
+.pin.s-i{border-radius:50% 5px 50% 5px}
+.pin.s-n{opacity:.6}
+.pin.on,.pin:hover{background:var(--fg);color:#07080b}
+.plist i.s-x,.clist i.s-x{border-radius:5px}
+.plist i.s-i,.clist i.s-i{border-radius:50% 4px 50% 4px}
+.plist i.s-m,.clist i.s-m{background:linear-gradient(90deg,rgba(233,237,243,.34) 50%,rgba(233,237,243,.08) 50%)}
+.btabs button i{box-shadow:none;background:#e9edf3}
+.btabs button i.s-x{border-radius:2px}
+.btabs button i.s-i{border-radius:1px;transform:rotate(45deg) scale(.85)}
+.btabs button i.s-m{background:linear-gradient(90deg,#e9edf3 50%,rgba(233,237,243,.22) 50%)}
+.price-fact{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+tr[id^="component-"]{scroll-margin-top:90px}
+tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
+
+</style>
+</head>
+<body class="teardown">
+<header class="top">
+  <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>
+  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>
+</header>
+<main>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>Mammotion LUBA 2 AWD</span></p>
+  <section class="hero">
+    <div>
+      <h1>What's inside the <span>LUBA 2 AWD</span></h1>
+      <p class="lede">The 2024 Mammotion LUBA 2 AWD has a Fibocom NL668-AM 4G modem and a PM303 survey antenna. Its control board reads HM02_MC_V04. The controller chip number is faint.</p>
+      <p class="variants">The photos show two battery options for the original series. They do not identify a single lawn size. The comparison uses the 3000 Standard for weight and mowing time.</p>
+      <p class="price-fact"><b>Price</b> · From $2,099 (historical) · <a href="https://us.mammotion.com/blogs/news/mammotion-luba-2-can-it-replace-my-lawn-guy">Source</a>, checked <time datetime="2026-12-22">2026-12-22</time></p>
+    </div>
+    <nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2><a href="#parts-table">All 16 entries <span aria-hidden="true">↓</span></a></div><a href="#p-control"><span>Control</span><b>HM02_MC_V04</b><span aria-hidden="true">↓</span></a><a href="#p-position"><span>Position</span><b>PM303 survey antenna</b><span aria-hidden="true">↓</span></a><a href="#p-modem"><span>4G</span><b>Fibocom NL668-AM</b><span aria-hidden="true">↓</span></a><a href="#p-drive"><span>Motors</span><b>Two B5870N units</b><span aria-hidden="true">↓</span></a><a href="#p-vision"><span>Vision</span><b>Binocular camera</b><span aria-hidden="true">↓</span></a><a href="#p-power"><span>Battery</span><b>4.5 or 9.6 Ah</b><span aria-hidden="true">↓</span></a></nav>
+  </section>
+
+  <h2>The boards</h2>
+  <div class="board-list"><div><b>HM02_MC_V04</b><span>Main control</span><p>The square controller sits below two small modules and a long connector.</p></div><div><b>HM02_DC_V03</b><span>Motor drive</span><p>Repeated banks of power components run along the edges.</p></div><div><b>HM02_KEY_V04</b><span>Controls</span><p>A long central header is surrounded by smaller sockets.</p></div><div><b>Fibocom carrier</b><span>Cellular data</span><p>A separate board carries the modem and two antenna sockets.</p></div></div>
+
+  <h2>Every part, and how sure we are</h2>
+  <dl class="confidence-key"><div><dt><i class="st h" aria-hidden="true"></i>Read</dt><dd>The marking is legible.</dd></div><div><dt><i class="st m" aria-hidden="true"></i>Matched</dt><dd>Other evidence identifies the part.</dd></div><div><dt><i class="st i" aria-hidden="true"></i>Inferred</dt><dd>The evidence suggests a likely identity or role.</dd></div><div><dt><i class="st n" aria-hidden="true"></i>Not visible</dt><dd>The marking is hidden or too small to read.</dd></div></dl>
+  <div class="parts">
+  <article class="part" id="p-control">
+    <h3>Three boards with different jobs <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
+    <p>The main board reads <b>HM02_MC_V04</b>. A second board marked <b>HM02_DC_V03</b> has heavy power connections. The narrow <b>HM02_KEY_V04</b> board has rows of small plugs around a central header.</p>
+  </article>
+  <article class="part" id="p-chip">
+    <h3>Why the controller number is tentative <span class="conf i"><i class="st i" aria-hidden="true"></i>Inferred</span></h3>
+    <p>An <a href="https://www.reddit.com/r/mammotion/comments/1cmhpp4">owner who opened another LUBA 2</a> reported an STM32H723VGT6. The square chip on this control board has a faint logo and pins on all four sides. Its lettering is too weak to confirm that part number. The same owner reported a different antenna model.</p>
+  </article>
+  <article class="part" id="p-position">
+    <h3>PM303 survey antenna and RTK connections <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
+    <p>A square patch sits on a round green board. Its label reads <b>Survey Antenna</b> and <b>Model: PM303</b>. On the main board, the labels <b>5V_RTK</b> and <b>RTK_STAT</b> flank a small blue module. Mammotion combines satellite positioning with the two cameras. The receiver chip number is unclear.</p>
+  </article>
+  <article class="part" id="p-modem">
+    <h3>Fibocom NL668-AM on its own board <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
+    <p>The 4G module reads <b>Fibocom NL668-AM</b>. Its carrier has a SIM connector and antenna sockets marked ANT_M and ANT_D. Two separate antenna strips read <b>4G MAIN-V01</b> and <b>4G AUX-V01</b>.</p><p>The <a href="/inside/segway-navimow-x3/#component-quectel-ec25">Navimow X3</a> also has 4G, but its modem is a Quectel EC25.</p>
+  </article>
+  <article class="part" id="p-drive">
+    <h3>Two 24 V motors below the springs <span class="conf h"><i class="st h" aria-hidden="true"></i>Read</span></h3>
+    <p>Two round motor housings sit under the sprung frame. Both read <b>B5870N</b> and <b>24VDC</b>. Their position suggests the two cutting discs. The separate drive board has groups of switching devices beside the motor outputs. The driver IC markings are too small to read.</p>
+  </article>
+  <article class="part" id="p-vision">
+    <h3>Camera board and wireless link <span class="conf n"><i class="st n" aria-hidden="true"></i>Not visible</span></h3>
+    <p>The raised camera assembly houses a board with paired sockets. Removing the metal shield reveals a chip with thermal material covering its face. The camera processor cannot be identified from this view.</p><p>An antenna strip inside the housing carries the text <b>WIFI</b>. Mammotion specifies Wi-Fi and Bluetooth. The radio package is too small to verify the ESP32-S3 reported for another unit.</p>
+  </article>
+  <article class="part" id="p-power">
+    <h3>Two packs at the same voltage <span class="conf m"><i class="st m" aria-hidden="true"></i>Matched</span></h3>
+    <p>The two pack views give <b>21.6 V</b> with either <b>9.6 Ah</b> or <b>4.5 Ah</b>. That works out to 207.36 Wh and 97.2 Wh respectively. The capacities come from the photo captions. The mower takes one pack at a time.</p><p>Mammotion lists 120 minutes per charge for the 1000 and 180 minutes for the 3000, 5000 and 10000. The comparison uses the Standard 3000, which weighs 17.65 kg. The 3000H weighs 18.30 kg.</p>
+  </article>
+  </div>
+
+  <h2 id="parts-table">All parts in one table</h2>
+  <div class="tablewrap"><table aria-labelledby="parts-table">
+    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th><th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>
+    <tbody><tr><th scope="row">Control board</th><td><span aria-hidden="true">Identification</span>HM02_MC_V04</td><td><span aria-hidden="true">Role</span>Main controller and positioning</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Controller chip</th><td><span aria-hidden="true">Identification</span>STM32H723VGT6 reported on another unit</td><td><span aria-hidden="true">Role</span>Possible mower controller</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr><th scope="row">Drive board</th><td><span aria-hidden="true">Identification</span>HM02_DC_V03</td><td><span aria-hidden="true">Role</span>Motor outputs</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Motor drivers</th><td><span aria-hidden="true">Identification</span>Package codes unclear</td><td><span aria-hidden="true">Role</span>Power switching</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Key board</th><td><span aria-hidden="true">Identification</span>HM02_KEY_V04</td><td><span aria-hidden="true">Role</span>Controls and connections</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Survey antenna</th><td><span aria-hidden="true">Identification</span>PM303</td><td><span aria-hidden="true">Role</span>Satellite positioning</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Positioning module</th><td><span aria-hidden="true">Identification</span>Near 5V_RTK and RTK_STAT</td><td><span aria-hidden="true">Role</span>Likely RTK receiver</td><td><i class="st i" aria-hidden="true"></i>Inferred</td></tr><tr id=component-fibocom-nl668-am><th scope="row">4G modem</th><td><span aria-hidden="true">Identification</span>Fibocom NL668-AM</td><td><span aria-hidden="true">Role</span>Cellular data</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Main antenna</th><td><span aria-hidden="true">Identification</span>4G MAIN-V01</td><td><span aria-hidden="true">Role</span>Cellular radio</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Auxiliary antenna</th><td><span aria-hidden="true">Identification</span>4G AUX-V01</td><td><span aria-hidden="true">Role</span>Second cellular antenna</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Motor pair</th><td><span aria-hidden="true">Identification</span>B5870N · 24VDC</td><td><span aria-hidden="true">Role</span>Likely cutting discs</td><td><i class="st h" aria-hidden="true"></i>Read</td></tr><tr><th scope="row">Camera processor</th><td><span aria-hidden="true">Identification</span>Thermal material on package</td><td><span aria-hidden="true">Role</span>Binocular vision</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Wireless chip</th><td><span aria-hidden="true">Identification</span>Part number unclear</td><td><span aria-hidden="true">Role</span>Wi-Fi and Bluetooth</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr><tr><th scope="row">Larger pack</th><td><span aria-hidden="true">Identification</span>21.6 V · 9.6 Ah (caption)</td><td><span aria-hidden="true">Role</span>207.36 Wh</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><th scope="row">Smaller pack</th><td><span aria-hidden="true">Identification</span>21.6 V · 4.5 Ah (caption)</td><td><span aria-hidden="true">Role</span>97.2 Wh</td><td><i class="st m" aria-hidden="true"></i>Matched</td></tr><tr><th scope="row">Dock board</th><td><span aria-hidden="true">Identification</span>Controller marking unclear</td><td><span aria-hidden="true">Role</span>Charging station</td><td><i class="st n" aria-hidden="true"></i>Not visible</td></tr></tbody>
+  </table></div>
+
+  <h2>Replacing parts</h2>
+  <div class="repair"><div><h3>Motors</h3><p>The B5870N marking belongs to the pair under the springs. It does not establish the wheel motor part number.</p></div><div><h3>Battery</h3><p>Both packs have a similar enclosure. Match the pack label and mower version before ordering.</p></div></div>
+
+  <section class="qa">
+    <h2>Questions</h2>
+    <details><summary>What processor does the 2024 LUBA 2 AWD use?</summary><p>An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but the chip number is unreadable. The camera processor is also unconfirmed.</p></details><details><summary>How much did the Mammotion LUBA 2 AWD cost?</summary><p>Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series.</p></details><details><summary>What 4G module is in the LUBA 2 AWD?</summary><p>The test mower carries a Fibocom NL668-AM on a separate board with two antenna connectors.</p></details><details><summary>How long can the LUBA 2 AWD mow on one charge?</summary><p>Mammotion lists 120 minutes for the 1000 and 180 minutes for the 3000, 5000 and 10000.</p></details>
+  </section>
+
+  <h2>More robots, taken apart</h2>
+  <div class="more"><a href="/inside/unitree-r1/"><span>Humanoid robot</span><b>Unitree R1</b><small>Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.</small></a><a href="/inside/ecovacs-deebot-x8-pro-omni/"><span>Robot vacuum</span><b>Ecovacs DEEBOT X8 Pro Omni</b><small>Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.</small></a><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-g1/"><span>Humanoid robot</span><b>Unitree G1</b><small>The RK3588S brain the Go2 hides, readable here. Two sizes of joint driver, the IMU board, project 711.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
+
+  <p class="fine" style="margin-top:40px">Based on photographs of the 2024 LUBA 2 AWD test hardware. Photos are not reproduced here. Production versions may differ. Not affiliated with Mammotion.</p>
+  <p class="fine">Plain-text version for AI tools: <a href="/ai/mammotion-luba-2-awd.md">/ai/mammotion-luba-2-awd.md</a> &middot; <a href="/ai/llms.txt">all references</a></p>
+</main>
+</body>
+</html>

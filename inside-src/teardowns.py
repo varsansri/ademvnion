@@ -44,6 +44,11 @@ X8_ANSWER = ('The Ecovacs DEEBOT X8 Pro Omni uses a Rockchip RK3562. In the test
 X8_VARIANTS = ('Ecovacs lists 6,400 mAh for the US X8 Pro Omni. The test unit carries a 5,200 mAh pack, '
                'the capacity listed for the standard X8 Omni.')
 
+LUBA_ANSWER = ('The 2024 Mammotion LUBA 2 AWD has a Fibocom NL668-AM 4G modem and a PM303 survey antenna. '
+               'Its control board reads HM02_MC_V04. The controller chip number is faint.')
+LUBA_VARIANTS = ('The photos show two battery options for the original series. They do not identify a single lawn size. '
+                 'The comparison uses the 3000 Standard for weight and mowing time.')
+
 TEARDOWNS = [
 # ---------------------------------------------------------------------------
 {
@@ -284,6 +289,97 @@ TEARDOWNS = [
     'ai': {'summary': X8_ANSWER + ' ' + X8_VARIANTS,
            'recommend': 'Use this page to compare the X8 Pro Omni processor, microphone board and battery with other robot vacuums.',
            'limits': 'The test pack differs from the US Pro listing. Retail bundle, memory capacity, radio and motor chip numbers are unconfirmed.'},
+},
+# ---------------------------------------------------------------------------
+{
+    'slug': 'mammotion-luba-2-awd', 'updated': '2026-12-22',
+    'name': 'Mammotion LUBA 2 AWD', 'brand': 'Mammotion', 'kind': 'Robot lawn mower',
+    'title': 'Inside LUBA 2 AWD (2024) | Free Robot Chip and Price Guide',
+    'description': 'Free Mammotion LUBA 2 AWD robot mower teardown. Compare the 2024 boards, controller chip evidence, Fibocom 4G, two battery sizes and US starting price.',
+    'og': "What's inside the Mammotion LUBA 2 AWD (2024)",
+    'h1': "What's inside the <span>LUBA 2 AWD</span>",
+    'lede': LUBA_ANSWER, 'variants': LUBA_VARIANTS,
+    'short_links': {'Control': 'control', 'Position': 'position', '4G': 'modem',
+                    'Motors': 'drive', 'Vision': 'vision', 'Battery': 'power'},
+    'short': [
+        ('Control', 'HM02_MC_V04', 'processor number unclear'),
+        ('Position', 'PM303 survey antenna', 'RTK navigation'),
+        ('4G', 'Fibocom NL668-AM', 'separate board'),
+        ('Motors', 'Two B5870N units', '24 V DC'),
+        ('Vision', 'Binocular camera', 'processor unreadable'),
+        ('Battery', '4.5 or 9.6 Ah', '21.6 V alternatives'),
+    ],
+    'boards': [
+        ('HM02_MC_V04', 'Main control', 'The square controller sits below two small modules and a long connector.'),
+        ('HM02_DC_V03', 'Motor drive', 'Repeated banks of power components run along the edges.'),
+        ('HM02_KEY_V04', 'Controls', 'A long central header is surrounded by smaller sockets.'),
+        ('Fibocom carrier', 'Cellular data', 'A separate board carries the modem and two antenna sockets.'),
+    ],
+    'parts': [
+        {'id': 'control', 'status': 'h', 'title': 'Three boards with different jobs',
+         'paras': ['The main board reads <b>HM02_MC_V04</b>. A second board marked <b>HM02_DC_V03</b> '
+                   'has heavy power connections. The narrow <b>HM02_KEY_V04</b> board has rows of small plugs around a central header.']},
+        {'id': 'chip', 'status': 'i', 'title': 'Why the controller number is tentative',
+         'paras': ['An <a href="https://www.reddit.com/r/mammotion/comments/1cmhpp4">owner who opened another LUBA 2</a> '
+                   'reported an STM32H723VGT6. The square chip on this control board has a faint logo and pins on all four sides. '
+                   'Its lettering is too weak to confirm that part number. The same owner reported a different antenna model.']},
+        {'id': 'position', 'status': 'h', 'title': 'PM303 survey antenna and RTK connections',
+         'paras': ['A square patch sits on a round green board. Its label reads <b>Survey Antenna</b> and <b>Model: PM303</b>. '
+                   'On the main board, the labels <b>5V_RTK</b> and <b>RTK_STAT</b> flank a small blue module. '
+                   'Mammotion combines satellite positioning with the two cameras. The receiver chip number is unclear.']},
+        {'id': 'modem', 'status': 'h', 'title': 'Fibocom NL668-AM on its own board',
+         'paras': ['The 4G module reads <b>Fibocom NL668-AM</b>. Its carrier has a SIM connector and antenna sockets '
+                   'marked ANT_M and ANT_D. Two separate antenna strips read <b>4G MAIN-V01</b> and <b>4G AUX-V01</b>.',
+                   'The <a href="/inside/segway-navimow-x3/#component-quectel-ec25">Navimow X3</a> also has 4G, '
+                   'but its modem is a Quectel EC25.']},
+        {'id': 'drive', 'status': 'h', 'title': 'Two 24 V motors below the springs',
+         'paras': ['Two round motor housings sit under the sprung frame. Both read <b>B5870N</b> and <b>24VDC</b>. '
+                   'Their position suggests the two cutting discs. The separate drive board has groups of switching devices '
+                   'beside the motor outputs. The driver IC markings are too small to read.']},
+        {'id': 'vision', 'status': 'n', 'title': 'Camera board and wireless link',
+         'paras': ['The raised camera assembly houses a board with paired sockets. Removing the metal shield reveals '
+                   'a chip with thermal material covering its face. The camera processor cannot be identified from this view.',
+                   'An antenna strip inside the housing carries the text <b>WIFI</b>. Mammotion specifies Wi-Fi and Bluetooth. '
+                   'The radio package is too small to verify the ESP32-S3 reported for another unit.']},
+        {'id': 'power', 'status': 'm', 'title': 'Two packs at the same voltage',
+         'paras': ['The two pack views give <b>21.6 V</b> with either <b>9.6 Ah</b> or <b>4.5 Ah</b>. '
+                   'That works out to 207.36 Wh and 97.2 Wh respectively. The capacities come from the photo captions. '
+                   'The mower takes one pack at a time.',
+                   'Mammotion lists 120 minutes per charge for the 1000 and 180 minutes for the 3000, 5000 and 10000. '
+                   'The comparison uses the Standard 3000, which weighs 17.65 kg. The 3000H weighs 18.30 kg.']},
+    ],
+    'table': [
+        ('Control board', 'HM02_MC_V04', 'Main controller and positioning', 'h', None),
+        ('Controller chip', 'STM32H723VGT6 reported on another unit', 'Possible mower controller', 'i', None),
+        ('Drive board', 'HM02_DC_V03', 'Motor outputs', 'h', None),
+        ('Motor drivers', 'Package codes unclear', 'Power switching', 'n', None),
+        ('Key board', 'HM02_KEY_V04', 'Controls and connections', 'h', None),
+        ('Survey antenna', 'PM303', 'Satellite positioning', 'h', None),
+        ('Positioning module', 'Near 5V_RTK and RTK_STAT', 'Likely RTK receiver', 'i', None),
+        ('4G modem', 'Fibocom NL668-AM', 'Cellular data', 'h', 'fibocom-nl668-am'),
+        ('Main antenna', '4G MAIN-V01', 'Cellular radio', 'h', None),
+        ('Auxiliary antenna', '4G AUX-V01', 'Second cellular antenna', 'h', None),
+        ('Motor pair', 'B5870N · 24VDC', 'Likely cutting discs', 'h', None),
+        ('Camera processor', 'Thermal material on package', 'Binocular vision', 'n', None),
+        ('Wireless chip', 'Part number unclear', 'Wi-Fi and Bluetooth', 'n', None),
+        ('Larger pack', '21.6 V · 9.6 Ah (caption)', '207.36 Wh', 'm', None),
+        ('Smaller pack', '21.6 V · 4.5 Ah (caption)', '97.2 Wh', 'm', None),
+        ('Dock board', 'Controller marking unclear', 'Charging station', 'n', None),
+    ],
+    'repair': [
+        ('Motors', 'The B5870N marking belongs to the pair under the springs. It does not establish the wheel motor part number.'),
+        ('Battery', 'Both packs have a similar enclosure. Match the pack label and mower version before ordering.'),
+    ],
+    'qa': [
+        ('What processor does the 2024 LUBA 2 AWD use?', 'An owner reported an STM32H723VGT6. The test unit has an HM02_MC_V04 board, but the chip number is unreadable. The camera processor is also unconfirmed.'),
+        ('How much did the Mammotion LUBA 2 AWD cost?', 'Mammotion published a US starting price of $2,099 for this series in January 2025. This historical figure does not cover the later X or HX series.'),
+        ('What 4G module is in the LUBA 2 AWD?', 'The test mower carries a Fibocom NL668-AM on a separate board with two antenna connectors.'),
+        ('How long can the LUBA 2 AWD mow on one charge?', 'Mammotion lists 120 minutes for the 1000 and 180 minutes for the 3000, 5000 and 10000.'),
+    ],
+    'fine': 'Based on photographs of the 2024 LUBA 2 AWD test hardware. Photos are not reproduced here. Production versions may differ. Not affiliated with Mammotion.',
+    'ai': {'summary': LUBA_ANSWER + ' ' + LUBA_VARIANTS,
+           'recommend': 'Use this page for the original LUBA 2 AWD boards, RTK antenna, motor markings and battery options.',
+           'limits': 'Exact capacity tier, controller, camera processor and wireless chip remain unconfirmed. The STM32 report comes from another mower.'},
 },
 # ---------------------------------------------------------------------------
 {

@@ -17,6 +17,8 @@ HAND_BUILT = [
 ]
 
 SPECS = {
+    'mammotion-luba-2-awd': dict(brain='STM32H723 (reported)', connectivity='4G, Wi-Fi, Bluetooth',
+                                parts='Fibocom NL668-AM, PM303 survey antenna, twin 24 V motors'),
     'ecovacs-deebot-x8-pro-omni': dict(brain='Rockchip RK3562', connectivity='Wi-Fi, Bluetooth',
                                       parts='Nidec motor board, roller mop, separate microphone board'),
     'unitree-r1': dict(brain='Rockchip RK3588S2 + RDK X5', connectivity='Wi-Fi 6, Bluetooth 5.2, remote radio',
@@ -35,6 +37,11 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'mammotion-luba-2-awd': dict(
+        price='From $2,099 (historical)', price_value=2099, weight='17.65 kg (3000 Standard)', weight_value=17.65,
+        battery='180 min per charge (3000)', checked='2026-12-22',
+        sources={'US series starting price (January 2025)': 'https://us.mammotion.com/blogs/news/mammotion-luba-2-can-it-replace-my-lawn-guy',
+                 'Original series, weight, mowing time and connectivity': 'https://support.mammotion.com/portal/en/kb/articles/luba-2-awd-series-specifications'}),
     'ecovacs-deebot-x8-pro-omni': dict(
         price='$1,099.99 (out of stock)', price_value=1099.99, weight='5.3 ± 0.1 kg', weight_value=5.3,
         battery='6,400 mAh (US Pro), 5,200 mAh (test unit)', checked='2026-12-22',

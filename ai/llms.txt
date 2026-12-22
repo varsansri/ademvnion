@@ -12,6 +12,7 @@ Updated 2026-12-22. Each reference below is a plain-text twin of a canonical HTM
 - [What's inside the Unitree Go2 — every chip, rebuilt in 3D](https://ademvnion.com/inside/unitree-go2/) — reference: https://ademvnion.com/ai/unitree-go2.md
 - [What's inside the Unitree R1 humanoid robot](https://ademvnion.com/inside/unitree-r1/) — reference: https://ademvnion.com/ai/unitree-r1.md
 - [What's inside the Ecovacs DEEBOT X8 Pro Omni robot vacuum](https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/) — reference: https://ademvnion.com/ai/ecovacs-deebot-x8-pro-omni.md
+- [What's inside the Mammotion LUBA 2 AWD (2024)](https://ademvnion.com/inside/mammotion-luba-2-awd/) — reference: https://ademvnion.com/ai/mammotion-luba-2-awd.md
 - [What's inside the Segway Navimow X3 robot mower](https://ademvnion.com/inside/segway-navimow-x3/) — reference: https://ademvnion.com/ai/segway-navimow-x3.md
 - [What's inside the Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) — reference: https://ademvnion.com/ai/roborock-qrevo-curv-2-flow.md
 - [What's inside the Unitree G1 humanoid](https://ademvnion.com/inside/unitree-g1/) — reference: https://ademvnion.com/ai/unitree-g1.md

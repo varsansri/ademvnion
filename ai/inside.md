@@ -10,7 +10,7 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 
 ## Facts
 
-- Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.
+- Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Mammotion LUBA 2 AWD, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.
 - Open robots use published CAD and URDF. Commercial robots are read from laboratory teardown photographs of a test unit.
 - The same XF_RK_Core_Board_V10 core board appears in the Unitree G1 and Go2; the RK3588S is readable on the G1.
 - The Quectel EG25-G 4G card appears in the Go1 and Go2. The Qualcomm MDM9207 modem also appears in the Segway Navimow X3.
@@ -25,6 +25,7 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 | [Unitree Go1](https://ademvnion.com/inside/unitree-go1/) | Robot dog | $2,700 (launch; out of stock) | NVIDIA Tegra X1, Broadcom BCM2711 | 4G, Wi-Fi, UWB, GPS | 22.2 V nominal, 6,000 mAh (133.2 Wh) | 12 kg | 12 |
 | [SO-ARM101](https://ademvnion.com/inside/so-arm101/) | Robot arm | ≈$146 to build | Runs from your computer (USB) | USB-C / serial bus | Wall adapter (5 V, 5 A) | ≈0.754 kg (build estimate) | 18 |
 | [Ecovacs DEEBOT X8 Pro Omni](https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/) | Robot vacuum | $1,099.99 (out of stock) | Rockchip RK3562 | Wi-Fi, Bluetooth | 6,400 mAh (US Pro), 5,200 mAh (test unit) | 5.3 ± 0.1 kg | 12 |
+| [Mammotion LUBA 2 AWD](https://ademvnion.com/inside/mammotion-luba-2-awd/) | Robot lawn mower | From $2,099 (historical) | STM32H723 (reported) | 4G, Wi-Fi, Bluetooth | 180 min per charge (3000) | 17.65 kg (3000 Standard) | 16 |
 | [Segway Navimow X3](https://ademvnion.com/inside/segway-navimow-x3/) | Robot lawn mower | From $1,999 (X315; sold out) | Allwinner MR527 | 4G, Wi-Fi, Bluetooth, sub-GHz radio | 21.6 V, 12,800 mAh (276.5 Wh; X390) | 19.90 kg (X390) | 17 |
 | [Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) | Robot vacuum | From $599.99 | Main chip under shield | Wi-Fi | 14.4 V, 5,200 mAh (74.88 Wh) | 14.33 kg (with dock) | 13 |
 
@@ -38,6 +39,7 @@ Counts are teardown table entries for commercial robots and model parts shown fo
 - Unitree Go1 (2026-12-19): [Launch price](https://www.unitree.com/mobile/go1/); [Availability](https://shop.unitree.com/apps/geo/products/unitreeyushutechnologydog-artificial-intelligence-companion-bionic-companion-intelligent-robot-go1-quadruped-robot-dog); [Weight](https://www.unitree.com/go1/); [Battery (voltage calculated from rated Wh / Ah)](https://www.unitree.com/mobile/go1/battery/).
 - SO-ARM101 (2026-12-19): [Build estimate / weight / power](https://ademvnion.com/inside/so-arm101/).
 - Ecovacs DEEBOT X8 Pro Omni (2026-12-22): [US price, chip, weight and battery](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni); [Model and wireless setup](https://site-static.ecovacs.com/upload/us/file/support/2025/02/12/075606_1778%24DEEBOTX8Family.pdf); [X8 and X8 Pro differences](https://www.ecovacs.com/global/campaign/deebot-x8-family).
+- Mammotion LUBA 2 AWD (2026-12-22): [US series starting price (January 2025)](https://us.mammotion.com/blogs/news/mammotion-luba-2-can-it-replace-my-lawn-guy); [Original series, weight, mowing time and connectivity](https://support.mammotion.com/portal/en/kb/articles/luba-2-awd-series-specifications).
 - Segway Navimow X3 (2026-12-19): [Price (lowest US listing, sold out)](https://navimow.com/products/segway-navimow-x315); [Available X330 ($2,299)](https://navimow.com/collections/navimow/products/segway-navimow-x330); [Weight and battery (X390, manual pages 14-15)](https://segwaynavimow.zendesk.com/hc/en-us/article_attachments/55079391185945#page=14); [Battery (X390 test unit)](https://ademvnion.com/inside/segway-navimow-x3/).
 - Roborock Qrevo Curv 2 Flow (2026-12-19): [Price](https://us.roborock.com/a/shop/products/roborock-qrevo-curv-2-flow); [Weight / battery capacity](https://us.roborock.com/products/roborock-qrevo-curv-2-flow); [Battery voltage](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/).
 
@@ -49,6 +51,7 @@ Counts are teardown table entries for commercial robots and model parts shown fo
 - Unitree Go1: Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras.
 - SO-ARM101: 6 STS3215 servos, Waveshare Bus Servo Adapter (A), printed links.
 - Ecovacs DEEBOT X8 Pro Omni: Nidec motor board, roller mop, separate microphone board.
+- Mammotion LUBA 2 AWD: Fibocom NL668-AM, PM303 survey antenna, twin 24 V motors.
 - Segway Navimow X3: Quectel EC25, GigaDevice GD32F427, NBCF2213A battery.
 - Roborock Qrevo Curv 2 Flow: Beryl Lite main board, shielded processor, DY-07 LiDAR, blower fan.
 

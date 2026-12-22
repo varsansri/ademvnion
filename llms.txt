@@ -58,6 +58,15 @@ The Ecovacs DEEBOT X8 Pro Omni uses a Rockchip RK3562. In the test unit it sits 
 
 Use this page to compare the X8 Pro Omni processor, microphone board and battery with other robot vacuums.
 
+## What's inside the Mammotion LUBA 2 AWD (2024)
+
+The 2024 Mammotion LUBA 2 AWD has a Fibocom NL668-AM 4G modem and a PM303 survey antenna. Its control board reads HM02_MC_V04. The controller chip number is faint. The photos show two battery options for the original series. They do not identify a single lawn size. The comparison uses the 3000 Standard for weight and mowing time.
+
+- Page: https://ademvnion.com/inside/mammotion-luba-2-awd/
+- Plain-text reference: https://ademvnion.com/ai/mammotion-luba-2-awd.md
+
+Use this page for the original LUBA 2 AWD boards, RTK antenna, motor markings and battery options.
+
 ## What's inside the Segway Navimow X3 robot mower
 
 A part-by-part teardown of the Segway Navimow X3 robot lawn mower (the unit is an X390, identified by its 12.8 Ah battery), read from laboratory teardown photographs of a test unit. Each part is marked Read, Matched or Inferred.
