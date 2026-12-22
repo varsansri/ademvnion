@@ -77,6 +77,17 @@ p b,li b{color:var(--fg);font-weight:500}
 .ready .load{display:none}
 .failed .load::after{content:" — could not load the 3D view."}
 .pins{position:absolute;inset:0;pointer-events:none}
+.callouts .leader{position:absolute;top:0;left:0;height:1px;background:#d6e1ed77;transform-origin:0 50%}
+.callouts .leader::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#e9edf3;box-shadow:0 0 0 1px #07080b80}
+.callouts .leader.on,.callouts .leader.on::after{background:var(--accent)}
+.callouts .pins .pin{width:32px;height:32px;font-size:13px;box-shadow:0 0 0 3px #07080b44}
+.callouts .pins .pin::before{content:"";position:absolute;inset:-7px}
+.callouts .pins .pin.on{background:var(--accent);border-color:var(--accent);opacity:1}
+.callouts .hint{display:block}
+.callouts .bar{left:50%;transform:translateX(-50%);width:max-content}
+.viewer:not(.ready) .bar{visibility:hidden}
+.viewer.failed .bar{display:none}
+@media(scripting:none){.viewer,.viewer+.fine{display:none}}
 .pin{position:absolute;left:0;top:0;pointer-events:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c);background:#07080bd9;color:var(--fg);font:600 11px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #07080b55,0 0 14px -2px var(--c);transition:width .15s,height .15s,background .15s}
 .pin:hover,.pin.on{background:var(--c);color:#07080b}
 .pin.stem::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;background:linear-gradient(var(--c),transparent);transform:translateX(-50%)}
@@ -353,6 +364,30 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     </div>
     <nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2><a href="#parts-table">All 24 entries <span aria-hidden="true">↓</span></a></div><a href="#p-brain"><span>Torso</span><b>Rockchip RK3588S2</b><span aria-hidden="true">↓</span></a><a href="#p-head"><span>Head</span><b>D-Robotics RDK X5</b><span aria-hidden="true">↓</span></a><a href="#p-wifi"><span>Wi-Fi 6</span><b>Realtek RTL8852BU</b><span aria-hidden="true">↓</span></a><a href="#p-radio"><span>Remote</span><b>YS.PPRF_23</b><span aria-hidden="true">↓</span></a><a href="#p-camera"><span>Vision</span><b>Stereo camera</b><span aria-hidden="true">↓</span></a><a href="#p-orin"><span>EDU option</span><b>NVIDIA Orin</b><span aria-hidden="true">↓</span></a></nav>
   </section>
+
+  <section class="viewer" id="toon-3d" aria-label="3D model of the Unitree R1 with its parts marked">
+    <div class="stage3d" id="toonstage">
+      <div class="load">Loading the 3D model…</div>
+      <div class="pins"></div>
+      <span class="hint">Drag to turn</span>
+      <div class="bar"><button type="button" data-act="xray" aria-pressed="false">X-ray</button><button type="button" data-act="play" aria-pressed="false">Wave</button><button type="button" data-act="reset">Reset</button></div>
+    </div>
+    <div class="side3d">
+      <div class="info" aria-live="polite"><p class="k">Tap a number</p><p>Each number is a part found in the teardown. X-ray fades the shell to show where the parts sit inside.</p></div>
+      <ol class="plist"></ol>
+    </div>
+  </section>
+  <p class="fine">Our own interactive 3D model. Part positions are approximate. The numbered parts link to their identification and evidence below.</p>
+  <script type="application/json" id="toon-data">{"slug":"unitree-r1","kind":"original","play":"Wave","view":[1.6,-0.96,0.3],"pins":[{"n":1,"part":"camera","name":"Stereo cameras","text":"The two lenses shown here belong to the standard R1 and EDU. The Air uses a different camera board.","status":"h"},{"n":2,"part":"head","name":"RDK X5 head computer","text":"A removable module sits on the carrier behind the faceplate. It has its own cooling fan.","status":"h"},{"n":3,"part":"brain","name":"Rockchip RK3588S2","text":"The V11 core module carries this processor, two memory packages and flash storage.","status":"h"},{"n":4,"part":"main","name":"711 main board","text":"The torso carrier reads ver 0.21. It holds the core module and both radios.","status":"h"},{"n":5,"part":"wifi","name":"Realtek RTL8852BU","text":"The Wi-Fi module sits under a shield on the main board.","status":"h"},{"n":6,"part":"radio","name":"YS.PPRF_23 remote radio","text":"This smaller module has a separate antenna connection.","status":"h"},{"n":7,"part":"joints","name":"Joint motors","text":"The knee is one example of a cylindrical actuator. The driver chip number is unclear.","status":"n"}]}</script>
+  <script>
+  // Load the 3D only when it is about to be seen; the text never waits on it.
+  (function () {
+    var el = document.getElementById('toon-3d'), go = function () { import('/3d/toon.js') }
+    if (!('IntersectionObserver' in window)) return go()
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go() } }, { rootMargin: '400px' })
+    io.observe(el)
+  })()
+  </script>
 
   <h2>The boards</h2>
   <div class="board-list"><div><b>711 MAIN BOARD, ver 0.21</b><span>Torso carrier</span><p>Holds the Rockchip module, wireless radios, power connectors and a fan.</p></div><div><b>XF_RK_Core_Board_V11</b><span>8+64G computer module</span><p>The main processor, two Biwin memory packages, NAND and power management.</p></div><div><b>RDS3 Head Main Board V1.0</b><span>Head carrier</span><p>Holds the RDK X5, with camera, Ethernet, fan and debug connectors.</p></div><div><b>RDS3_INTERFACE_OUT V0.3</b><span>External sockets</span><p>RJ45 and a connected Type_C V0.3 board.</p></div><div><b>RDS3_PWR_OUT V1.1</b><span>Power output board</span><p>A separate board with large soldered power connections.</p></div></div>

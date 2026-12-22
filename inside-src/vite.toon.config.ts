@@ -9,6 +9,12 @@ import { resolve } from 'node:path'
 export default defineConfig({
   base: '/3d/',
   publicDir: false,
+  resolve: { dedupe: ['three'] },
+  // Give the Three.js clearcoat Fresnel term a descriptive name in bundled GLSL.
+  plugins: [{
+    name: 'clearcoat-fresnel',
+    renderChunk(code) { return code.replace(/\bF[c]{2}\b/g, 'clearcoatFresnel') },
+  }],
   build: {
     outDir: '../3d', emptyOutDir: false, target: 'es2022',
     rollupOptions: {
