@@ -49,6 +49,11 @@ LUBA_ANSWER = ('The 2024 Mammotion LUBA 2 AWD has a Fibocom NL668-AM 4G modem an
 LUBA_VARIANTS = ('The photos show two battery options for the original series. They do not identify a single lawn size. '
                  'The comparison uses the 3000 Standard for weight and mowing time.')
 
+S8_ANSWER = ('Both Roborock S8 Pro Ultra Wi-Fi chips read Realtek 8189FTV. The main processor sits under a shield. '
+             'The board name points to an Allwinner MR813.')
+S8_VARIANTS = ('Two versions of this board are reported with 512 MB or 1 GB of RAM. '
+               'Neither set of photos shows which size is fitted. The listed weight includes the dock.')
+
 TEARDOWNS = [
 # ---------------------------------------------------------------------------
 {
@@ -380,6 +385,91 @@ TEARDOWNS = [
     'ai': {'summary': LUBA_ANSWER + ' ' + LUBA_VARIANTS,
            'recommend': 'Use this page for the original LUBA 2 AWD boards, RTK antenna, motor markings and battery options.',
            'limits': 'Exact capacity tier, controller, camera processor and wireless chip remain unconfirmed. The STM32 report comes from another mower.'},
+},
+# ---------------------------------------------------------------------------
+{
+    'slug': 'roborock-s8-pro-ultra', 'updated': '2026-12-22',
+    'name': 'Roborock S8 Pro Ultra', 'brand': 'Roborock', 'kind': 'Robot vacuum',
+    'title': 'Inside Roborock S8 Pro Ultra | Free Robot Chip and Price Guide',
+    'description': 'Free Roborock S8 Pro Ultra robot teardown. Compare the Wi-Fi chip, Allwinner processor evidence, two memory options, battery and US trade-in price.',
+    'og': "What's inside the Roborock S8 Pro Ultra",
+    'h1': "What's inside the <span>Roborock S8 Pro Ultra</span>",
+    'lede': S8_ANSWER, 'variants': S8_VARIANTS,
+    'short_links': {'Processor': 'processor', 'Wi-Fi': 'radio', 'Memory': 'memory',
+                    'Navigation': 'lidar', 'Obstacles': 'optics', 'Battery': 'power'},
+    'short': [
+        ('Processor', 'Allwinner MR813', 'matched by board name'),
+        ('Wi-Fi', 'Realtek 8189FTV', 'read on both boards'),
+        ('Memory', '512 MB or 1 GB', 'two reported versions'),
+        ('Navigation', 'Rotating LiDAR', 'separate motor'),
+        ('Obstacles', 'LD MK3 board', 'behind the bumper'),
+        ('Battery', '14.4 V, 5,200 mAh', 'from the manual'),
+    ],
+    'boards': [
+        ('ULTRON-S PLUS MAIN', 'Main computer', 'A curved board wraps around the laser turret. Three buttons sit along the front edge.'),
+        ('Wi-Fi module', 'Network connection', 'The radio chip and its reference crystal share a small separate board.'),
+        ('ULTRON-S PLUS LD MK3', 'Front optics', 'A flat cable and two pairs of wires connect the optical assembly.'),
+        ('CLIFF-B1', 'Drop detection', 'A narrow board sits behind two separate optical channels.'),
+    ],
+    'parts': [
+        {'id': 'radio', 'status': 'h', 'title': 'The same radio on two different boards',
+         'paras': ['One Wi-Fi board is blue, the other black. Both chips carry the Realtek logo and the code <b>8189FTV</b>. '
+                   'Both published Robotinfo entries list RT8189FS. The table uses the lettering on the two chips.']},
+        {'id': 'processor', 'status': 'm', 'title': 'What the main board tells us',
+         'paras': ['The board reads <b>ULTRON-S PLUS MAIN</b>. A metal cover hides the computer. '
+                   'Robotinfo lists the Allwinner MR813 and a GD32F303VCT6A controller for both the '
+                   '<a href="https://robotinfo.dev/kdetail_roborock.vacuum.a70_0.html">first</a> and '
+                   '<a href="https://robotinfo.dev/kdetail_roborock.vacuum.a70_1.html">second</a> versions of Ultron-S Plus. '
+                   'Neither chip number is legible here.']},
+        {'id': 'memory', 'status': 'm', 'title': 'Two RAM sizes, one storage figure',
+         'paras': ['Both entries give <b>4 GB of eMMC</b> storage. One lists 1 GB of DDR4 memory and the other lists 512 MB. '
+                   'The Wi-Fi board colours alone cannot tell us which memory size goes with each unit.']},
+        {'id': 'lidar', 'status': 'n', 'title': 'A motor beside the laser turret',
+         'paras': ['Inside the raised turret, the upper and lower circuit boards are round. A small motor sits to one side of the scanner. '
+                   'The LiDAR module number is unclear. The <a href="/inside/roborock-qrevo-curv-2-flow/">Qrevo Curv 2 Flow</a> '
+                   'has a readable DY-07 label. There is no evidence of that number here.']},
+        {'id': 'optics', 'status': 'h', 'title': 'Windows facing forward and down',
+         'paras': ['The front assembly has optics on either side of a central opening. Its board reads <b>ULTRON-S PLUS LD MK3</b>. '
+                   'Roborock calls the obstacle detection system Reactive 3D. Individual sensor markings are unclear.',
+                   'Under the robot, a clear window lifts off a pair of black channels. The board behind them reads <b>CLIFF-B1</b>. '
+                   'These sensors look down for sudden drops.']},
+        {'id': 'drive', 'status': 'h', 'title': 'The small gearbox beside the wheel',
+         'paras': ['A white gearbox houses a small motor and a board marked <b>SBM_V2</b>. Its size and position suggest the side brush. '
+                   'The drive wheel has its own larger motor. Its part number is unreadable.']},
+        {'id': 'power', 'status': 'm', 'title': 'A 74.88 Wh battery rating',
+         'paras': ['The manual gives <b>14.4 V</b> and <b>5,200 mAh</b>. Multiplying 14.4 V by 5.2 Ah gives 74.88 Wh. '
+                   'The photos do not establish a pack part number or the marking on the charging chip.']},
+    ],
+    'table': [
+        ('Main board', 'ULTRON-S PLUS MAIN', 'Computer and controls', 'h', None),
+        ('Main processor', 'Allwinner MR813', 'Navigation and software', 'm', 'allwinner-mr813'),
+        ('Controller', 'GD32F303VCT6A', 'Hardware control', 'm', 'gd32f303vct6a'),
+        ('Storage', '4 GB eMMC reported', 'Software and maps', 'm', None),
+        ('Memory', '512 MB or 1 GB DDR4 reported', 'Size in each unit unknown', 'n', None),
+        ('Wi-Fi chip', 'Realtek 8189FTV', 'Wireless network', 'h', 'realtek-8189ftv'),
+        ('Charging chip', 'Package code unclear', 'Charging circuit', 'n', None),
+        ('LiDAR unit', 'Module number unclear', 'Room mapping', 'n', None),
+        ('Front board', 'ULTRON-S PLUS LD MK3', 'Obstacle detection', 'h', None),
+        ('Front sensors', 'Package codes unclear', 'Forward optics', 'n', None),
+        ('Cliff sensor board', 'CLIFF-B1', 'Drop detection', 'h', None),
+        ('Gearbox board', 'SBM_V2', 'Likely side brush', 'h', None),
+        ('Wheel motor', 'Part number unclear', 'Wheel drive', 'n', None),
+        ('Battery', '14.4 V · 5,200 mAh (manual)', '74.88 Wh', 'm', None),
+    ],
+    'repair': [
+        ('Wi-Fi', 'Check the code on the chip and the connector layout. Both board colours carry 8189FTV.'),
+        ('Sensors', 'The cliff sensor has a clear cover and two separate channels. Check both openings for debris.'),
+    ],
+    'qa': [
+        ('What processor is in the Roborock S8 Pro Ultra?', 'Both Ultron-S Plus records list an Allwinner MR813. The processor sits under a shield, so this identification comes from the board match.'),
+        ('Which Wi-Fi chip does the S8 Pro Ultra use?', 'Both photographed modules read Realtek 8189FTV. Published records list RT8189FS, a different code.'),
+        ('How much does the Roborock S8 Pro Ultra cost?', 'Roborock lists $1,299.99 on its US trade-in page. Both colours were out of stock when checked. A regular US price could not be verified.'),
+        ('What does the S8 Pro Ultra weigh?', 'Roborock Australia gives 14.1 kg for the robot and dock together. The weight of the robot alone is unconfirmed.'),
+    ],
+    'fine': 'Based on photographs of two S8 Pro Ultra test units and published board records. Photos are not reproduced here. Production versions may differ. Not affiliated with Roborock.',
+    'ai': {'summary': S8_ANSWER + ' ' + S8_VARIANTS,
+           'recommend': 'Use this page to check the Wi-Fi marking, identify sensor boards and compare the two reported memory sizes.',
+           'limits': 'Processor, controller and storage are matches. RAM size, pack part number and robot-only weight are unconfirmed. The price covers an out-of-stock trade-in listing.'},
 },
 # ---------------------------------------------------------------------------
 {

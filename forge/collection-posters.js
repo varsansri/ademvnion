@@ -139,7 +139,62 @@ function luba() {
   return body
 }
 
+function s8() {
+  const { body, panel, cylinder, rod } = studio()
+  // Wash dock with a recessed bay, removable tanks and dust bag cover.
+  panel(trim, -222, 28, 9, 466, 417, 17, 8)
+  panel(shell, -227, 28, 18, 458, 424, 14, 6)
+  panel(shell, -371, 28, 92, 165, 418, 162, 17)
+  panel(glass, -284, 28, 85, 14, 374, 103, 6)
+  panel(shell, -324, 28, 212, 267, 426, 117, 18)
+  panel(trim, -319, 28, 270, 258, 408, 8, 4)
+  panel(glass, -191, 28, 170, 5, 377, 27, 2)
+  panel(silver, -189, 28, 214, 5, 68, 4)
+  for (const [y, width, mat] of [[-111,138,shell],[30,137,silver],[168,133,steel]]) {
+    panel(mat, -323, y, 351, 250, width, 161, 13)
+    panel(trim, -324, y, 413, 250, width+1, 5, 2)
+    panel(mat, -324, y, 421, 253, width+1, 16, 7)
+    panel(trim, -199, y, 394, 8, 81, 20, 4)
+    panel(mat, -192, y, 401, 12, 93, 10, 4)
+    if (y > 0) for (let j = -6; j <= 6; j++)
+      panel(mat, -198, y+8*j, 327, 5, 4, 92, 2)
+  }
+  // Low circular bumper, flush lid, raised scanner and its supports.
+  function disc(mat, r, z, h, x = 0) { cylinder(mat, x, 0, z, r, h, 'z', 128) }
+  disc(rubber, 154, 14, 22)
+  disc(shell, 175, 43, 49)
+  disc(trim, 174, 68, 3)
+  disc(shell, 175, 74, 10)
+  disc(silver, 154, 79, 2)
+  disc(shell, 152, 80, 2)
+  for (const [mat, r, z, h] of [[silver,52,82,3],[shell,50,85,4],[glass,40,94,17],
+                                [shell,50,105,6],[silver,37,108,1],[shell,35,109,1]])
+    disc(mat,r,z,h,-48)
+  for (const side of [-1, 1]) {
+    panel(silver, 0, side*174, 44, 2, 4, 49)
+    panel(shell, -48, side*45, 94, 18, 8, 17, 2)
+    cylinder(rubber, 5, side*119, 28, 28, 32, 'y')
+  }
+  panel(silver, 98, 0, 82, 24, 78, 3, 1)
+  for (const y of [-25, 0, 25]) cylinder(shell, 98, y, 84, 10, 2)
+  panel(trim, 165, 0, 43, 25, 152, 46, 10)
+  panel(glass, 174, 0, 43, 12, 142, 40, 6)
+  for (const y of [-49,-13,13,49]) {
+    cylinder(steel, 180, y, 44, 8, 2, 'x')
+    cylinder(glass, 181, y, 44, 6, 2, 'x')
+    cylinder(silver, 182, y-1, 46, 2, 1, 'x')
+  }
+  panel(glass, 70, -159, 45, 32, 6, 23, 3).rotation.z = .42
+  for (let i = 0; i < 19; i++) {
+    const a = -1.72 - .033*i
+    panel(trim, 175*Math.cos(a), 175*Math.sin(a), 43, 2, 2.2, 28).rotation.z = a
+  }
+  for (let i = -2; i <= 2; i++) rod(trim,[101,-103,13],[147+i*3,-151,3],1.7)
+  return body
+}
+
 export const posters = {
+  'roborock-s8-pro-ultra': { build: s8, view: [1.33,-1.47,.92] },
   'mammotion-luba-2-awd': { build: luba, view: [1.1,-1.55,.83] },
   'ecovacs-deebot-x8-pro-omni': { build: x8, view: [1.55,-1.18,1.08] },
 }

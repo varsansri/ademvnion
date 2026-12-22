@@ -47,6 +47,7 @@ STATIC_CARDS = [
      'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
 CARD_BLURB = {
+    'roborock-s8-pro-ultra': 'Two Wi-Fi boards, one Realtek chip and a shield over the main processor.',
     'mammotion-luba-2-awd': 'Fibocom 4G, a PM303 survey antenna, two 24 V motors and two battery sizes in the 2024 series.',
     'ecovacs-deebot-x8-pro-omni': 'Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.',
     'unitree-r1': 'Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.',

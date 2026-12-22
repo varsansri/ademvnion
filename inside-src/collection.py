@@ -17,6 +17,8 @@ HAND_BUILT = [
 ]
 
 SPECS = {
+    'roborock-s8-pro-ultra': dict(brain='Allwinner MR813 (matched)', connectivity='Wi-Fi',
+                                    parts='Realtek 8189FTV, rotating LiDAR, front optics'),
     'mammotion-luba-2-awd': dict(brain='STM32H723 (reported)', connectivity='4G, Wi-Fi, Bluetooth',
                                 parts='Fibocom NL668-AM, PM303 survey antenna, twin 24 V motors'),
     'ecovacs-deebot-x8-pro-omni': dict(brain='Rockchip RK3562', connectivity='Wi-Fi, Bluetooth',
@@ -37,6 +39,13 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'roborock-s8-pro-ultra': dict(
+        price='$1,299.99 (trade-in)', price_value=1299.99, weight='14.1 kg (with dock)', weight_value=14.1,
+        battery='14.4 V, 5,200 mAh', checked='2026-12-22',
+        sources={'US trade-in listing (out of stock)': 'https://us.roborock.com/a/shop/products/roborock-s8-pro-ultra-vacuum',
+                 'Robot and dock weight': 'https://roborockstore.com.au/products/roborock-s8-pro-ultra',
+                 'Battery and Wi-Fi in the manual': 'https://support.roborock.com/hc/de/article_attachments/17992476597145',
+                 'Navigation and cleaning': 'https://us.roborock.com/products/roborock-s8-pro-ultra'}),
     'mammotion-luba-2-awd': dict(
         price='From $2,099 (historical)', price_value=2099, weight='17.65 kg (3000 Standard)', weight_value=17.65,
         battery='180 min per charge (3000)', checked='2026-12-22',
