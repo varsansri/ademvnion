@@ -365,6 +365,30 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     <nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2><a href="#parts-table">All 14 entries <span aria-hidden="true">↓</span></a></div><a href="#p-processor"><span>Processor</span><b>Allwinner MR813</b><span aria-hidden="true">↓</span></a><a href="#p-radio"><span>Wi-Fi</span><b>Realtek 8189FTV</b><span aria-hidden="true">↓</span></a><a href="#p-memory"><span>Memory</span><b>512 MB or 1 GB</b><span aria-hidden="true">↓</span></a><a href="#p-lidar"><span>Navigation</span><b>Rotating LiDAR</b><span aria-hidden="true">↓</span></a><a href="#p-optics"><span>Obstacles</span><b>LD MK3 board</b><span aria-hidden="true">↓</span></a><a href="#p-power"><span>Battery</span><b>14.4 V, 5,200 mAh</b><span aria-hidden="true">↓</span></a></nav>
   </section>
 
+  <section class="viewer" id="toon-3d" aria-label="3D model of the Roborock S8 Pro Ultra with its parts marked">
+    <div class="stage3d" id="toonstage">
+      <div class="load">Loading the 3D model…</div>
+      <div class="pins"></div>
+      <span class="hint">Drag to turn</span>
+      <div class="bar"><button type="button" data-act="xray" aria-pressed="false">X-ray</button><button type="button" data-act="play" aria-pressed="false">Clean</button><button type="button" data-act="reset">Reset</button></div>
+    </div>
+    <div class="side3d">
+      <div class="info" aria-live="polite"><p class="k">Tap a number</p><p>Each number is a part found in the teardown. X-ray fades the shell to show where the parts sit inside.</p></div>
+      <ol class="plist"></ol>
+    </div>
+  </section>
+  <p class="fine">Our own interactive 3D model. Part positions are approximate. The numbered parts link to their identification and evidence below.</p>
+  <script type="application/json" id="toon-data">{"slug":"roborock-s8-pro-ultra","kind":"original","play":"Clean","view":[1.45,-1.18,1.36],"pins":[{"n":1,"part":"lidar","name":"LiDAR scanner","text":"A small motor turns the scanner between two round boards. The module number is unclear.","status":"n"},{"n":2,"part":"processor","name":"Shielded computer","text":"The Ultron-S Plus board matches records listing an Allwinner MR813. The shield hides the chip and memory.","status":"m"},{"n":3,"part":"radio","name":"Realtek 8189FTV","text":"The Wi-Fi chips on both test units carry this code.","status":"h"},{"n":4,"part":"optics","name":"Front sensor board","text":"The board reads ULTRON-S PLUS LD MK3. Its optics face forward through the bumper.","status":"h"},{"n":5,"part":"drive","name":"Gearbox and motor","text":"The small board reads SBM_V2. Its position suggests the gearbox drives the side brush.","status":"h"},{"n":6,"part":"power","name":"Battery pack","text":"The manual specifies 14.4 V and 5,200 mAh. The pack part number is unknown.","status":"m"}]}</script>
+  <script>
+  // Load the 3D only when it is about to be seen; the text never waits on it.
+  (function () {
+    var el = document.getElementById('toon-3d'), go = function () { import('/3d/toon.js') }
+    if (!('IntersectionObserver' in window)) return go()
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go() } }, { rootMargin: '400px' })
+    io.observe(el)
+  })()
+  </script>
+
   <h2>The boards</h2>
   <div class="board-list"><div><b>ULTRON-S PLUS MAIN</b><span>Main computer</span><p>A curved board wraps around the laser turret. Three buttons sit along the front edge.</p></div><div><b>Wi-Fi module</b><span>Network connection</span><p>The radio chip and its reference crystal share a small separate board.</p></div><div><b>ULTRON-S PLUS LD MK3</b><span>Front optics</span><p>A flat cable and two pairs of wires connect the optical assembly.</p></div><div><b>CLIFF-B1</b><span>Drop detection</span><p>A narrow board sits behind two separate optical channels.</p></div></div>
 

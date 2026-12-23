@@ -1,7 +1,7 @@
 # What's inside the Roborock S8 Pro Ultra
 
 Canonical page: https://ademvnion.com/inside/roborock-s8-pro-ultra/  
-Updated: 2026-12-22  
+Updated: 2026-12-23  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

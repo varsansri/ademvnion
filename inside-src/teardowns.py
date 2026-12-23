@@ -388,7 +388,7 @@ TEARDOWNS = [
 },
 # ---------------------------------------------------------------------------
 {
-    'slug': 'roborock-s8-pro-ultra', 'updated': '2026-12-22',
+    'slug': 'roborock-s8-pro-ultra', 'updated': '2026-12-23',
     'name': 'Roborock S8 Pro Ultra', 'brand': 'Roborock', 'kind': 'Robot vacuum',
     'title': 'Inside Roborock S8 Pro Ultra | Free Robot Chip and Price Guide',
     'description': 'Free Roborock S8 Pro Ultra robot teardown. Compare the Wi-Fi chip, Allwinner processor evidence, two memory options, battery and US trade-in price.',
@@ -1036,6 +1036,17 @@ ORIGINAL_CREDIT = ('Our own interactive 3D model. Part positions are approximate
                    'The numbered parts link to their identification and evidence below.')
 
 MODELS = {
+    'roborock-s8-pro-ultra': {
+        'kind': 'original', 'play': 'Clean', 'view': [1.45, -1.18, 1.36], 'credit': ORIGINAL_CREDIT,
+        'pins': [
+            ('lidar', 'LiDAR scanner', 'A small motor turns the scanner between two round boards. The module number is unclear.', None, None, None),
+            ('processor', 'Shielded computer', 'The Ultron-S Plus board matches records listing an Allwinner MR813. The shield hides the chip and memory.', None, None, None),
+            ('radio', 'Realtek 8189FTV', 'The Wi-Fi chips on both test units carry this code.', None, None, None),
+            ('optics', 'Front sensor board', 'The board reads ULTRON-S PLUS LD MK3. Its optics face forward through the bumper.', None, None, None),
+            ('drive', 'Gearbox and motor', 'The small board reads SBM_V2. Its position suggests the gearbox drives the side brush.', None, None, None),
+            ('power', 'Battery pack', 'The manual specifies 14.4 V and 5,200 mAh. The pack part number is unknown.', None, None, None),
+        ],
+    },
     'ecovacs-deebot-x8-pro-omni': {
         'kind': 'original', 'play': 'Clean', 'view': [1.45, -1.13, 1.42], 'credit': ORIGINAL_CREDIT,
         'pins': [

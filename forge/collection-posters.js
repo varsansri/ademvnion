@@ -140,7 +140,7 @@ function luba() {
 }
 
 function s8() {
-  const { body, panel, cylinder, rod } = studio()
+  const { body, panel } = studio()
   // Wash dock with a recessed bay, removable tanks and dust bag cover.
   panel(trim, -222, 28, 9, 466, 417, 17, 8)
   panel(shell, -227, 28, 18, 458, 424, 14, 6)
@@ -159,6 +159,13 @@ function s8() {
     if (y > 0) for (let j = -6; j <= 6; j++)
       panel(mat, -198, y+8*j, 327, 5, 4, 92, 2)
   }
+  const robot = s8Robot()
+  body.add(...robot.children)
+  return body
+}
+
+export function s8Robot() {
+  const { body, panel, cylinder, rod } = studio()
   // Low circular bumper, flush lid, raised scanner and its supports.
   function disc(mat, r, z, h, x = 0) { cylinder(mat, x, 0, z, r, h, 'z', 128) }
   disc(rubber, 154, 14, 22)
@@ -189,7 +196,23 @@ function s8() {
     const a = -1.72 - .033*i
     panel(trim, 175*Math.cos(a), 175*Math.sin(a), 43, 2, 2.2, 28).rotation.z = a
   }
-  for (let i = -2; i <= 2; i++) rod(trim,[101,-103,13],[147+i*3,-151,3],1.7)
+  const brush = new T.Group()
+  brush.name = 'sideBrush'
+  body.add(brush)
+  for (let i = 0; i < 5; i++) {
+    const a = i * Math.PI * 2/5 - .8
+    brush.add(rod(trim, [0,0,0], [66*Math.cos(a),66*Math.sin(a),-6], 2))
+  }
+  brush.position.set(101,-103,10)
+  cylinder(steel,101,-103,10,12,8)
+  // Paired rubber rollers ahead of the wide rear mop pad.
+  for (const x of [-23,12]) {
+    cylinder(rubber,x,0,15,15,188,'y')
+    for (const side of [-1,1])
+      panel(steel,x,side*46,1,4,94,3).rotation.z = side*.13
+  }
+  panel(silver,-97,0,8,94,206,10,5)
+  panel(trim,-97,0,3,91,202,5,2)
   return body
 }
 

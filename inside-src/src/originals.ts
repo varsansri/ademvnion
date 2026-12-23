@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { buildR1 } from '../../forge/r1-poster.js'
-import { x8 } from '../../forge/collection-posters.js'
+import { s8Robot, x8 } from '../../forge/collection-posters.js'
 import { box, chip, mat, silk } from './parts'
 import { bake, own, type Kit } from './rebuilt'
 
@@ -187,8 +187,87 @@ function deebot() {
   })
 }
 
+function s8ProUltra() {
+  const body = s8Robot()
+  const brush = body.getObjectByName('sideBrush')!
+  const { part, finish } = cutaway(body)
+
+  // Ultron-S Plus carrier. The inner cutout clears the scanner, while the
+  // sockets on the outer arc face the wiring along the bumper.
+  const main = part('', [0,0,61])
+  const outline = new T.Shape()
+  outline.moveTo(-35, -48)
+  outline.lineTo(-35, -104)
+  outline.lineTo(28, -104)
+  outline.absarc(0, 0, 146, -.97, .97, false)
+  outline.lineTo(28, 104)
+  outline.lineTo(-35, 104)
+  outline.lineTo(-35, 48)
+  outline.absarc(-35, 0, 48, Math.PI/2, -Math.PI/2, true)
+  main.add(new T.Mesh(new T.ExtrudeGeometry(outline, { depth: 1.6, bevelEnabled: false }), graphite))
+  silk(main, 'ULTRON-S PLUS MAIN', 29, 0, 1.6, 5, Math.PI/2)
+  for (let i = -5; i <= 5; i++) {
+    const a = i*.17
+    box(main, 9, 16, 7, ceramic, 136*Math.cos(a), 136*Math.sin(a), 1.6).rotation.z = a
+    disc(main, alloy, 2.6, 1, 123*Math.cos(a), 123*Math.sin(a), 1.6)
+  }
+  for (const y of [-25, 0, 25]) {
+    box(main, 12, 12, 4, alloy, 98, y, 1.6)
+    disc(main, black, 4, 7, 98, y, 5.6)
+  }
+  // Keep the computer shield intact. Neither the CPU nor RAM markings were read.
+  const shield = part('processor', [60,39,62.6])
+  box(shield, 45, 38, 6, alloy)
+  box(shield, 42, 35, .5, ceramic, 0, 0, 6)
+  for (const y of [-14,14])
+    for (const x of [-17,17]) disc(shield, graphite, 1.3, .5, x, y, 6.5)
+  chip(main, 17, 17, 60, -2, 1.6, [], { legs: 'qfp' })
+  const wifi = part('radio', [44,-65,63])
+  pcb(wifi, 38, 28)
+  chip(wifi, 20, 18, -4, 0, 1, ['Realtek','8189FTV'])
+  box(wifi, 6, 11, 2, alloy, 11, 0, 1)
+  const scanner = part('lidar', [-48,0,71])
+  disc(scanner, graphite, 35, 3)
+  disc(scanner, black, 29, 7, 0, 0, 3)
+  box(scanner, 45, 27, 16, graphite, 0, 0, 10)
+  for (const y of [-8,8]) {
+    box(scanner, 12, 12, 13, alloy, 25, y, 11)
+    box(scanner, 3, 10, 10, lens, 31, y, 13)
+  }
+  disc(scanner, graphite, 33, 2, 0, 0, 26)
+  disc(scanner, alloy, 8, 1, 0, 0, 28)
+  for (const y of [-15,15]) box(scanner, 11, 8, 1, black, 10, y, 28)
+  motor(part('', [-51,51,53]), 12, 27)
+  const front = part('optics', [147,0,40], 'front')
+  pcb(front, 118, 31, 'ULTRON-S PLUS LD MK3')
+  optics(front, 96, 10)
+  box(front, 30, 9, 9, black, 0, 3, 1)
+  front.userData.focusFrom = [1, -.15, .25]
+  const gear = part('drive', [99,-100,20])
+  motor(gear, 16, 18)
+  box(gear, 32, 22, 6, ceramic, -9, 0, 26)
+  const driver = part('', [90,-100,52])
+  pcb(driver, 29, 16, 'SBM_V2')
+  const battery = part('power', [-92,0,21])
+  battery.rotation.z = Math.PI/2
+  pack(battery, 153, 48, 35, '')
+  const wheels = [-1,1].map(side => {
+    const hub = part('', [5,side*94+13,31], 'side')
+    motor(hub, 18, 26)
+    return hub
+  })
+  return finish(t => {
+    const travel = 21*Math.sin(1.8*t)
+    body.position.x = travel/1000
+    brush.rotation.z = -6*t
+    scanner.rotation.z = 8*t
+    for (const hub of wheels) hub.rotation.z = -travel/28
+  })
+}
+
 export function buildOriginal(slug: string): Kit {
   switch (slug) {
+    case 'roborock-s8-pro-ultra': return s8ProUltra()
     case 'ecovacs-deebot-x8-pro-omni': return deebot()
     case 'unitree-r1': return r1()
     default: throw new Error('Unknown robot ' + slug)
