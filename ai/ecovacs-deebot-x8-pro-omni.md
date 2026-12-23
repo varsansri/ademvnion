@@ -1,7 +1,7 @@
 # What's inside the Ecovacs DEEBOT X8 Pro Omni robot vacuum
 
 Canonical page: https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/  
-Updated: 2026-12-22  
+Updated: 2026-12-23  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

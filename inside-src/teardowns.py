@@ -199,7 +199,7 @@ TEARDOWNS = [
 },
 # ---------------------------------------------------------------------------
 {
-    'slug': 'ecovacs-deebot-x8-pro-omni', 'updated': '2026-12-22',
+    'slug': 'ecovacs-deebot-x8-pro-omni', 'updated': '2026-12-23',
     'name': 'Ecovacs DEEBOT X8 Pro Omni', 'brand': 'Ecovacs', 'kind': 'Robot vacuum',
     'title': 'Inside DEEBOT X8 Pro Omni | Free Robot Chip and Price Guide',
     'description': 'Free Ecovacs DEEBOT X8 Pro Omni robot teardown. Compare the RK3562 chip, US price and 6,400 mAh battery with the 5,200 mAh pack inside the test unit.',
@@ -1041,7 +1041,7 @@ MODELS = {
         'pins': [
             ('audio', 'Microphone board', 'The three branches on the lid sit over this round board.', None, None, None),
             ('main', 'ZJ2417_MB main board', 'Sockets run along three edges. The processor sits on the underside.', None, None, None),
-            ('brain', 'Rockchip RK3562', 'The largest chip under the metal cover. Turn the robot over to see its marking.', None, None, None),
+            ('brain', 'Rockchip RK3562', 'The largest chip under the metal cover faces down. This view shows the underside of the board.', None, None, None),
             ('radio', 'Wireless module', 'A socket connects the module to the rim antenna. The chip code is scuffed.', None, None, None),
             ('drive', 'Nidec motor board', 'The six power packages and three motor connections suggest a three-phase drive.', None, None, None),
             ('power', 'Test battery', 'The photographed pack reads 5,200 mAh nominal. Ecovacs specifies 6,400 mAh for the US Pro.', None, None, None),

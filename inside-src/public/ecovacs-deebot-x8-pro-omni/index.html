@@ -365,6 +365,30 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     <nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2><a href="#parts-table">All 12 entries <span aria-hidden="true">↓</span></a></div><a href="#p-brain"><span>Processor</span><b>Rockchip RK3562</b><span aria-hidden="true">↓</span></a><a href="#p-main"><span>Main board</span><b>ZJ2417_MB V0.4</b><span aria-hidden="true">↓</span></a><a href="#p-drive"><span>Motor drive</span><b>Nidec K400420310</b><span aria-hidden="true">↓</span></a><a href="#p-audio"><span>Microphones</span><b>ZJ2417_MICBoard</b><span aria-hidden="true">↓</span></a><a href="#p-radio"><span>Wireless</span><b>Wi-Fi and Bluetooth</b><span aria-hidden="true">↓</span></a><a href="#p-power"><span>US battery</span><b>6,400 mAh</b><span aria-hidden="true">↓</span></a></nav>
   </section>
 
+  <section class="viewer" id="toon-3d" aria-label="3D model of the Ecovacs DEEBOT X8 Pro Omni with its parts marked">
+    <div class="stage3d" id="toonstage">
+      <div class="load">Loading the 3D model…</div>
+      <div class="pins"></div>
+      <span class="hint">Drag to turn</span>
+      <div class="bar"><button type="button" data-act="xray" aria-pressed="false">X-ray</button><button type="button" data-act="play" aria-pressed="false">Clean</button><button type="button" data-act="reset">Reset</button></div>
+    </div>
+    <div class="side3d">
+      <div class="info" aria-live="polite"><p class="k">Tap a number</p><p>Each number is a part found in the teardown. X-ray fades the shell to show where the parts sit inside.</p></div>
+      <ol class="plist"></ol>
+    </div>
+  </section>
+  <p class="fine">Our own interactive 3D model. Part positions are approximate. The numbered parts link to their identification and evidence below.</p>
+  <script type="application/json" id="toon-data">{"slug":"ecovacs-deebot-x8-pro-omni","kind":"original","play":"Clean","view":[1.45,-1.13,1.42],"pins":[{"n":1,"part":"audio","name":"Microphone board","text":"The three branches on the lid sit over this round board.","status":"h"},{"n":2,"part":"main","name":"ZJ2417_MB main board","text":"Sockets run along three edges. The processor sits on the underside.","status":"h"},{"n":3,"part":"brain","name":"Rockchip RK3562","text":"The largest chip under the metal cover faces down. This view shows the underside of the board.","status":"h"},{"n":4,"part":"radio","name":"Wireless module","text":"A socket connects the module to the rim antenna. The chip code is scuffed.","status":"n"},{"n":5,"part":"drive","name":"Nidec motor board","text":"The six power packages and three motor connections suggest a three-phase drive.","status":"h"},{"n":6,"part":"power","name":"Test battery","text":"The photographed pack reads 5,200 mAh nominal. Ecovacs specifies 6,400 mAh for the US Pro.","status":"h"},{"n":7,"part":"roller","name":"Mop roller","text":"The soft mop sits behind the bristled vacuum brush. The motor number is unclear.","status":"n"}]}</script>
+  <script>
+  // Load the 3D only when it is about to be seen; the text never waits on it.
+  (function () {
+    var el = document.getElementById('toon-3d'), go = function () { import('/3d/toon.js') }
+    if (!('IntersectionObserver' in window)) return go()
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go() } }, { rootMargin: '400px' })
+    io.observe(el)
+  })()
+  </script>
+
   <h2>The boards</h2>
   <div class="board-list"><div><b>ZJ2417_MB V0.4</b><span>Main board</span><p>The processor faces into the chassis. Most cable sockets face the lid.</p></div><div><b>Nidec K400420310</b><span>Motor drive</span><p>A narrow board beside the duct has three power devices on each face.</p></div><div><b>ZJ2417_MICBoard V0.3</b><span>Microphones</span><p>A round board stays with the top cover when it lifts off.</p></div><div><b>Radio module</b><span>Wireless link</span><p>A tiny square board sits beside a coaxial connector marked J2.</p></div></div>
 

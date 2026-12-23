@@ -2,7 +2,7 @@
 
 > Adem is building Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: robot design software with real physics, an Arduino simulator, and interactive teardowns of real robots.
 
-Updated 2026-12-22. Format follows the llms.txt convention: https://llmstxt.org
+Updated 2026-12-23. Format follows the llms.txt convention: https://llmstxt.org
 
 ## Adem Forge — robot design software in the browser
 

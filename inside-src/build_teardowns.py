@@ -378,7 +378,7 @@ for key, appearances in shared_groups():
     count = len({slug for slug, _, _ in appearances})
     shared_parts.append(f'<article class="shared-part"><h3>{e(title)}</h3><p class="shared-count">In {count} robots</p><ul>{links}</ul></article>')
 
-stats = f"<b>{len(rows)}</b> robots &middot; <b>{sum(r['count'] for r in rows)}</b> parts identified &middot; <b>{len(shared_parts)}</b> parts found in more than one robot"
+stats = f"<b>{len(rows)}</b> robots &middot; <b>{sum(r['count'] for r in rows)}</b> parts identified &middot; <b>{len(shared_parts)}</b> shared parts"
 hero = ''.join(f'<img src="{r["image"]}" alt="{e(r["image_alt"])}" width="640" height="400" decoding="async">' for r in rows[:3])
 
 compare_rows = [{**r, 'identified': comparison_parts(r)} for r in rows]
@@ -425,7 +425,7 @@ for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', UPDATED, 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
+         ('/inside/', '2026-12-23', 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
          ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402
@@ -437,7 +437,7 @@ IMAGES = {'/arduino-simulator/': ('/img/circuit-app.webp', 'Adem Circuit, a free
 for _g in _GUIDES:
     if os.path.exists(os.path.join(ROOT, 'img', 'guides', _g['slug'] + '.webp')):
         IMAGES[f"/arduino-simulator/{_g['slug']}/"] = (f"/img/guides/{_g['slug']}.webp", f"{_g['short']} wired to an Arduino Uno, running in the simulator")
-urls = FIXED + [(f"/inside/{t['slug']}/", UPDATED, 'monthly', '0.8') for t in TEARDOWNS]
+urls = FIXED + [(f"/inside/{t['slug']}/", max(UPDATED, t.get('updated', UPDATED)), 'monthly', '0.8') for t in TEARDOWNS]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<!-- Written by inside-src/build_teardowns.py. Add hand-built pages to FIXED there. -->',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']

@@ -196,6 +196,8 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     const at = worldOf(p, new THREE.Vector3())
     const dir = camera.position.clone().sub(controls.target).normalize()
     const near = pinObj.get(p.n)
+    const from = near?.obj.userData.focusFrom
+    if (from) dir.fromArray(from).normalize()
     // Close enough to read the markings on a board; further back for big parts.
     const d = near ? (callouts ? Math.max(near.r * 6 * camera.zoom, dist * .09) : Math.max(near.r * 3.2, dist * 0.12)) : dist * 0.62
     goal = { pos: at.clone().addScaledVector(dir, d), tgt: at }

@@ -236,7 +236,7 @@ PAGES = [
         'slug': 'inside',
         'name': 'Inside Real Robots: Free Chip, Price and Spec Comparison',
         'url': SITE + '/inside/',
-        'updated': '2026-12-22',
+        'updated': '2026-12-23',
         'summary': (
             'Every robot, opened up. A free collection of real robot teardowns with a side-by-side comparison '
             'of computer chips, documented prices, connectivity, batteries and parts shared across robots.'),

@@ -148,8 +148,10 @@ function deebot() {
     box(board, 7, 7, 6, ceramic, i*10, 84, 1)
   }
   chip(board, 14, 14, 5, 20, 1, [], { legs: 'qfp' })
-  const brain = part('brain', [42,31,62])
+  const brain = part('brain', [42,31,63])
   brain.rotation.x = Math.PI
+  // The processor faces the floor. Its carrier hides the marking from above.
+  brain.userData.focusFrom = [0, -.65, -1]
   chip(brain, 25, 25, 0, 0, 0, ['Rockchip','RK3562'], { t: 2 })
   box(brain, 8, 20, 2, black, 21, 0)
   chip(brain, 13, 13, -23, 0, 0, ['SEC'])
@@ -157,9 +159,11 @@ function deebot() {
   pcb(radio, 26, 30)
   box(radio, 15, 17, 1, black, 0, 0, 1)
   disc(radio, alloy, 2, 2, 7, 10, 1)
-  const drive = part('drive', [-24,88,64])
+  const drive = part('drive', [-37,88,64])
   pcb(drive, 87, 30, 'Nidec K400420310')
-  for (let i = 0; i < 6; i++) box(drive, 6, 9, 3, black, i*8-28, 2, 1)
+  for (const z of [-3, 1]) {
+    for (let i = 0; i < 3; i++) box(drive, 10, 9, 3, black, i*15-26, 2, z)
+  }
   for (const y of [-6,6]) disc(drive, alloy, 5, 13, 26, y, 1)
   const mic = part('audio', [109,0,81])
   disc(mic, graphite, 32, 2)
@@ -167,7 +171,7 @@ function deebot() {
     disc(mic, ceramic, 4, 1, 21*Math.cos(a), 21*Math.sin(a), 2)
   }
   silk(mic, 'ZJ2417_MICBoard', 0, -3, 2, 4)
-  const battery = part('power', [-42,-14,25])
+  const battery = part('power', [-42,-14,22])
   battery.rotation.z = Math.PI/2
   pack(battery, 144, 60, 34, 'S10-LI-144-5200')
   const mop = part('roller', [-118,0,22])

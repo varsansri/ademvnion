@@ -1,7 +1,7 @@
 # Inside Real Robots: Free Chip, Price and Spec Comparison
 
 Canonical page: https://ademvnion.com/inside/  
-Updated: 2026-12-22  
+Updated: 2026-12-23  
 Publisher: Adem (ademvnion.com)
 
 ## What it is
