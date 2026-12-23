@@ -1,7 +1,7 @@
 # What's inside the Roborock Qrevo Curv 2 Flow
 
 Canonical page: https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/  
-Updated: 2026-12-14  
+Updated: 2026-12-23  
 Publisher: Adem (ademvnion.com)
 
 ## What it is

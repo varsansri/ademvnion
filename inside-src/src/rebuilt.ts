@@ -596,7 +596,7 @@ export function buildVacuum(): Kit {
   const group = new THREE.Group(), shell: THREE.Material[] = [], inner: THREE.Object3D[] = [], parts = new Map<string, THREE.Object3D>()
   const WHITE = sm('#eef0f3', 'gloss', shell), TOPW = sm('#f6f7f9', 'gloss', shell), GREY = sm('#8e949d', 'satin', shell)
   const DARK = sm('#1c1f24', 'gloss', shell), GLASS = sm('#0a0c10', 'glass', shell), RUBBER = sm('#26292e', 'rubber', shell)
-  const MOP = sm('#d4d8de', 'rubber', shell), RED = sm('#d8352f', 'rubber', shell), ORANGE = sm('#e38a2a', 'plastic', shell)
+  const MOP = sm('#d4d8de', 'rubber', shell), ROLLER = sm('#737b86', 'rubber', shell)
   const BRISTLE = sm('#9aa0a8', 'rubber', shell), STEEL = sm('#c9ced6', 'metal', shell)
 
   const prof = [[0, 0.012], [0.165, 0.012], [0.175, 0.03], [0.176, 0.07], [0.168, 0.088], [0.14, 0.095], [0, 0.095]].map(([r, z]) => new THREE.Vector2(r, z))
@@ -635,15 +635,15 @@ export function buildVacuum(): Kit {
   const slot = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.2, 0.008, 2, 0.003), DARK); slot.position.set(0.03, 0, 0.009); group.add(slot)
   const brush = new THREE.Group()
   const bb = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.095, 28), RUBBER); bb.position.y = -0.049; brush.add(bb)
-  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.095, 28), RED); br.position.y = 0.049; brush.add(br)
+  const br = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.095, 28), ROLLER); br.position.y = 0.049; brush.add(br)
   for (let i = 0; i < 4; i++) {
-    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.19, 0.006), i % 2 ? RED : RUBBER)
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.19, 0.006), i % 2 ? ROLLER : RUBBER)
     const a = (i / 4) * Math.PI * 2
     fin.position.set(Math.cos(a) * 0.018, 0, Math.sin(a) * 0.018); fin.rotation.y = -a; brush.add(fin)
   }
   brush.position.set(0.03, 0, 0.018); group.add(brush)
   const sides: THREE.Group[] = []
-  for (const [y, hubM] of [[0.11, DARK], [-0.11, ORANGE]] as const) {
+  for (const [y, hubM] of [[0.11, DARK], [-0.11, GREY]] as const) {
     const s = new THREE.Group()
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.006, 24), hubM); hub.rotation.x = Math.PI / 2; s.add(hub)
     for (let k = 0; k < 3; k++) {
@@ -671,16 +671,30 @@ export function buildVacuum(): Kit {
   const lbw = mm(lb); lbw.position.set(0.06, 0, 0.096)
   const optics = mm(rrOptics()); optics.position.set(0, 0, -0.008); turret.add(optics)
   inner.push(main, bat, fan, pump, key, ldsb, lbw, optics)
-  for (const o of inner) if (!o.parent) group.add(o)
+  // Use neutral finishes on the rebuilt boards and cells. Keep selection blue.
+  for (const o of inner) {
+    if (!o.parent) group.add(o)
+    o.traverse(mesh => {
+      if (!(mesh instanceof THREE.Mesh)) return
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (m instanceof THREE.MeshStandardMaterial) m.color.offsetHSL(0, -1, 0)
+      }
+    })
+  }
 
-  let spin = 0, last = 0
+  let start: number | undefined
   return {
     group, shell, inner, parts,
     tick: (t, playing) => {
-      const dt = Math.min(0.05, t - last); last = t
-      spin += dt
-      turret.rotation.z = spin * (playing ? 9 : 1.2)            // the LiDAR always turns a little
-      if (playing) { for (const s of sides) s.rotation.z = -spin * 14; brush.rotation.y = spin * 18; mop.rotation.y = spin * 10 }
+      if (!playing && start === undefined) return false
+      if (playing) start ??= t
+      const spin = playing ? t - start! : 0
+      if (!playing) start = undefined
+      group.position.x = .018 * Math.sin(spin * 1.7)
+      turret.rotation.z = spin * 9
+      for (const s of sides) s.rotation.z = -spin * 14
+      brush.rotation.y = spin * 18
+      mop.rotation.y = spin * 10
       return true
     },
   }

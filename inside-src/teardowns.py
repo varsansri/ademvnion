@@ -622,14 +622,13 @@ TEARDOWNS = [
 },
 # ---------------------------------------------------------------------------
 {
-    'slug': 'roborock-qrevo-curv-2-flow',
+    'slug': 'roborock-qrevo-curv-2-flow', 'updated': '2026-12-23',
     'name': 'Roborock Qrevo Curv 2 Flow',
     'brand': 'Roborock',
     'kind': 'Robot vacuum',
-    'title': "What's Inside the Roborock Qrevo Curv 2 Flow — Battery, LiDAR and Main Board",
-    'description': ('The Roborock Qrevo Curv 2 Flow robot vacuum taken apart: the BRR-42C-5200AD battery '
-                    '(14.4 V, 5,200 mAh, 8 cells), the LiDAR board and its signals, the "Beryl Lite" main board '
-                    'and the Wi-Fi module. Every part named, with how sure we are.'),
+    'title': 'Inside Roborock Qrevo Curv 2 Flow | Free 3D Robot Teardown',
+    'description': ('Free 3D teardown of the Roborock Qrevo Curv 2 Flow robot vacuum. Compare its price, '
+                    '5,200 mAh battery, LiDAR and shielded processor.'),
     'og': "What's inside the Roborock Qrevo Curv 2 Flow",
     'h1': "What's inside the <span>Roborock Qrevo Curv 2 Flow</span>",
     'lede': ('A Qrevo Curv 2 Flow was opened down to its main board, battery, suction fan and LiDAR. The battery '
@@ -1084,7 +1083,7 @@ MODELS = {
         ],
     },
     'roborock-qrevo-curv-2-flow': {
-        'kind': 'vacuum', 'play': 'Clean', 'view': [0.95, -1.15, 1.05], 'credit': DRAWN_CREDIT,
+        'kind': 'vacuum', 'play': 'Clean', 'view': [0.95, -1.15, 1.05], 'credit': ORIGINAL_CREDIT,
         'pins': [
             ('battery', 'Battery: BRR-42C-5200AD', '14.4 V, 5,200 mAh, eight 18650-size cells.', None, None, None),
             ('lidar', 'LiDAR, board DY-07', 'The spinning laser turret and its board, dated April 2025.', None, None, None),

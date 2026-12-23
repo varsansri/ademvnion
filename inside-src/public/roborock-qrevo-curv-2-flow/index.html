@@ -5,22 +5,22 @@
 <link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What&#x27;s Inside the Roborock Qrevo Curv 2 Flow — Battery, LiDAR and Main Board</title>
-<meta name="description" content="The Roborock Qrevo Curv 2 Flow robot vacuum taken apart: the BRR-42C-5200AD battery (14.4 V, 5,200 mAh, 8 cells), the LiDAR board and its signals, the &quot;Beryl Lite&quot; main board and the Wi-Fi module. Every part named, with how sure we are.">
+<title>Inside Roborock Qrevo Curv 2 Flow | Free 3D Robot Teardown</title>
+<meta name="description" content="Free 3D teardown of the Roborock Qrevo Curv 2 Flow robot vacuum. Compare its price, 5,200 mAh battery, LiDAR and shielded processor.">
 <link rel="canonical" href="https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/">
 <meta name="theme-color" content="#07080b">
 <meta property="og:site_name" content="Ademvnion">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/">
 <meta property="og:title" content="What&#x27;s inside the Roborock Qrevo Curv 2 Flow">
-<meta property="og:description" content="The Roborock Qrevo Curv 2 Flow robot vacuum taken apart: the BRR-42C-5200AD battery (14.4 V, 5,200 mAh, 8 cells), the LiDAR board and its signals, the &quot;Beryl Lite&quot; main board and the Wi-Fi module. Every part named, with how sure we are.">
+<meta property="og:description" content="Free 3D teardown of the Roborock Qrevo Curv 2 Flow robot vacuum. Compare its price, 5,200 mAh battery, LiDAR and shielded processor.">
 <meta property="og:image" content="https://ademvnion.com/img/robots/roborock-qrevo-curv-2-flow-og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Roborock Qrevo Curv 2 Flow line illustration">
+<meta property="og:image:alt" content="Roborock Qrevo Curv 2 Flow rendered from our 3D model">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What&#x27;s inside the Roborock Qrevo Curv 2 Flow">
-<meta name="twitter:description" content="The Roborock Qrevo Curv 2 Flow robot vacuum taken apart: the BRR-42C-5200AD battery (14.4 V, 5,200 mAh, 8 cells), the LiDAR board and its signals, the &quot;Beryl Lite&quot; main board and the Wi-Fi module. Every part named, with how sure we are.">
+<meta name="twitter:description" content="Free 3D teardown of the Roborock Qrevo Curv 2 Flow robot vacuum. Compare its price, 5,200 mAh battery, LiDAR and shielded processor.">
 <meta name="twitter:image" content="https://ademvnion.com/img/robots/roborock-qrevo-curv-2-flow-og.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ademvnion.com/"},{"@type":"ListItem","position":2,"name":"Inside real robots","item":"https://ademvnion.com/inside/"},{"@type":"ListItem","position":3,"name":"Roborock Qrevo Curv 2 Flow","item":"https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What battery does the Roborock Qrevo Curv 2 Flow use?","acceptedAnswer":{"@type":"Answer","text":"A Roborock pack marked BRR-42C-5200AD: 14.4 V, 5,200 mAh typical (4,900 mAh rated), 74.88 Wh, made by Huizhou Desay Battery. Inside are eight cylindrical 18650-size cells, four in series and two in parallel (cell code 4ICR19/66-2)."}},{"@type":"Question","name":"What LiDAR does the Roborock Qrevo Curv 2 Flow have?","acceptedAnswer":{"@type":"Answer","text":"A spinning laser distance sensor on a round board marked DY-07 (part code 301010527, V1.2, dated 2025-04-22). Its pads are labelled for the laser diode, the light detector, an angle sensor, the spin motor and its speed control, and a serial link to the main board."}},{"@type":"Question","name":"What is inside a Roborock robot vacuum?","acceptedAnswer":{"@type":"Answer","text":"In the Qrevo Curv 2 Flow: a U-shaped main board marked BERYL LITE_MAIN B1 with the processor under a metal shield, a soldered Wi-Fi module, a LiDAR board, a blower suction fan and a 14.4 V, 5,200 mAh battery of eight 18650-size cells."}}]}</script>
@@ -378,7 +378,7 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
       <ol class="plist"></ol>
     </div>
   </section>
-  <p class="fine">The 3D model is our own drawing, sized from the rulers in the teardown photos, not the maker's CAD. Boards, chips and markings are rebuilt as read; where each part sits inside is approximate.</p>
+  <p class="fine">Our own interactive 3D model. Part positions are approximate. The numbered parts link to their identification and evidence below.</p>
   <script type="application/json" id="toon-data">{"slug":"roborock-qrevo-curv-2-flow","kind":"vacuum","play":"Clean","view":[0.95,-1.15,1.05],"pins":[{"n":1,"part":"battery","name":"Battery: BRR-42C-5200AD","text":"14.4 V, 5,200 mAh, eight 18650-size cells.","status":"h"},{"n":2,"part":"lidar","name":"LiDAR, board DY-07","text":"The spinning laser turret and its board, dated April 2025.","status":"h"},{"n":3,"part":"main","name":"Main board: Beryl Lite","text":"A U-shaped board that wraps round the fan.","status":"h"},{"n":4,"part":"soc","name":"Processor, under a shield","text":"Not visible: a soldered metal can covers it.","status":"n"},{"n":5,"part":"wifi","name":"Wi-Fi module","text":"Soldered next to a USB-C service socket.","status":"n"},{"n":6,"part":"fan","name":"Suction fan","text":"A blower motor in a spiral housing.","status":"i"},{"n":7,"part":"pump","name":"Water pump: DC12V","text":"A 12 V pump, CJVP20-AB12A, most likely feeding water to the roller mop.","status":"h"},{"n":8,"part":"key","name":"Key board","text":"The two top buttons, on their own small board.","status":"h"},{"n":9,"part":"ldsb","name":"LiDAR link board","text":"A small board with a four-wire cable to the LiDAR.","status":"h"}]}</script>
   <script>
   // Load the 3D only when it is about to be seen; the text never waits on it.

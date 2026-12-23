@@ -11,7 +11,7 @@ OUT.mkdir(exist_ok=True)
 MODELS = ('unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1',
           'ecovacs-deebot-x8-pro-omni',
           'mammotion-luba-2-awd',
-          'roborock-s8-pro-ultra')
+          'roborock-s8-pro-ultra', 'roborock-qrevo-curv-2-flow')
 parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--illustrations-only", action="store_true",
@@ -43,7 +43,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in (() if args.r1_only or args.robot else ("segway-navimow-x3", "roborock-qrevo-curv-2-flow")):
+        for slug in (() if args.r1_only or args.robot else ("segway-navimow-x3",)):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"

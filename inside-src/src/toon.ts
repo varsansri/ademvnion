@@ -7,6 +7,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { buildMower, buildVacuum, go1Inside, g1Inside, light } from './rebuilt'
 import { buildOriginal } from './originals'
 
+export { buildVacuum }
+
 // The 3D view on every photo-teardown page (/inside/<slug>/). (The file keeps
 // its first name, toon.ts, from a cartoon-shaded version he turned down: it is
 // now realistic, physically based materials, the same look as the Go2 page.)
@@ -48,7 +50,7 @@ const mat = (color: THREE.ColorRepresentation, finish: Finish, shell?: THREE.Mat
 async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const robot: Robot = cfg.kind === 'menagerie' ? await menagerie(cfg)
     : { ...(cfg.kind === 'original' ? buildOriginal(cfg.slug) : cfg.kind === 'mower' ? buildMower() : buildVacuum()), anchor: () => robot.group }
-  const callouts = cfg.kind === 'original'
+  const callouts = cfg.kind === 'original' || cfg.kind === 'vacuum'
   stage.classList.toggle('callouts', callouts)
 
   const small = matchMedia('(max-width: 900px)').matches
@@ -180,8 +182,14 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
         button.setAttribute('aria-pressed', String(k === selected))
       }
     }
-    robot.parts.forEach((o, part) => light(o, !!p && p.part === part))
-    if (p && robot.parts.has(p.part) && !xray) setXray(true)
+    // A chip can be a child of another selectable part, such as the Qrevo board.
+    // Clear the previous highlight before lighting the new selection.
+    robot.parts.forEach(o => light(o, false))
+    const target = p && robot.parts.get(p.part)
+    if (target) {
+      light(target, true)
+      if (!xray) setXray(true)
+    }
     focus(p ?? null)
     info.innerHTML = p
       ? `<p class="k"><span class="chip"><i class="st ${p.status}"></i>${LABEL[p.status]}</span> Part ${p.n}</p><h3>${p.name}</h3><p>${p.text}</p><p><a href="#p-${p.part}">Full details ↓</a></p>`

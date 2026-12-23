@@ -11,6 +11,13 @@ const vector = a => new T.Vector3().fromArray(a);
 const quat = (o, q) => o.quaternion.set(q[1],q[2],q[3],q[0]);
 const euler = a => new T.Euler(a[0],a[1],a[2],'ZYX');
 async function loadRobot(slug) {
+  if (slug === 'roborock-qrevo-curv-2-flow') {
+    // Use the actual viewer model, removing the X-ray parts before framing.
+    const { buildVacuum } = await import('/3d/toon.js');
+    const { group, inner } = buildVacuum();
+    for (const part of inner) part.removeFromParent();
+    return group;
+  }
   const arm = slug === 'so-arm101';
   const base = arm ? '/inside/so-arm101/so101' : slug === 'unitree-go2' ? '/inside/unitree-go2/go2' : '/3d/'+slug;
   const [pack,data] = await Promise.all([loader.loadAsync(base+'.glb'),fetch(arm?'/inside/so-arm101/data.json':base+'.json').then(r=>r.json())]);
@@ -78,6 +85,10 @@ window.capture = async (slug, width, height) => {
   const robot=poster ? poster.build() : r1 ? (await import('./r1-poster.js')).buildR1() : await loadRobot(slug);
   const scene=new T.Scene();scene.background=new T.Color('#0d0f14');scene.add(robot);
   const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  if (slug === 'roborock-qrevo-curv-2-flow') {
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = .85;
+  }
   renderer.setSize(width,height);renderer.setPixelRatio(1);
   scene.add(new T.HemisphereLight(0xffffff,0x505050,2));
   for(const [p,intensity] of [[[2,-3,4],3],[[-3,2,3],1.5]]){

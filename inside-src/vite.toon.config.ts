@@ -18,6 +18,8 @@ export default defineConfig({
   build: {
     outDir: '../3d', emptyOutDir: false, target: 'es2022',
     rollupOptions: {
+      // The offline poster renderer imports the Qrevo builder from this bundle.
+      preserveEntrySignatures: 'exports-only',
       input: resolve(__dirname, 'src/toon.ts'),
       output: { entryFileNames: 'toon.js', chunkFileNames: 'toon-[name].js', assetFileNames: 'toon-[name][extname]' },
     },
