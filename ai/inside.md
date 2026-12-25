@@ -1,7 +1,7 @@
 # Inside Real Robots: Free Chip, Price and Spec Comparison
 
 Canonical page: https://ademvnion.com/inside/  
-Updated: 2026-12-23  
+Updated: 2026-12-25  
 Publisher: Adem (ademvnion.com)
 
 ## What it is
@@ -10,8 +10,8 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 
 ## Facts
 
-- Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Mammotion LUBA 2 AWD, Roborock S8 Pro Ultra, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.
-- Open robots use published CAD and URDF. Commercial robots are read from laboratory teardown photographs of a test unit.
+- Robot teardowns: Unitree R1, Unitree G1, Unitree Go2, Boston Dynamics Spot, Unitree Go1, SO-ARM101, Ecovacs DEEBOT X8 Pro Omni, Mammotion LUBA 2 AWD, Roborock S8 Pro Ultra, Segway Navimow X3, Roborock Qrevo Curv 2 Flow.
+- Open robots use published CAD and URDF. Spot uses manufacturer documentation and a published outer model. Other commercial robots use teardown photographs.
 - The same XF_RK_Core_Board_V10 core board appears in the Unitree G1 and Go2; the RK3588S is readable on the G1.
 - The Quectel EG25-G 4G card appears in the Go1 and Go2. The Qualcomm MDM9207 modem also appears in the Segway Navimow X3.
 
@@ -22,6 +22,7 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 | [Unitree R1](https://ademvnion.com/inside/unitree-r1/) | Humanoid robot | From $4,900 (Air) | Rockchip RK3588S2 + RDK X5 | Wi-Fi 6, Bluetooth 5.2, remote radio | Quick-release lithium battery; ≈1 h | ≈27 kg (Air); ≈29 kg (R1/EDU) | 24 |
 | [Unitree G1](https://ademvnion.com/inside/unitree-g1/) | Humanoid robot | From $13,500 | Rockchip RK3588S | Wi-Fi 6, Bluetooth, remote radio | 46.8 V nominal, 9,000 mAh (13-cell series) | ≈35 kg | 15 |
 | [Unitree Go2](https://ademvnion.com/inside/unitree-go2/) | Robot dog | From $1,600 | Rockchip RK3588S (matched) | 4G, Wi-Fi 6, Bluetooth, UWB, Ethernet | 29.6 V, 8,000 mAh (236.8 Wh) | ≈15 kg | 17 |
+| [Boston Dynamics Spot](https://ademvnion.com/inside/boston-dynamics-spot/) | Robot dog | Not public | Not public | Wi-Fi, Ethernet | 564 Wh (current base) | 33.8 kg (current base with battery) | 8 |
 | [Unitree Go1](https://ademvnion.com/inside/unitree-go1/) | Robot dog | $2,700 (launch; out of stock) | NVIDIA Tegra X1, Broadcom BCM2711 | 4G, Wi-Fi, UWB, GPS | 22.2 V nominal, 6,000 mAh (133.2 Wh) | 12 kg | 12 |
 | [SO-ARM101](https://ademvnion.com/inside/so-arm101/) | Robot arm | ≈$146 to build | Runs from your computer (USB) | USB-C / serial bus | Wall adapter (5 V, 5 A) | ≈0.754 kg (build estimate) | 18 |
 | [Ecovacs DEEBOT X8 Pro Omni](https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/) | Robot vacuum | $1,099.99 (out of stock) | Rockchip RK3562 | Wi-Fi, Bluetooth | 6,400 mAh (US Pro), 5,200 mAh (test unit) | 5.3 ± 0.1 kg | 12 |
@@ -30,13 +31,14 @@ Every robot, opened up. A free collection of real robot teardowns with a side-by
 | [Segway Navimow X3](https://ademvnion.com/inside/segway-navimow-x3/) | Robot lawn mower | From $1,999 (X315; sold out) | Allwinner MR527 | 4G, Wi-Fi, Bluetooth, sub-GHz radio | 21.6 V, 12,800 mAh (276.5 Wh; X390) | 19.90 kg (X390) | 17 |
 | [Roborock Qrevo Curv 2 Flow](https://ademvnion.com/inside/roborock-qrevo-curv-2-flow/) | Robot vacuum | From $599.99 | Main chip under shield | Wi-Fi | 14.4 V, 5,200 mAh (74.88 Wh) | 14.33 kg (with dock) | 13 |
 
-Counts are teardown table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means no reliable figure is available. US maker prices were checked December 19–22, 2026, before tax and shipping. The arm is a build estimate. Specs and internals may vary by version.
+Counts are parts table entries for commercial robots and model parts shown for the arm. Entries can include groups of parts and components whose markings are unreadable. A dash means no reliable figure is available. US maker prices were checked December 19–25, 2026, before tax and shipping. The arm is a build estimate. Specs and internals may vary by version.
 
 ### Specification sources
 
 - Unitree R1 (2026-12-20): [Price / weight / runtime / specs](https://www.unitree.com/R1/).
 - Unitree G1 (2026-12-19): [Price / weight / battery capacity](https://www.unitree.com/g1/); [Battery and charger manual](https://marketing.unitree.com/article/en/G1/Battery_Charger.html).
 - Unitree Go2 (2026-12-19): [Price / weight](https://www.unitree.com/go2/); [Battery](https://www.unitree.com/go2/battery/).
+- Boston Dynamics Spot (2026-12-25): [Base specifications](https://bostondynamics.com/products/spot/); [Cameras and joints](https://dev.bostondynamics.com/docs/concepts/about_spot); [Depth views](https://dev.bostondynamics.com/docs/python/understanding_spot_programming); [Battery swaps](https://bostondynamics.com/blog/doing-more-with-spot/); [Mounting](https://dev.bostondynamics.com/docs/payload/readme); [Payload ports](https://dev.bostondynamics.com/docs/payload/payload_configuration_requirements.html); [Options](https://bostondynamics.com/products/spot/payload/); [Core I/O](https://bostondynamics.com/products/payload/spot-core-io/); [Spot Arm](https://bostondynamics.com/products/spot/arm/); [Startup temperature](https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf#page=2); [IEEE Spectrum](https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available).
 - Unitree Go1 (2026-12-19): [Launch price](https://www.unitree.com/mobile/go1/); [Availability](https://shop.unitree.com/apps/geo/products/unitreeyushutechnologydog-artificial-intelligence-companion-bionic-companion-intelligent-robot-go1-quadruped-robot-dog); [Weight](https://www.unitree.com/go1/); [Battery (voltage calculated from rated Wh / Ah)](https://www.unitree.com/mobile/go1/battery/).
 - SO-ARM101 (2026-12-19): [Build estimate / weight / power](https://ademvnion.com/inside/so-arm101/).
 - Ecovacs DEEBOT X8 Pro Omni (2026-12-22): [US price, chip, weight and battery](https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni); [Model and wireless setup](https://site-static.ecovacs.com/upload/us/file/support/2025/02/12/075606_1778%24DEEBOTX8Family.pdf); [X8 and X8 Pro differences](https://www.ecovacs.com/global/campaign/deebot-x8-family).
@@ -50,6 +52,7 @@ Counts are teardown table entries for commercial robots and model parts shown fo
 - Unitree R1: Separate head computer, Realtek RTL8852BU, optional EDU Orin.
 - Unitree G1: 711A / 711B joint drivers, 711-EXT-IMU, Realtek wireless module.
 - Unitree Go2: Quectel EG25-G, Realtek RTL8852BU, 12 leg motors.
+- Boston Dynamics Spot: Current base · 5 stereo camera pairs, 12 leg actuators, swappable battery.
 - Unitree Go1: Jetson modules, Raspberry Pi CM4 Lite, Quectel EG25-G, stereo cameras.
 - SO-ARM101: 6 STS3215 servos, Waveshare Bus Servo Adapter (A), printed links.
 - Ecovacs DEEBOT X8 Pro Omni: Nidec motor board, roller mop, separate microphone board.

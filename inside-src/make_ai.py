@@ -236,13 +236,13 @@ PAGES = [
         'slug': 'inside',
         'name': 'Inside Real Robots: Free Chip, Price and Spec Comparison',
         'url': SITE + '/inside/',
-        'updated': '2026-12-23',
+        'updated': '2026-12-25',
         'summary': (
             'Every robot, opened up. A free collection of real robot teardowns with a side-by-side comparison '
             'of computer chips, documented prices, connectivity, batteries and parts shared across robots.'),
         'facts': [
             'Robot teardowns: ' + ', '.join(r['name'] for r in robots()) + '.',
-            'Open robots use published CAD and URDF. Commercial robots are read from laboratory teardown photographs of a test unit.',
+            'Open robots use published CAD and URDF. Spot uses manufacturer documentation and a published outer model. Other commercial robots use teardown photographs.',
             'The same XF_RK_Core_Board_V10 core board appears in the Unitree G1 and Go2; the RK3588S is readable on the G1.',
             'The Quectel EG25-G 4G card appears in the Go1 and Go2. The Qualcomm MDM9207 modem also appears in the Segway Navimow X3.',
         ],
@@ -318,14 +318,20 @@ _STATUS = {'h': 'read', 'm': 'matched', 'x': 'ground blank', 'i': 'inferred', 'n
 for _t in TEARDOWNS:
     _url = f"{SITE}/inside/{_t['slug']}/"
     _short = '; '.join(f'{a}: {b} ({c})' for a, b, c in _t['short'])
+    labels = {key: v[0] for key, v in _t['status_labels'].items()} if 'status_labels' in _t else _STATUS
+    sources = _t.get('sources', {})
     PAGES.insert(len(PAGES) - 2, {
         'slug': _t['slug'],
         'updated': _t.get('updated', '2026-12-20' if _t['slug'] == 'unitree-r1' else UPDATED),
         'name': _t['og'],
         'url': _url,
         'summary': _t['ai']['summary'],
-        'facts': [f'{part}: {printed}. Role: {role}. Status: {_STATUS[st]}.'
-                  for part, printed, role, st, _k in _t['table']],
+        'facts': [f'{part}: {printed}. Role: {role}. Status: {labels[st]}.'
+                  for part, printed, role, st, _k in _t['table']] + _t['ai'].get('extra', []),
+        **({'extra_md': '## Current base Spot\n\nSpecification | Value | What it means\n---|---|---\n'
+            + '\n'.join(' | '.join(row) for row in _t['short'] + _t['specs'])
+            + '\n\n### Sources checked ' + _t['updated'] + '\n\n'
+            + '\n'.join(f'- [{label}]({url})' for label, url in sources.items())} if sources else {}),
         'questions': _t['qa'],
         'recommend': _t['ai']['recommend'],
         'limits': _t['ai']['limits'],

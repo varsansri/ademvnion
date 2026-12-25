@@ -14,7 +14,7 @@ export { buildVacuum }
 // now realistic, physically based materials, the same look as the Go2 page.)
 // One file for all robots: the page carries its own settings in
 // <script id="toon-data">, written by build_teardowns.py from teardowns.py.
-//   kind 'menagerie' -> Unitree's published model from /3d/<slug>.json + .glb
+//   kind 'menagerie' -> published model from /3d/<slug>.json + .glb
 //   kind 'mower' / 'vacuum' -> an approximate shape built here, sized from the
 //   teardown photos (the page says it is approximate).
 // Style rules for this site: realistic 3D, no outlines, one accent colour for
@@ -50,11 +50,12 @@ const mat = (color: THREE.ColorRepresentation, finish: Finish, shell?: THREE.Mat
 async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const robot: Robot = cfg.kind === 'menagerie' ? await menagerie(cfg)
     : { ...(cfg.kind === 'original' ? buildOriginal(cfg.slug) : cfg.kind === 'mower' ? buildMower() : buildVacuum()), anchor: () => robot.group }
-  const callouts = cfg.kind === 'original' || cfg.kind === 'vacuum'
+  const spot = cfg.slug === 'boston-dynamics-spot'
+  const callouts = spot || cfg.kind === 'original' || cfg.kind === 'vacuum'
   stage.classList.toggle('callouts', callouts)
 
   const small = matchMedia('(max-width: 900px)').matches
-  const renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ antialias: spot || !small, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -91,11 +92,14 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   camera.updateMatrixWorld()
   // Frame the actual silhouette and leave room for the controls and numbered callouts.
   const bounds = new THREE.Box2()
+  // Keep the standing silhouette for framing while Spot moves its legs.
+  const standing: { pos: THREE.BufferAttribute | THREE.InterleavedBufferAttribute; world: THREE.Matrix4 }[] = []
   if (callouts) {
     const point = new THREE.Vector3()
     robot.group.traverseVisible(o => {
       if (!(o instanceof THREE.Mesh)) return
       const pos = o.geometry.attributes.position
+      if (spot) standing.push({ pos, world: o.matrixWorld.clone() })
       for (let i = 0; i < pos.count; i++) {
         point.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).project(camera)
         bounds.expandByPoint(new THREE.Vector2(point.x, point.y))
@@ -142,6 +146,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   // --- pins: numbered buttons that follow their 3D point; shape = status ---
   const pinsEl = stage.querySelector('.pins') as HTMLElement
   const info = root.querySelector('.info') as HTMLElement
+  const intro = info.innerHTML
   const list = root.querySelector('.plist') as HTMLElement
   const pinFor = new Map<number, HTMLButtonElement>()
   const leaders = new Map<number, HTMLElement>()
@@ -167,11 +172,33 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     list.appendChild(li)
   }
   const worldOf = (p: Pin, out: THREE.Vector3) => {
+    if (spot) {
+      // Use the near leg and camera housing on each side of the robot.
+      const eye = camera.position, side = eye.y > 0 ? 'l' : 'r'
+      const end = eye.x < 0 ? 'h' : 'f'
+      if (p.part === 'hips') {
+        // Looking end-on, the nose or tail hides the inner end of the
+        // hip joint. Follow its axis to the exposed end of the housing.
+        const row = Math.abs(eye.y) > Math.abs(eye.x) ? 'f' : end
+        const offset = .022 + .039 * Math.max(0, 1 - 2 * Math.abs(eye.y) / dist)
+        return robot.anchor(row + side + '_hip').localToWorld(out.set(0, side === 'l' ? offset : -offset, 0))
+      }
+      if (p.part === 'mount') return robot.anchor('body').localToWorld(out.set(.06, side === 'l' ? .09 : -.09, .078))
+      if (p.part === 'knees') {
+        const row = Math.abs(eye.y) > Math.abs(eye.x) ? 'h' : end
+        return robot.anchor(row + side + '_lleg').getWorldPosition(out)
+      }
+      if (p.part === 'rear' && eye.x > -.45) {
+        return robot.anchor('body').localToWorld(out.set(-.14, eye.y > 0 ? .115 : -.115, .03))
+      }
+      if (p.part === 'front' && eye.y > 0) return robot.anchor('body').localToWorld(out.set(.42, .035, .01))
+    }
     const o = pinObj.get(p.n)
     return o ? o.obj.localToWorld(out.copy(o.local)) : robot.anchor(p.body).localToWorld(out.fromArray(p.at ?? [0, 0, 0]))
   }
 
   const LABEL: Record<Shape, string> = { h: 'Read', m: 'Matched', x: 'Ground blank', i: 'Inferred', n: 'Not visible' }
+  if (spot) LABEL.h = 'Known'
   let selected: number | null = null
   function select(n: number) {
     selected = selected === n ? null : n
@@ -193,7 +220,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     focus(p ?? null)
     info.innerHTML = p
       ? `<p class="k"><span class="chip"><i class="st ${p.status}"></i>${LABEL[p.status]}</span> Part ${p.n}</p><h3>${p.name}</h3><p>${p.text}</p><p><a href="#p-${p.part}">Full details ↓</a></p>`
-      : `<p class="k">Tap a number</p><p>Each number is a part found in the teardown. X-ray fades the shell to show where the parts sit inside.</p>`
+      : intro
     invalidate()
   }
 
@@ -201,6 +228,12 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   let goal: { pos: THREE.Vector3; tgt: THREE.Vector3 } | null = null
   function focus(p: Pin | null) {
     if (!p) { goal = { pos: HOME_CAM.clone(), tgt: HOME_TGT.clone() }; return }
+    if (spot) {
+      // Keep the whole robot in frame on a phone, even with a moving knee.
+      const view = p.part === 'mount' ? [.4, -1, 1] : p.part === 'rear' ? [-1.5, -1, .45] : p.part === 'front' ? [1.5, -1, .45] : [.55, -1.7, .4]
+      goal = { pos: HOME_TGT.clone().addScaledVector(new THREE.Vector3().fromArray(view).normalize(), dist), tgt: HOME_TGT.clone() }
+      return
+    }
     const at = worldOf(p, new THREE.Vector3())
     const dir = camera.position.clone().sub(controls.target).normalize()
     const near = pinObj.get(p.n)
@@ -219,7 +252,10 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     for (const o of robot.inner) o.visible = on
     for (const m of robot.shell) {
       m.transparent = on || !!m.userData.alwaysTransparent
-      m.opacity = on ? 0.14 : 1
+      if (spot && m instanceof THREE.MeshStandardMaterial) {
+        m.emissive.setHex(on ? 0x65686e : 0)
+      }
+      m.opacity = on ? (spot ? .18 : .14) : 1
       m.depthWrite = !on
       m.needsUpdate = true
     }
@@ -237,6 +273,11 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     playBtn.classList.toggle('on', playing)
     playBtn.setAttribute('aria-pressed', String(playing))
     playBtn.textContent = playing ? 'Stop' : cfg.play
+    if (playing && spot) {
+      // A slight angle lets the far feet stay visible in profile.
+      const pos = HOME_TGT.clone().addScaledVector(new THREE.Vector3(.19, -1, .12).normalize(), dist)
+      goal = { pos, tgt: HOME_TGT.clone() }
+    }
     if (!playing) robot.tick(0, false)
     invalidate()
   })
@@ -253,13 +294,38 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
 
   // --- size, render on demand ---
   let w = 1, h = 1
+  const lastEye = new THREE.Vector3()
+  function fitSpot() {
+    if (lastEye.equals(camera.position)) return
+    lastEye.copy(camera.position)
+    // The long body fills more of the frame when seen from above.
+    // Fit each new orbit angle between the pins and above the buttons.
+    const frame = new THREE.Box2(), view = new THREE.Matrix4()
+    const point = new THREE.Vector3(), xy = new THREE.Vector2()
+    for (const { pos, world } of standing) {
+      view.multiplyMatrices(camera.matrixWorldInverse, world)
+      for (let i = 0; i < pos.count; i++) {
+        point.fromBufferAttribute(pos, i).applyMatrix4(view)
+        frame.expandByPoint(xy.set(point.x, point.y).divideScalar(-point.z))
+      }
+    }
+    const size = frame.getSize(xy)
+    const width = Math.min(w - 100, h * 1.3 - 44)
+    const scale = Math.min(width / size.x, (h - 92) / size.y)
+    camera.zoom = scale * 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / h
+    const center = frame.getCenter(xy)
+    camera.setViewOffset(w, h, center.x * scale, 22 - center.y * scale, w, h)
+  }
   const resize = () => {
     w = stage.clientWidth; h = stage.clientHeight
     if (!w || !h) return
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.zoom = Math.min(1, camera.aspect / 1.35)
-    if (callouts) {
+    if (spot) {
+      lastEye.set(0, 0, 0)
+      controls.minDistance = dist * .9
+    } else if (callouts) {
       const size = bounds.getSize(new THREE.Vector2())
       const center = bounds.getCenter(new THREE.Vector2())
       camera.zoom = Math.min((w-100)*2/h/size.x, (h-90)*2/h/size.y)
@@ -283,16 +349,21 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   function placeCallouts() {
     const points = cfg.pins.map(p => {
       worldOf(p, v).project(camera)
-      return { n: p.n, x: (v.x+1)*w/2, y: (1-v.y)*h/2, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }
+      // A far-side camera would otherwise appear on the wrong end of the shell.
+      const hidden = spot && !xray && (p.part === 'front' && camera.position.x < .4 ||
+        p.part === 'rear' && camera.position.x > -.45 && Math.abs(camera.position.y) < .25)
+      return { hidden, n: p.n, x: (v.x+1)*w/2, y: (1-v.y)*h/2, visible: Math.abs(v.z) < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }
     }).sort((a,b) => a.x-b.x)
     const half = Math.ceil(points.length / 2)
     ;[points.slice(0,half), points.slice(half)].forEach((column, side) => {
       column.sort((a,b) => a.y-b.y).forEach((p, i) => {
         const b = pinFor.get(p.n)!, line = leaders.get(p.n)!
         const x = w/2 + (side ? 1 : -1)*Math.min(w/2 - 28, h*.65)
-        const y = 32 + (h-112)*(i+.5)/column.length
+        // Leave the outer knee clear as it swings past the side camera.
+        const y = spot && column.length === 3 ? [32, h*.3, h-88][i] : 32 + (h-112)*(i+.5)/column.length
         b.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)'
-        line.style.visibility = p.visible ? 'visible' : 'hidden'
+        if (spot) b.style.opacity = p.hidden ? '.65' : '1'
+        line.style.visibility = p.visible && !p.hidden ? 'visible' : 'hidden'
         line.style.width = Math.hypot(p.x-x, p.y-y) + 'px'
         line.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + Math.atan2(p.y-y, p.x-x) + 'rad)'
         line.classList.toggle('on', selected === p.n)
@@ -324,6 +395,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     controls.update()
     camera.updateMatrixWorld()
     scene.updateMatrixWorld()
+    if (spot) fitSpot()
     placePins()
     renderer.render(scene, camera)
   })
@@ -334,7 +406,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
 }
 
 // ---------------------------------------------------------------------------
-// Unitree's published models (MuJoCo Menagerie): body tree + one packed GLB.
+// published models (MuJoCo Menagerie): body tree + one packed GLB.
 interface Body { name: string; parent: string | null; pos: number[]; quat: number[]; joint: { name: string; axis: number[]; range: number[] } | null }
 interface Geom { body: string; mesh: string; color: number[]; pos: number[]; quat: number[] }
 interface MData { bodies: Body[]; geoms: Geom[]; home: Record<string, number>; home_height: number }
@@ -388,7 +460,7 @@ async function menagerie(cfg: Cfg): Promise<Robot> {
   const shell: THREE.Material[] = []
   // A robot drawn only in dark parts (the Go1) gets a mid grey, or it vanishes on the dark page.
   const allDark = data.geoms.every(g => g.color[0] + g.color[1] + g.color[2] < 1)
-  const DARK = mat(allDark ? '#5b616c' : '#1b1e25', 'plastic', shell), LIGHT = mat('#d9dde3', 'plastic', shell)
+  const DARK = mat(cfg.slug === 'boston-dynamics-spot' ? '#41444a' : allDark ? '#5b616c' : '#1b1e25', 'plastic', shell), LIGHT = mat('#d9dde3', 'plastic', shell)
   for (const g of data.geoms) {
     const geo = geos.get(g.mesh)
     if (!geo) continue
@@ -400,6 +472,9 @@ async function menagerie(cfg: Cfg): Promise<Robot> {
 
   const set = (name: string, q: number) => { const j = joints.get(name); if (j) j.pivot.quaternion.setFromAxisAngle(j.axis, q) }
   joints.forEach((j, name) => set(name, j.home))
+  if (cfg.slug === 'boston-dynamics-spot') {
+    return { group, shell, anchor: body => pivots.get(body ?? 'body')!, ...spotModel(group, pivots, data, set) }
+  }
   const legs = ['FR', 'FL', 'RR', 'RL']
   const isDog = joints.has('FR_thigh_joint')
   let wasPlaying = false
@@ -442,6 +517,96 @@ async function menagerie(cfg: Cfg): Promise<Robot> {
       return true
     },
   }
+}
+
+// Spot's MJCF describes the shell and hinges. Show the joint axes and camera
+// positions as markers, without modelling the contents of the body.
+function spotModel(group: THREE.Group, pivots: Map<string, THREE.Group>, data: MData,
+                   set: (name: string, angle: number) => void) {
+  const parts = new Map<string, THREE.Object3D>()
+  const inner: THREE.Object3D[] = []
+  const marker = (part: string, body: string, x: number, y: number, z: number, axis?: 'x' | 'y') => {
+    const shape = part === 'mount' ? new THREE.BoxGeometry(.49, .012, .009)
+      : axis ? new THREE.CylinderGeometry(.026, .026, .065, 32) : new THREE.SphereGeometry(.018, 24, 16)
+    // All markers in a group light up together, even on separate moving links.
+    const first = parts.get(part) as THREE.Mesh | undefined
+    const m = new THREE.Mesh(shape, first?.material ?? mat('#b8bdc5', 'plastic'))
+    if (axis === 'x') m.rotation.z = Math.PI / 2
+    m.position.set(x, y, z)
+    pivots.get(body)!.add(m)
+    inner.push(m)
+    if (!parts.has(part)) parts.set(part, m)
+  }
+  group.position.z -= new THREE.Box3().setFromObject(group, true).min.z
+  marker('front', 'body', .42, -.035, .01)
+  marker('front', 'body', .42, .035, .01)
+  marker('rear', 'body', -.425, 0, .01)
+  for (const side of [-1, 1]) {
+    marker('rear', 'body', -.14, side * .115, .03)
+    marker('mount', 'body', 0, side * .09, .078)
+  }
+  const legs = ['fr', 'hl', 'fl', 'hr']
+  for (const leg of legs) {
+    marker('hips', leg + '_uleg', 0, 0, 0, 'y')
+    marker('hips', leg + '_hip', 0, 0, 0, 'x')
+    marker('knees', leg + '_lleg', 0, 0, 0, 'y')
+  }
+
+  // Solve the two-link leg in the sagittal plane. The shin ends at
+  // the centre of the foot sphere. The thigh has an offset knee pivot.
+  const [dx, , dz] = data.bodies.find(b => b.name === 'fr_lleg')!.pos
+  const bias = Math.atan2(dx, -dz)
+  const a = Math.hypot(dx, dz), b = .3365
+  const hip = data.home.fr_hy, knee = data.home.fr_kn
+  const reach = a * Math.sin(hip - bias) + b * Math.sin(hip + knee)
+  const drop = a * Math.cos(hip - bias) + b * Math.cos(hip + knee)
+  // The packed soles are not perfect spheres. Track their actual lowest
+  // vertex as the shin rotates, without moving the torso to compensate.
+  const soles = legs.map(leg => {
+    const shin = pivots.get(leg + '_lleg')!.children.find(o => o instanceof THREE.Mesh) as THREE.Mesh
+    const pos = shin.geometry.attributes.position, points: number[] = []
+    for (let i = 0; i < pos.count; i++) {
+      if (pos.getZ(i) < -.29) points.push(pos.getX(i), pos.getZ(i))
+    }
+    return points
+  })
+  const height = data.home_height + group.position.z
+  function pose(phase: number) {
+    legs.forEach((leg, i) => {
+      // Each diagonal spends half the cycle on the ground. Local +x points
+      // forward, so increasing reach moves the foot back at constant speed.
+      const step = ((phase + (i < 2 ? 0 : .5)) % 1) * 2
+      const swing = Math.max(0, step - 1)
+      const x = reach + .19 * (step - .5 - 2*swing*swing*(3 - 2*swing))
+      const lift = .09 * Math.sin(Math.PI * swing) ** 2
+      let z = drop - lift, thigh = 0, shin = 0
+      for (let pass = 0; pass < 3; pass++) {
+        const bend = -Math.acos((x*x + z*z - a*a - b*b) / (2*a*b))
+        thigh = Math.atan2(x, z) - Math.atan2(b*Math.sin(bend), a+b*Math.cos(bend))
+        shin = thigh + bend
+        if (pass === 2) break
+        const sin = Math.sin(shin), cos = Math.cos(shin), foot = soles[i]
+        let low = Infinity
+        for (let k = 0; k < foot.length; k += 2) low = Math.min(low, cos*foot[k+1] - sin*foot[k])
+        z += height - a*Math.cos(thigh) + low - lift - .0001
+      }
+      set(leg + '_hy', thigh + bias)
+      set(leg + '_kn', shin - thigh - bias)
+    })
+  }
+  let start: number | undefined
+  function tick(t: number, playing: boolean) {
+    if (!playing) {
+      if (start === undefined) return false
+      start = undefined
+      for (const [name, angle] of Object.entries(data.home)) set(name, angle)
+      return true
+    }
+    start ??= t
+    pose((t - start) / 1.08)
+    return true
+  }
+  return { parts, inner, tick }
 }
 
 // Start last: the mower and vacuum are built synchronously, so every constant

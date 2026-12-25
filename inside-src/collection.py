@@ -1,7 +1,7 @@
 """Comparison facts for the robot collection and its plain-text twin."""
 import json
 from pathlib import Path
-from teardowns import GO2_KEYS, TEARDOWNS
+from teardowns import GO2_KEYS, TEARDOWNS, SPOT_SOURCES
 
 UNKNOWN = '—'
 
@@ -39,6 +39,12 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'boston-dynamics-spot': dict(
+        price='Not public', weight='33.8 kg (current base with battery)', weight_value=33.8,
+        battery='564 Wh (current base)', checked='2026-12-25',
+        brain='Not public', connectivity='Wi-Fi, Ethernet',
+        parts='Current base · 5 stereo camera pairs, 12 leg actuators, swappable battery',
+        sources=SPOT_SOURCES),
     'roborock-s8-pro-ultra': dict(
         price='$1,299.99 (trade-in)', price_value=1299.99, weight='14.1 kg (with dock)', weight_value=14.1,
         battery='14.4 V, 5,200 mAh', checked='2026-12-22',
@@ -97,9 +103,9 @@ COMPARISON = [('name', 'Robot'), ('kind', 'Type'), ('price', 'Price / build cost
               ('brain', 'Main computer chip'), ('connectivity', 'Connectivity'),
               ('battery', 'Battery / power'), ('weight', 'Weight'), ('count', 'Parts identified')]
 
-COUNT_NOTE = ('Counts are teardown table entries for commercial robots and model parts shown for the arm. '
+COUNT_NOTE = ('Counts are parts table entries for commercial robots and model parts shown for the arm. '
               'Entries can include groups of parts and components whose markings are unreadable. '
-              'A dash means no reliable figure is available. US maker prices were checked December 19–22, 2026, before tax and shipping. '
+              'A dash means no reliable figure is available. US maker prices were checked December 19–25, 2026, before tax and shipping. '
               'The arm is a build estimate. Specs and internals may vary by version.')
 
 

@@ -2,7 +2,7 @@
 
 > Adem builds Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: Adem Forge for designing robots against real physics, Adem Circuit, an Arduino simulator with a guide for each common part, and interactive teardowns of real robots.
 
-Updated 2026-12-23. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
+Updated 2026-12-25. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
 
 ## Pages
 
@@ -10,6 +10,7 @@ Updated 2026-12-23. Each reference below is a plain-text twin of a canonical HTM
 - [Adem Circuit — free online Arduino simulator](https://ademvnion.com/arduino-simulator/) — reference: https://ademvnion.com/ai/arduino-simulator.md
 - [Inside the SO-101 robot arm (SO-ARM101) — every part of an open-source robot arm](https://ademvnion.com/inside/so-arm101/) — reference: https://ademvnion.com/ai/so-arm101.md
 - [What's inside the Unitree Go2 — every chip, rebuilt in 3D](https://ademvnion.com/inside/unitree-go2/) — reference: https://ademvnion.com/ai/unitree-go2.md
+- [Inside Boston Dynamics Spot](https://ademvnion.com/inside/boston-dynamics-spot/) — reference: https://ademvnion.com/ai/boston-dynamics-spot.md
 - [What's inside the Unitree R1 humanoid robot](https://ademvnion.com/inside/unitree-r1/) — reference: https://ademvnion.com/ai/unitree-r1.md
 - [What's inside the Ecovacs DEEBOT X8 Pro Omni robot vacuum](https://ademvnion.com/inside/ecovacs-deebot-x8-pro-omni/) — reference: https://ademvnion.com/ai/ecovacs-deebot-x8-pro-omni.md
 - [What's inside the Mammotion LUBA 2 AWD (2024)](https://ademvnion.com/inside/mammotion-luba-2-awd/) — reference: https://ademvnion.com/ai/mammotion-luba-2-awd.md

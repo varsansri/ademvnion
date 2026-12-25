@@ -287,6 +287,51 @@ html:has(> body.teardown){scroll-behavior:auto;scroll-padding-top:72px}
   .teardown .bar button{padding-inline:9px}
 }
 
+/* Maker specifications alongside the introduction. */
+.teardown .hero:has(.base-specs){padding:4px 0 0;align-items:center}
+.teardown .hero:has(.base-specs) h1{font-size:clamp(30px,3vw,37px);line-height:1.12}
+.hero:has(.base-specs)+.viewer{margin-top:8px}
+.hero:has(.base-specs)+.viewer .stage3d{aspect-ratio:auto;height:410px}
+.teardown .evidence-group{grid-column:1/-1;margin:12px 0 0;padding:8px 0}
+.teardown .part h4{font-size:17px;letter-spacing:-.02em}
+.teardown .part h4 .conf{display:none}
+.teardown .parts:has(.evidence-group) .part:last-child{grid-column:1/-1}
+.teardown .parts:has(.evidence-group) .part:has(+.evidence-group){grid-column:1/-1}
+@media(max-width:820px){
+  .hero:has(.base-specs)+.viewer .stage3d{min-height:0;height:clamp(284px,75vw,380px)}
+}
+@media(min-width:981px){
+  .teardown .hero:has(.base-specs){grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+}
+
+.teardown .base-specs h2{margin:0 0 10px;font-size:20px}
+.base-specs dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.teardown .specifications td:first-of-type{font-variant-numeric:tabular-nums;color:var(--fg)}
+.teardown .specifications td:last-child{white-space:normal}
+.teardown #specifications+.sub{max-width:none}
+.teardown .sub time{white-space:nowrap}
+.hero:has(.base-specs)+.viewer .side3d{gap:6px;padding:11px 14px}
+@media(max-width:720px){
+  .teardown .specifications td:first-of-type{display:block;grid-area:1/2;text-align:right}
+  .teardown .specifications td:last-child{grid-area:2/1/3/-1;color:var(--muted)}
+}
+.base-specs dt{color:var(--muted);font-size:14px}
+.base-specs dd{font:700 clamp(18px,2vw,24px)/1.4 "Space Mono",monospace}
+.teardown .base-specs .finder div{margin:0}
+.base-specs .finder{margin-top:4px}
+.teardown .hero:has(.base-specs) .eyebrow{font-size:13px}
+.teardown .hero:has(.base-specs) .lede{max-width:52ch}
+.teardown .part .sources{font-size:14px;margin-top:12px}
+.teardown .plist i{font-size:12px}
+@media(max-width:560px){
+  .teardown .hero:has(.base-specs){row-gap:8px}
+  .teardown .base-specs h2{font-size:17px;margin-bottom:4px}
+  .teardown .hero:has(.base-specs) .price-fact{line-height:1.4;margin-top:6px}
+  .teardown .hero:has(.base-specs) .lede{font-size:16px;line-height:1.4;margin-top:10px}
+  .base-specs dl{gap:6px 16px}
+  .base-specs .finder,.base-specs .finder div{margin:0}
+}
+
 /* ---- Teardown template additions (build_teardowns.py) ---- */
 :root{--unseen:#8a93a3}
 .conf.n{color:var(--unseen)}
@@ -448,8 +493,8 @@ tr[id^="component-"]:target td{background:rgba(125,211,252,.09)}
     <details><summary>What processor does the Unitree G1 use?</summary><p>A Rockchip RK3588S, an 8-core Arm chip with a 6 TOPS neural accelerator, on a plug-in core board marked XF_RK_Core_Board_V10 with two Biwin memory chips and 64 GB of Biwin storage (silkscreened 8+64G). On the G1 the chip markings are legible.</p></details><details><summary>Does the Unitree G1 use the same computer as the Go2?</summary><p>Yes. Both use the same XF_RK_Core_Board_V10 core board and the same YS.PPRF remote-radio board. On the Go2 the chips were ground blank; on the G1 they read Rockchip RK3588S and Biwin memory and storage.</p></details><details><summary>How are the Unitree G1 joint motors driven?</summary><p>Each joint has its own round driver board fixed to the motor, in two sizes: 711A_MDRV_V1.1 for large joints and 711B MDRV V1.0 for small ones. The boards are chained on one power cable and take commands from the main computer, doing the fast current control next to the motor.</p></details>
   </section>
 
-  <h2>More robots, taken apart</h2>
-  <div class="more"><a href="/inside/unitree-r1/"><span>Humanoid robot</span><b>Unitree R1</b><small>Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.</small></a><a href="/inside/ecovacs-deebot-x8-pro-omni/"><span>Robot vacuum</span><b>Ecovacs DEEBOT X8 Pro Omni</b><small>Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.</small></a><a href="/inside/mammotion-luba-2-awd/"><span>Robot lawn mower</span><b>Mammotion LUBA 2 AWD</b><small>Fibocom 4G, a PM303 survey antenna, two 24 V motors and two battery sizes in the 2024 series.</small></a><a href="/inside/roborock-s8-pro-ultra/"><span>Robot vacuum</span><b>Roborock S8 Pro Ultra</b><small>Two Wi-Fi boards, one Realtek chip and a shield over the main processor.</small></a><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
+  <h2>More robots</h2>
+  <div class="more"><a href="/inside/boston-dynamics-spot/"><span>Robot dog</span><b>Boston Dynamics Spot</b><small>The current base robot has five stereo camera pairs, 12 leg actuators and a swappable battery.</small></a><a href="/inside/unitree-r1/"><span>Humanoid robot</span><b>Unitree R1</b><small>Rockchip RK3588S2 in the torso, RDK X5 in the head, Realtek Wi-Fi and optional Orin compute on EDU.</small></a><a href="/inside/ecovacs-deebot-x8-pro-omni/"><span>Robot vacuum</span><b>Ecovacs DEEBOT X8 Pro Omni</b><small>Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.</small></a><a href="/inside/mammotion-luba-2-awd/"><span>Robot lawn mower</span><b>Mammotion LUBA 2 AWD</b><small>Fibocom 4G, a PM303 survey antenna, two 24 V motors and two battery sizes in the 2024 series.</small></a><a href="/inside/roborock-s8-pro-ultra/"><span>Robot vacuum</span><b>Roborock S8 Pro Ultra</b><small>Two Wi-Fi boards, one Realtek chip and a shield over the main processor.</small></a><a href="/inside/segway-navimow-x3/"><span>Robot lawn mower</span><b>Segway Navimow X3</b><small>Allwinner MR527, Quectel 4G for network RTK, a GD32 motor controller and a 276.5 Wh battery. Nothing hidden.</small></a><a href="/inside/roborock-qrevo-curv-2-flow/"><span>Robot vacuum</span><b>Roborock Qrevo Curv 2 Flow</b><small>The 5,200 mAh battery, the LiDAR board and every signal on it, and the &quot;Beryl Lite&quot; main board.</small></a><a href="/inside/unitree-go1/"><span>Robot dog</span><b>Unitree Go1</b><small>NVIDIA Jetson modules, a Raspberry Pi CM4, stereo cameras, and the same 4G card as the Go2.</small></a><a href="/inside/unitree-go2/"><span>Robot dog</span><b>Unitree Go2</b><small>Rockchip RK3588S brain, Quectel 4G, Wi-Fi 6, UWB, twelve leg motors, and the chips Unitree ground blank.</small></a><a href="/inside/so-arm101/"><span>Robot arm</span><b>SO-ARM101</b><small>The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.</small></a></div>
 
   <p class="fine" style="margin-top:40px">Based on laboratory teardown photographs of a G1 test unit, 2024–2025. The photos are not reproduced here; sizes are approximate. Production units may differ. Not affiliated with Unitree. Spotted a mistake? Tell us and we will fix it.</p>
   <p class="fine">Plain-text version for AI tools: <a href="/ai/unitree-g1.md">/ai/unitree-g1.md</a> &middot; <a href="/ai/llms.txt">all references</a></p>

@@ -47,6 +47,7 @@ STATIC_CARDS = [
      'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
 CARD_BLURB = {
+    'boston-dynamics-spot': 'The current base robot has five stereo camera pairs, 12 leg actuators and a swappable battery.',
     'roborock-s8-pro-ultra': 'Two Wi-Fi boards, one Realtek chip and a shield over the main processor.',
     'mammotion-luba-2-awd': 'Fibocom 4G, a PM303 survey antenna, two 24 V motors and two battery sizes in the 2024 series.',
     'ecovacs-deebot-x8-pro-omni': 'Rockchip RK3562, a round microphone board and a test battery that differs from the US Pro.',
@@ -67,10 +68,14 @@ def price_fact(slug, *, wrap_date=False):
     row = ROWS[slug]
     sources = row.get('sources', {})
     source = next(iter(sources.values()), '')
+    if slug == 'boston-dynamics-spot':
+        return (f'<p class="price-fact">No <a href="{e(source)}">public price</a> today. '
+                f'<a href="{e(sources["IEEE Spectrum"])}">IEEE Spectrum</a> reported '
+                '<b>$74,500</b> for the Explorer kit in 2020.</p>')
     date = row.get('checked', CHECKED)
     if wrap_date:
         date = f'<time datetime="{date}">{date}</time>'
-    link = f' · <a href="{e(source)}">Source</a>, checked {date}' if source and slug != 'so-arm101' and 'price_value' in row else ''
+    link = f' · <a href="{e(source)}">Source</a>, checked {date}' if source and slug != 'so-arm101' and ('price_value' in row or row['price'] == 'Not public') else ''
     return f'<p class="price-fact"><b>Price</b> · {e(row["price"].replace("Price not", "Not"))}{link}</p>'
 
 
@@ -141,6 +146,7 @@ def viewer(t):
         pins.append(pin)
     cfg = {'slug': t['slug'], 'kind': m['kind'], 'play': m['play'], 'view': m['view'], 'pins': pins}
     data = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    intro = m.get('intro', 'Each number is a part found in the teardown. X-ray fades the shell to show where the parts sit inside.')
     return (f'  <section class="viewer" id="toon-3d" aria-label="3D model of the {e(t["name"])} with its parts marked">\n'
             '    <div class="stage3d" id="toonstage">\n'
             '      <div class="load">Loading the 3D model…</div>\n      <div class="pins"></div>\n'
@@ -149,8 +155,7 @@ def viewer(t):
             f'<button type="button" data-act="play" aria-pressed="false">{e(m["play"])}</button>'
             '<button type="button" data-act="reset">Reset</button></div>\n'
             '    </div>\n    <div class="side3d">\n'
-            '      <div class="info" aria-live="polite"><p class="k">Tap a number</p><p>Each number is a part found in the '
-            'teardown. X-ray fades the shell to show where the parts sit inside.</p></div>\n'
+            f'      <div class="info" aria-live="polite"><p class="k">Tap a number</p><p>{e(intro)}</p></div>\n'
             '      <ol class="plist"></ol>\n    </div>\n  </section>\n'
             f'  <p class="fine">{m["credit"].format(slug=t["slug"])}</p>\n'
             f'  <script type="application/json" id="toon-data">{data}</script>\n'
@@ -162,6 +167,27 @@ def viewer(t):
             '    io.observe(el)\n  })()\n  </script>\n\n')
 
 
+def spec_overview(t):
+    cells = ''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label, value, _ in t['short'])
+    return (f'<section class="base-specs"><h2>Current base Spot</h2><dl>{cells}</dl>'
+            '<nav class="finder"><div><a href="#parts-table">Parts table ↓</a>'
+            f'<a href="/inside/#compare={t["slug"]},unitree-g1">Compare robots →</a></div></nav></section>')
+
+
+def spec_table(t):
+    rows = ''.join(f'<tr><th scope="row">{e(label)}</th><td>{e(value)}</td><td>{e(note)}</td></tr>'
+                   for label, value, note in t['short'] + t['specs'])
+    refs = ' · '.join(f'<a href="{e(t["sources"][key])}">{name}</a>' for key, name in [
+        ('Base specifications', 'Boston Dynamics specifications'), ('Cameras and joints', 'Stair dimensions'),
+        ('Startup temperature', 'Startup temperature (PDF)')])
+    return (f'  <h2 id="specifications">Current base Spot specifications</h2>\n'
+            f'  <p class="sub">{refs} · Checked <time>{t["updated"]}</time></p>\n'
+            '  <div class="tablewrap specifications"><table aria-labelledby="specifications">'
+            '<thead><tr><th scope="col">Specification</th><th scope="col">Value</th>'
+            '<th scope="col">What it means</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>\n\n')
+
+
 def page(t):
     used = []
     for p in t['parts']:
@@ -171,9 +197,12 @@ def page(t):
         if row[3] not in used:
             used.append(row[3])
     used = [s for s in 'hmxin' if s in used]
-    markers = {s: f'<i class="st {s}" aria-hidden="true"></i>{STATUS[s][0]}' for s in used}
+    labels = t.get('status_labels', STATUS)
+    markers = {s: f'<i class="st {s}" aria-hidden="true"></i>{labels[s][0]}' for s in used}
     links = t.get('short_links')
-    if links:
+    if t.get('sources'):
+        overview = spec_overview(t)
+    elif links:
         items = ''.join(f'<a href="#p-{links[label]}"><span>{e(label)}</span><b>{e(value)}</b>'
                         '<span aria-hidden="true">↓</span></a>' for label, value, _ in t['short'])
         overview = ('<nav class="finder" aria-labelledby="find-part"><div><h2 id="find-part">Find a part</h2>'
@@ -189,6 +218,7 @@ def page(t):
            '  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>\n</header>\n<main>\n',
            f'  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>{e(t["name"])}</span></p>\n',
            '  <section class="hero">\n    <div>\n',
+           '      <p class="eyebrow">Free 3D guide · Robot dog</p>' if t.get('sources') else
            '' if links else f'      <p class="eyebrow">Teardown · {e(t["kind"])}</p>\n',
            f'      <h1>{t["h1"]}</h1>\n'
            f'      <p class="lede">{t["lede"]}</p>\n',
@@ -197,7 +227,7 @@ def page(t):
            f'    </div>\n    {overview}\n  </section>\n\n',
            viewer(t)]
 
-    if not links:
+    if not links and not t.get("sources"):
         short = ''.join(f'<div><span>{e(a)}</span><b>{e(b)}</b><small>{e(c)}</small></div>' for a, b, c in t['short'])
         out.append(f'  <h2>The short answer</h2>\n  <div class="short">{short}</div>\n\n')
 
@@ -210,15 +240,25 @@ def page(t):
             out.append('  <p class="sub">Board names as printed on the boards; sizes are approximate.</p>\n'
                        f'  <div class="boards">{cards}</div>\n\n')
 
-    guide = ''.join(f'<div><dt>{markers[s]}</dt><dd>{STATUS_HELP[s]}</dd></div>' for s in used)
-    out.append('  <h2>Every part, and how sure we are</h2>\n'
+    help_text = {k: v[1] for k, v in labels.items()} if 'status_labels' in t else STATUS_HELP
+    guide = ''.join(f'<div><dt>{markers[s]}</dt><dd>{help_text[s]}</dd></div>' for s in used)
+    heading = 'What we know about Spot' if t.get('sources') else 'Every part, and how sure we are'
+    out.append(f'  <h2>{heading}</h2>\n'
                f'  <dl class="confidence-key">{guide}</dl>\n  <div class="parts">\n')
+    previous = None
     for p in t['parts']:
+        if t.get('status_labels') and previous != p['status']:
+            out.append(f'  <h3 class="evidence-group">{markers[p["status"]]}</h3>\n')
+            previous = p['status']
         body = ''.join(f'<p>{x}</p>' for x in p['paras'])
+        if p.get('refs'):
+            refs = ' · '.join(f'<a href="{e(t["sources"][key])}">{e(key)}</a>' for key in p['refs'])
+            body += f'<p class="sources">{refs}</p>'
         if p.get('bullets'):
             body += '<ul>' + ''.join(f'<li>{b}</li>' for b in p['bullets']) + '</ul>'
+        level = 'h4' if t.get('status_labels') else 'h3'
         out.append(f'  <article class="part" id="p-{p["id"]}">\n'
-                   f'    <h3>{e(p["title"])} <span class="conf {p["status"]}">{markers[p["status"]]}</span></h3>\n'
+                   f'    <{level}>{e(p["title"])} <span class="conf {p["status"]}">{markers[p["status"]]}</span></{level}>\n'
                    f'    {body}\n  </article>\n')
     out.append('  </div>\n\n')
 
@@ -231,10 +271,14 @@ def page(t):
         f'<td><span aria-hidden="true">Identification</span>{e(printed)}</td>'
         f'<td><span aria-hidden="true">Role</span>{e(role)}</td><td>{markers[st]}</td></tr>'
         for part, printed, role, st, key in t['table'])
-    out.append('  <h2 id="parts-table">All parts in one table</h2>\n  <div class="tablewrap"><table aria-labelledby="parts-table">\n'
+    caption = 'Current base Spot parts' if t.get('sources') else 'All parts in one table'
+    out.append(f'  <h2 id="parts-table">{caption}</h2>\n  <div class="tablewrap"><table aria-labelledby="parts-table">\n'
                '    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th>'
                '<th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>\n'
                f'    <tbody>{rows}</tbody>\n  </table></div>\n\n')
+
+    if t.get('specs'):
+        out.append(spec_table(t))
 
     same = []
     for part, printed, role, st, key in t['table']:
@@ -261,7 +305,7 @@ def page(t):
     for c in STATIC_CARDS:
         more.append((c['slug'], c['kind'], c['name'], c['blurb']))
     links = ''.join(f'<a href="/inside/{s}/"><span>{e(k)}</span><b>{e(n)}</b><small>{e(b)}</small></a>' for s, k, n, b in more)
-    out.append(f'  <h2>More robots, taken apart</h2>\n  <div class="more">{links}</div>\n\n')
+    out.append(f'  <h2>More robots</h2>\n  <div class="more">{links}</div>\n\n')
 
     out.append(f'  <p class="fine" style="margin-top:40px">{e(t["fine"])}</p>\n'
                f'  <p class="fine">Plain-text version for AI tools: <a href="/ai/{t["slug"]}.md">/ai/{t["slug"]}.md</a> &middot; '
@@ -294,7 +338,7 @@ extra_css = CSS[CSS.index('/* ---- Teardown template additions'):]
 go2_block = (f'<style>{extra_css}</style>\n'
              + ('  <h2>Same part, other robots</h2>\n  <p class="sub">Parts in the Go2 that we have also found inside '
                 f'other robots in the library.</p>\n  <ul class="same">{"".join(go2_same)}</ul>\n' if go2_same else '')
-             + '  <h2>More robots, taken apart</h2>\n  <div class="more">'
+             + '  <h2>More robots</h2>\n  <div class="more">'
              + ''.join(f'<a href="/inside/{s}/"><span>{e(k)}</span><b>{e(n)}</b><small>{e(b)}</small></a>'
                        for s, k, n, b in go2_more) + '</div>\n')
 p = os.path.join(ROOT, 'inside', 'unitree-go2', 'index.html')
@@ -345,12 +389,12 @@ cards = []
 for i, r in enumerate(rows):
     url = f"/inside/{r['slug']}/"
     loading = 'eager' if i < 3 else 'lazy'
-    muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] in (UNKNOWN, 'Not readable') else ''
+    muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] in (UNKNOWN, 'Not public', 'Not readable') else ''
     cards.append(f"""<a class="robot-card" data-type="{e(r['group'])}" href="{url}">
       <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}{'<b class="in3d">3D</b>' if r['slug'] in THREE_D else ''}</p>
       <img class="robot-image" src="{e(r['image'])}" alt="{e(r['image_alt'])}" width="640" height="400" loading="{loading}" decoding="async">
       <h3>{e(r['name'])}</h3>
-      <p class="price">{e(r['price'])}</p>
+      <p class="price">{'Price · ' if r['price'] == 'Not public' else ''}{e(r['price'])}</p>
       <dl><dt>Main computer</dt><dd class="{muted}">{e(r['brain'])}</dd></dl>
       <p class="key-parts">{e(r['parts'])}</p>
       <span class="teardown-link">{'Open the 3D model' if r['slug'] in THREE_D else 'Full teardown'} <span aria-hidden="true">&#8599;</span></span>
@@ -425,7 +469,7 @@ for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', '2026-12-23', 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
+         ('/inside/', '2026-12-25', 'weekly', '0.8'), ('/inside/unitree-go2/', UPDATED, 'monthly', '0.8'),
          ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402

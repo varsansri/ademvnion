@@ -40,6 +40,7 @@ async function loadRobot(slug) {
   const robot=new T.Group(), groups=new Map();
   const light=new T.MeshStandardMaterial({color:0xc7cbd0,roughness:.68});
   const dark=new T.MeshStandardMaterial({color:0x676c74,roughness:.63});
+  if(slug==='boston-dynamics-spot') dark.color.setHex(0x30333a);
   const mesh=(geo,mat)=>new T.Mesh(geo,mat);
   if(arm){
     const root=data.links.find(l=>!data.joints.some(j=>j.child===l.name)).name;
@@ -99,7 +100,7 @@ window.capture = async (slug, width, height) => {
   const center=box.getCenter(new T.Vector3()), aspect=width/height;
   const camera=new T.OrthographicCamera(-aspect,aspect,1,-1,.001,100);
   camera.up.set(0,0,1);
-  const direction=vector(poster?.view ?? (r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7])).normalize();
+  const direction=vector(poster?.view ?? (slug==='boston-dynamics-spot'?[1,-1.65,.52]:r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7])).normalize();
   camera.position.copy(center).addScaledVector(direction,box.getSize(new T.Vector3()).length()*3);
   camera.lookAt(center);camera.updateMatrixWorld(true);
   // Frame actual projected mesh vertices, including the selected home pose.

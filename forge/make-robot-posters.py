@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path("img/robots")
 OUT.mkdir(exist_ok=True)
-MODELS = ('unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1',
+MODELS = ('unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1', 'boston-dynamics-spot',
           'ecovacs-deebot-x8-pro-omni',
           'mammotion-luba-2-awd',
           'roborock-s8-pro-ultra', 'roborock-qrevo-curv-2-flow')

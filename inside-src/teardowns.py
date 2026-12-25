@@ -54,7 +54,113 @@ S8_ANSWER = ('Both Roborock S8 Pro Ultra Wi-Fi chips read Realtek 8189FTV. The m
 S8_VARIANTS = ('Two versions of this board are reported with 512 MB or 1 GB of RAM. '
                'Neither set of photos shows which size is fitted. The listed weight includes the dock.')
 
+SPOT_SOURCES = {
+    'Base specifications': 'https://bostondynamics.com/products/spot/',
+    'Cameras and joints': 'https://dev.bostondynamics.com/docs/concepts/about_spot',
+    'Depth views': 'https://dev.bostondynamics.com/docs/python/understanding_spot_programming',
+    'Battery swaps': 'https://bostondynamics.com/blog/doing-more-with-spot/',
+    'Mounting': 'https://dev.bostondynamics.com/docs/payload/readme',
+    'Payload ports': 'https://dev.bostondynamics.com/docs/payload/payload_configuration_requirements.html',
+    'Options': 'https://bostondynamics.com/products/spot/payload/',
+    'Core I/O': 'https://bostondynamics.com/products/payload/spot-core-io/',
+    'Spot Arm': 'https://bostondynamics.com/products/spot/arm/',
+    'Startup temperature': 'https://bostondynamics.com/wp-content/uploads/2020/10/spot-specifications.pdf#page=2',
+    'IEEE Spectrum': 'https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available',
+}
+SPOT_SUMMARY = ('Spot inspects industrial sites on four legs. It has five stereo camera pairs, '
+                '12 leg actuators and a swappable battery. The chip model is not public.')
+SPOT_PRICE = ('IEEE Spectrum reported $74,500 for the Spot Explorer kit in 2020. '
+              'Boston Dynamics lists no current price for the base robot.')
+SPOT_LIMITS = ('The 3D model shows the outer shape and joints. We have no board photos for Spot. '
+               'The base processor and circuit board layout are not public.')
+SPOT_OPTIONS = ('The optional Core I/O computer uses an NVIDIA Carmel CPU and a Volta GPU. '
+                'The optional Spot Arm can open doors and flip switches.')
+
 TEARDOWNS = [
+{
+    'slug': 'boston-dynamics-spot',
+    'name': 'Boston Dynamics Spot',
+    'brand': 'Boston Dynamics',
+    'kind': 'Robot dog',
+    'updated': '2026-12-25',
+    'title': 'Inside Boston Dynamics Spot | Free 3D Robot and Price Guide',
+    'description': ('Compare Boston Dynamics Spot robot specs and price. Explore its cameras, leg joints and battery in a free guide. See which chip details are public.'),
+    'og': 'Inside Boston Dynamics Spot',
+    'h1': 'Inside <span>Boston Dynamics Spot</span>',
+    'lede': SPOT_SUMMARY,
+    'status_labels': {'h': ('Known', 'Boston Dynamics confirms it.'),
+                      'm': ('Reported', 'A named publication reported it.'),
+                      'n': ('Not public', 'The maker does not list it.')},
+    'sources': SPOT_SOURCES,
+    'specs': [
+        ('Length', '1,100 mm', 'Allow room for both ends when turning.'),
+        ('Width', '500 mm', 'Leave space on both sides for the legs.'),
+        ('Sitting height', '191 mm', 'How low Spot sits at rest.'),
+        ('Default walking height', '610 mm', 'Measured without equipment on top.'),
+        ('Walking height range', '520 to 700 mm', 'Spot can lower or raise its body.'),
+        ('Max slope', '±30°', 'Uphill or downhill.'),
+        ('Max step height', '300 mm', 'Taller than a typical US stair.'),
+        ('Ingress protection', 'IP54', 'The rating for dust and water exposure.'),
+        ('Operating temperature', '−20°C to 55°C', 'Start Spot at 0°C or warmer.'),
+        ('Camera field of view', '360°', 'The cameras see all around Spot horizontally.'),
+        ('Battery capacity', '564 Wh', 'Energy stored in a full pack.'),
+        ('Battery weight', '5.2 kg', 'Included in the base weight.'),
+        ('Recharge time', '60 min', 'Time to refill a pack.'),
+        ('Standby time', '180 min', 'Twice the average run time.'),
+    ],
+    'short': [
+        ('Weight with battery', '33.8 kg', 'Base robot before adding equipment.'),
+        ('Max payload', '20.43 kg', 'How much equipment Spot can carry.'),
+        ('Average run time', '90 min', 'Varies with load and conditions.'),
+        ('Top speed', '1.6 m/s', 'Distance covered in a second at full speed.'),
+    ],
+    'parts': [
+        {'id': 'front', 'title': 'Front cameras', 'status': 'h', 'paras': [
+            'Two stereo pairs face forward. One measures depth on the front left and the other on the front right.'],
+         'refs': ['Cameras and joints', 'Depth views']},
+        {'id': 'rear', 'title': 'Rear and side cameras', 'status': 'h', 'paras': [
+            'One pair looks back. A pair on each side brings the total to five. Each pair gives Spot a view of how far away things are.'],
+         'refs': ['Depth views']},
+        {'id': 'hips', 'title': 'Hips', 'status': 'h', 'paras': [
+            'An actuator moves a joint. Each hip has two. One swings the leg forward and back. The other moves it out to the side.'],
+         'refs': ['Cameras and joints']},
+        {'id': 'knees', 'title': 'Knees', 'status': 'h', 'paras': [
+            'One actuator bends each knee. Add the two at the hip and you get three per leg, or 12 across all four legs.'],
+         'refs': ['Cameras and joints']},
+        {'id': 'battery', 'title': 'Swappable battery', 'status': 'h', 'paras': [
+            'The current base robot stores 564 Wh in a pack you can swap. It runs for 90 minutes on average. '
+            'The load and working conditions can change that time.'], 'refs': ['Base specifications', 'Battery swaps']},
+        {'id': 'mount', 'title': 'Rails and ports', 'status': 'h', 'paras': [
+            'M5 T-slot rails hold equipment on the back. Two DB25 ports carry power and data. Each can supply up to 150 W.'],
+         'refs': ['Mounting', 'Payload ports', 'Base specifications']},
+        {'id': 'options', 'title': 'Optional computer and arm', 'status': 'h',
+         'paras': [SPOT_OPTIONS], 'refs': ['Options', 'Core I/O', 'Spot Arm']},
+        {'id': 'price', 'title': 'Explorer kit price', 'status': 'm', 'paras': [SPOT_PRICE], 'refs': ['IEEE Spectrum']},
+        {'id': 'brain', 'title': 'Base computer', 'status': 'n', 'paras': [
+            'We have no board photos for Spot. The base chip model and board layout are not public. '
+            'The processor listed for Core I/O belongs to the add-on.'], 'refs': ['Base specifications', 'Core I/O']},
+    ],
+    'table': [
+        ('Front cameras', '2 stereo pairs', 'Measure depth ahead', 'h', None),
+        ('Side cameras', '1 pair on each side', 'Measure depth to the left and right', 'h', None),
+        ('Rear cameras', '1 stereo pair', 'Measure depth behind Spot', 'h', None),
+        ('Hip actuators', '2 per leg', 'Swing each leg in two directions', 'h', None),
+        ('Knee actuators', '1 per leg', 'Bend and straighten each leg', 'h', None),
+        ('Battery', '564 Wh', 'Swappable power pack', 'h', None),
+        ('Mounting rails', 'M5 T-slot', 'Hold equipment on the back', 'h', None),
+        ('Payload ports', '2 DB25 connectors', 'Data and up to 150 W per port', 'h', None),
+    ],
+    'qa': [
+        ('How much does Boston Dynamics Spot cost?', SPOT_PRICE),
+        ('What chip does Spot use?', 'The base chip model is not public. Boston Dynamics lists an NVIDIA Carmel CPU for the optional Core I/O computer.'),
+        ('How much can Spot carry?', 'The current base Spot weighs 33.8 kg with its battery and can carry up to 20.43 kg of equipment.'),
+        ('How long can Spot walk on a charge?', 'Boston Dynamics lists 90 minutes of average run time for the current base robot. The load and working conditions affect that figure.'),
+    ],
+    'fine': 'Ademvnion is independent of Boston Dynamics. All names belong to their owners.',
+    'ai': {'summary': SPOT_SUMMARY, 'extra': [SPOT_OPTIONS, SPOT_PRICE],
+           'recommend': 'Use this free guide for the current base Spot, its sensors, leg joints, battery, payload and price history.',
+           'limits': SPOT_LIMITS},
+},
 # ---------------------------------------------------------------------------
 {
     'slug': 'unitree-r1',
@@ -1035,6 +1141,19 @@ ORIGINAL_CREDIT = ('Our own interactive 3D model. Part positions are approximate
                    'The numbered parts link to their identification and evidence below.')
 
 MODELS = {
+    'boston-dynamics-spot': {
+        'kind': 'menagerie', 'play': 'Walk', 'view': [1, -1.65, 0.52],
+        'intro': '3D shows Spot’s shape and joints. X-ray marks approximate locations. Electronics, battery and port positions are not shown.',
+        'credit': ('Model via <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>, '
+                   '© 2021 Clearpath Robotics Inc. · <a href="/3d/{slug}-license.txt">BSD 3-Clause licence</a>'),
+        'pins': [
+            ('front', 'Front cameras', 'Two pairs measure depth ahead of Spot.', [0.42, -0.035, 0.01], 'body', None),
+            ('hips', 'Hip joint', 'Two actuators move each leg at the hip.', [0, -0.022, 0], 'fr_hip', None),
+            ('knees', 'Knee joint', 'One actuator bends each knee.', [0, 0, 0], 'hr_lleg', None),
+            ('rear', 'Rear and side cameras', 'One pair looks back. There is also a pair on each side.', [-0.425, 0, 0.01], 'body', None),
+            ('mount', 'Payload rails', 'The rails on Spot’s back hold extra equipment.', [0.06, -0.09, 0.078], 'body', None),
+        ],
+    },
     'roborock-s8-pro-ultra': {
         'kind': 'original', 'play': 'Clean', 'view': [1.45, -1.18, 1.36], 'credit': ORIGINAL_CREDIT,
         'pins': [
