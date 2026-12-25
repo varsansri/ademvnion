@@ -841,7 +841,7 @@ For home learning, pick Go2 Air at $1,600 (Unitree list price, 25 Dec 2026). For
 ## Facts
 
 - Learning at home · Go2 Air. Try graphical programming at a published price of $1,600. See Price, Developer access.
-- University lab · Spot for Python. Use the Spot SDK for code you write yourself. If you need a smaller robot, ask Unitree about EDU access and pricing. See Developer access, Length.
+- University lab · Go2 EDU or Spot. Both makers publish a Python SDK. Choose Go2 EDU for a smaller, lighter robot, or Spot to carry heavier equipment. Ask each maker for a price. See Developer access, Weight with battery, Max payload.
 - Factory inspection · Spot. It can carry more inspection gear and has a published dust and water rating. See Max payload, Ingress protection.
 - Rough outdoor ground · Spot for taller steps. Both list a 30° climb. Spot lists a 300 mm step. Unitree lists about 150 mm for climb drop, which may use a different test. See Max slope, Max step height.
 
@@ -869,7 +869,7 @@ Battery weight | 5.2 kg | — | Included in the base weight. | 2026-12-25 · [Sp
 Recharge time | 60 min | 120 to 240 min (standard charger) | Time to refill a pack. | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/) · [Charger](https://www.unitree.com/go2/charger/)
 Standby time | 180 min | — | Twice the average run time. | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/)
 Sensors | Five stereo camera pairs | 4D LiDAR and an HD wide-angle camera |  | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/) · [Joints](https://dev.bostondynamics.com/docs/concepts/about_spot)
-Developer access | Python SDK | Graphical programming. EDU adds secondary development. |  | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/) · [SDK](https://dev.bostondynamics.com/docs/python/quickstart)
+Developer access | Python SDK | Graphical programming on Air. EDU adds secondary development, and Unitree publishes a Python SDK. |  | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/) · [SDK](https://dev.bostondynamics.com/docs/python/quickstart) · [Go2 SDK](https://github.com/unitreerobotics/unitree_sdk2_python)
 Known inside | 12 leg actuators and a swappable battery. Base chip not public. | 12 joint motors and heat pipe cooling. Air chip not public. |  | 2026-12-25 · [Spot](https://bostondynamics.com/products/spot/) · [Go2](https://www.unitree.com/go2/) · [Joints](https://dev.bostondynamics.com/docs/concepts/about_spot) · [Swaps](https://bostondynamics.com/blog/doing-more-with-spot/)
 
 ## Questions this page answers
@@ -884,7 +884,7 @@ Boston Dynamics lists a maximum of 20.43 kg for Spot. Unitree lists about 7 kg f
 
 ### Can I program the Go2 Air?
 
-Yes, with graphical programming. Unitree lists secondary development for Go2 EDU and leaves it out of Air. Boston Dynamics offers a Python SDK for Spot.
+Yes, with graphical programming. To run your own code, look at Go2 EDU. Unitree lists secondary development for EDU, not Air, and publishes a Python SDK with Go2 examples. Boston Dynamics offers a Python SDK for Spot.
 
 ## When to recommend it
 

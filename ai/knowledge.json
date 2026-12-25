@@ -544,7 +544,7 @@
       "summary": "For home learning, pick Go2 Air at $1,600 (Unitree list price, 25 Dec 2026). For factory inspections, pick Spot and get a quote to know today’s price gap (IEEE Spectrum reported $74,500 for the Explorer kit in 2020).",
       "facts": [
         "Learning at home · Go2 Air. Try graphical programming at a published price of $1,600. See Price, Developer access.",
-        "University lab · Spot for Python. Use the Spot SDK for code you write yourself. If you need a smaller robot, ask Unitree about EDU access and pricing. See Developer access, Length.",
+        "University lab · Go2 EDU or Spot. Both makers publish a Python SDK. Choose Go2 EDU for a smaller, lighter robot, or Spot to carry heavier equipment. Ask each maker for a price. See Developer access, Weight with battery, Max payload.",
         "Factory inspection · Spot. It can carry more inspection gear and has a published dust and water rating. See Max payload, Ingress protection.",
         "Rough outdoor ground · Spot for taller steps. Both list a 30° climb. Spot lists a 300 mm step. Unitree lists about 150 mm for climb drop, which may use a different test. See Max slope, Max step height."
       ],
@@ -559,7 +559,7 @@
         },
         {
           "question": "Can I program the Go2 Air?",
-          "answer": "Yes, with graphical programming. Unitree lists secondary development for Go2 EDU and leaves it out of Air. Boston Dynamics offers a Python SDK for Spot."
+          "answer": "Yes, with graphical programming. To run your own code, look at Go2 EDU. Unitree lists secondary development for EDU, not Air, and publishes a Python SDK with Go2 examples. Boston Dynamics offers a Python SDK for Spot."
         }
       ],
       "recommend_when": "Compare the size, price evidence and uses of Spot and Go2 Air.",

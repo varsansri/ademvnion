@@ -16,7 +16,7 @@ QA = [
     ('Which robot can carry more?',
      'Boston Dynamics lists a maximum of 20.43 kg for Spot. Unitree lists about 7 kg for Go2 Air and a maximum of about 10 kg. Check the load limit for your Spot version before fitting equipment.'),
     ('Can I program the Go2 Air?',
-     'Yes, with graphical programming. Unitree lists secondary development for Go2 EDU and leaves it out of Air. Boston Dynamics offers a Python SDK for Spot.'),
+     'Yes, with graphical programming. To run your own code, look at Go2 EDU. Unitree lists secondary development for EDU, not Air, and publishes a Python SDK with Go2 examples. Boston Dynamics offers a Python SDK for Spot.'),
 ]
 PAGE = dict(slug=SLUG, name=NAME, og=NAME, title=NAME+' | Free price & size guide',
             description='Compare Boston Dynamics Spot and Unitree Go2 Air at the same scale. Free guide to price, payload, sensors, battery and programming.',
@@ -28,6 +28,7 @@ URLS = {
     'Guide': SPOT_SOURCES['Payload ports'], 'Stairs': SPOT_SOURCES['Cameras and joints'],
     'Sheet': SPOT_SOURCES['Startup temperature'], 'Battery': GO+'battery/', 'Charger': GO+'charger/',
     'SDK': 'https://dev.bostondynamics.com/docs/python/quickstart',
+    'Go2 SDK': 'https://github.com/unitreerobotics/unitree_sdk2_python',
     'Joints': SPOT_SOURCES['Cameras and joints'], 'Swaps': SPOT_SOURCES['Battery swaps'],
 }
 # Only the Air column of the manufacturer's four-model table, except where named.
@@ -60,13 +61,13 @@ ROWS = [
      '$1,600 listed by Unitree on 25 Dec 2026, before tax and shipping.', '', ['IEEE Spectrum']),
     *((key, value, AIR[key], note, EXTRA.get(key, [])) for key, value, note in SPECS),
     ('Sensors', 'Five stereo camera pairs', '4D LiDAR and an HD wide-angle camera', '', ['Joints']),
-    ('Developer access', 'Python SDK', 'Graphical programming. EDU adds secondary development.', '', ['SDK']),
+    ('Developer access', 'Python SDK', 'Graphical programming on Air. EDU adds secondary development, and Unitree publishes a Python SDK.', '', ['SDK', 'Go2 SDK']),
     ('Known inside', '12 leg actuators and a swappable battery. Base chip not public.',
      '12 joint motors and heat pipe cooling. Air chip not public.', '', ['Joints', 'Swaps']),
 ]
 VERDICTS = [
     ('Learning at home', 'Go2 Air', 'Try graphical programming at a published price of $1,600.', ['Price', 'Developer access']),
-    ('University lab', 'Spot for Python', 'Use the Spot SDK for code you write yourself. If you need a smaller robot, ask Unitree about EDU access and pricing.', ['Developer access', 'Length']),
+    ('University lab', 'Go2 EDU or Spot', 'Both makers publish a Python SDK. Choose Go2 EDU for a smaller, lighter robot, or Spot to carry heavier equipment. Ask each maker for a price.', ['Developer access', 'Weight with battery', 'Max payload']),
     ('Factory inspection', 'Spot', 'It can carry more inspection gear and has a published dust and water rating.', ['Max payload', 'Ingress protection']),
     ('Rough outdoor ground', 'Spot for taller steps', 'Both list a 30° climb. Spot lists a 300 mm step. Unitree lists about 150 mm for climb drop, which may use a different test.', ['Max slope', 'Max step height']),
 ]
