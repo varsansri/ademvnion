@@ -344,7 +344,7 @@ for key, label in GO2_KEYS['keys'].items():
 go2_more = [(t['slug'], t['kind'], t['name'], CARD_BLURB.get(t['slug'], '')) for t in TEARDOWNS]
 go2_more += [(c['slug'], c['kind'], c['name'], c['blurb']) for c in STATIC_CARDS if c['slug'] != GO2_KEYS['slug']]
 extra_css = CSS[CSS.index('/* ---- Teardown template additions'):]
-go2_block = (f'<style>{extra_css}</style>\n  <p>{pair_guide.LINK}</p>\n'
+go2_block = (f'<style>{extra_css}</style>\n  <p style="margin-top:24px">{pair_guide.LINK}</p>\n'
              + ('  <h2>Same part, other robots</h2>\n  <p class="sub">Parts in the Go2 that we have also found inside '
                 f'other robots in the library.</p>\n  <ul class="same">{"".join(go2_same)}</ul>\n' if go2_same else '')
              + '  <h2>More robots</h2>\n  <div class="more">'

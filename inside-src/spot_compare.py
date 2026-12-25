@@ -29,6 +29,7 @@ URLS = {
     'Sheet': SPOT_SOURCES['Startup temperature'], 'Battery': GO+'battery/', 'Charger': GO+'charger/',
     'SDK': 'https://dev.bostondynamics.com/docs/python/quickstart',
     'Go2 SDK': 'https://github.com/unitreerobotics/unitree_sdk2_python',
+    'Go2 page': 'https://ademvnion.com/inside/unitree-go2/',
     'Joints': SPOT_SOURCES['Cameras and joints'], 'Swaps': SPOT_SOURCES['Battery swaps'],
 }
 # Only the Air column of the manufacturer's four-model table, except where named.
@@ -63,7 +64,7 @@ ROWS = [
     ('Sensors', 'Five stereo camera pairs', '4D LiDAR and an HD wide-angle camera', '', ['Joints']),
     ('Developer access', 'Python SDK', 'Graphical programming on Air. EDU adds secondary development, and Unitree publishes a Python SDK.', '', ['SDK', 'Go2 SDK']),
     ('Known inside', '12 leg actuators and a swappable battery. Base chip not public.',
-     '12 joint motors and heat pipe cooling. Air chip not public.', '', ['Joints', 'Swaps']),
+     '12 joint motors and heat pipe cooling. Unitree does not name the Air chip. The unit on our Go2 page, version unknown, has a Rockchip RK3588S.', '', ['Joints', 'Swaps', 'Go2 page']),
 ]
 VERDICTS = [
     ('Learning at home', 'Go2 Air', 'Try graphical programming at a published price of $1,600.', ['Price', 'Developer access']),
