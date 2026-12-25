@@ -110,7 +110,7 @@ TEARDOWNS = [
     ],
     'short': [
         ('Weight with battery', '33.8 kg', 'Base robot before adding equipment.'),
-        ('Max payload', '20.43 kg', 'How much equipment Spot can carry.'),
+        ('Max payload', '20.43 kg', 'How much equipment Spot can carry. The older developer guide lists 14 kg.'),
         ('Average run time', '90 min', 'Varies with load and conditions.'),
         ('Top speed', '1.6 m/s', 'Distance covered in a second at full speed.'),
     ],

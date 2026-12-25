@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <meta charset="utf-8">
 <script type="importmap">{"imports":{"three":"/inside-src/node_modules/three/build/three.module.js","three/examples/":"/inside-src/node_modules/three/examples/"}}</script>
 <script type="module">
@@ -10,7 +10,29 @@ const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const vector = a => new T.Vector3().fromArray(a);
 const quat = (o, q) => o.quaternion.set(q[1],q[2],q[3],q[0]);
 const euler = a => new T.Euler(a[0],a[1],a[2],'ZYX');
-async function loadRobot(slug) {
+// Smooth the embossed model name and front wordmark for the comparison
+// renders only. Keep the original mesh and the detailed viewer unchanged.
+function unbrandGo2(geo, name, light, dark) {
+  const {position:p, normal:n}=geo.attributes;
+  const v=new T.Vector3();
+  // base_3 combines the white inserts on the dark face and light sides.
+  const colors=new T.BufferAttribute(new Float32Array(3*p.count),3);
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const c=x>.21 && Math.abs(y)<.013 ? dark.color : light.color;
+    colors.setXYZ(i,c.r,c.g,c.b);
+    if(Math.abs(x)<.125 && y<-.035 && z>-.015){
+      v.set(0,-1,Math.max(0,z-.018)*21).normalize();
+      n.setXYZ(i,v.x,v.y,v.z);
+    }
+    if(x>.21 && Math.abs(y)<.013 && z>-.015 && z<.05) n.setXYZ(i,1,0,0);
+  }
+  if(name==='base_3'){
+    geo.setAttribute('color',colors);
+    return new T.MeshStandardMaterial({vertexColors:true,roughness:.68});
+  }
+}
+async function loadRobot(slug, comparison) {
   if (slug === 'roborock-qrevo-curv-2-flow') {
     // Use the actual viewer model, removing the X-ray parts before framing.
     const { buildVacuum } = await import('/3d/toon.js');
@@ -41,6 +63,7 @@ async function loadRobot(slug) {
   const light=new T.MeshStandardMaterial({color:0xc7cbd0,roughness:.68});
   const dark=new T.MeshStandardMaterial({color:0x676c74,roughness:.63});
   if(slug==='boston-dynamics-spot') dark.color.setHex(0x30333a);
+  if(comparison && slug==='boston-dynamics-spot') dark.color.setHex(0x555a62);
   const mesh=(geo,mat)=>new T.Mesh(geo,mat);
   if(arm){
     const root=data.links.find(l=>!data.joints.some(j=>j.child===l.name)).name;
@@ -72,20 +95,23 @@ async function loadRobot(slug) {
     }
     for(const g of data.geoms){
       const geo=geometries.get(g.mesh);if(!geo) throw Error('missing '+g.mesh);
+      const plain=comparison && slug==='unitree-go2' && g.body==='base' && unbrandGo2(geo,g.mesh,light,dark);
       // Go1's source mesh uses a uniform placeholder grey for every surface.
       const material=slug==='unitree-go1'?light:g.color.reduce((a,b)=>a+b,0)<1?dark:light;
-      const m=mesh(geo,material);
+      const m=mesh(geo,plain || material);
       m.position.fromArray(g.pos);quat(m,g.quat);groups.get(g.body).add(m);
     }
   }
   return robot;
 }
-window.capture = async (slug, width, height) => {
+window.capture = async (slug, width, height, view) => {
   const arm=slug==='so-arm101', r1=slug==='unitree-r1';
   const poster=posters[slug];
-  const robot=poster ? poster.build() : r1 ? (await import('./r1-poster.js')).buildR1() : await loadRobot(slug);
-  const scene=new T.Scene();scene.background=new T.Color('#0d0f14');scene.add(robot);
-  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  const robot=poster ? poster.build() : r1 ? (await import('./r1-poster.js')).buildR1() : await loadRobot(slug, !!view);
+  const scene=new T.Scene();
+  if (!view) scene.background=new T.Color('#0d0f14');
+  scene.add(robot);
+  const renderer=new T.WebGLRenderer({alpha:!!view,antialias:true,preserveDrawingBuffer:true});
   if (slug === 'roborock-qrevo-curv-2-flow') {
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = .85;
@@ -100,7 +126,7 @@ window.capture = async (slug, width, height) => {
   const center=box.getCenter(new T.Vector3()), aspect=width/height;
   const camera=new T.OrthographicCamera(-aspect,aspect,1,-1,.001,100);
   camera.up.set(0,0,1);
-  const direction=vector(poster?.view ?? (slug==='boston-dynamics-spot'?[1,-1.65,.52]:r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7])).normalize();
+  const direction=vector(view ?? poster?.view ?? (slug==='boston-dynamics-spot'?[1,-1.65,.52]:r1?[1.5,-.9,.28]:arm?[1,-1,.65]:slug==='unitree-g1'?[1.25,-1.2,.25]:[1.1,-1.3,.7])).normalize();
   camera.position.copy(center).addScaledVector(direction,box.getSize(new T.Vector3()).length()*3);
   camera.lookAt(center);camera.updateMatrixWorld(true);
   // Frame actual projected mesh vertices, including the selected home pose.
@@ -111,8 +137,15 @@ window.capture = async (slug, width, height) => {
   const size=bounds.getSize(new T.Vector2()), mid=bounds.getCenter(new T.Vector2());
   const margin=arm?1.25:r1 || slug==='unitree-g1'?1.15:1.18;
   const half=Math.max(size.y/2,size.x/(2*aspect))*margin;
-  camera.left=mid.x-half*aspect;camera.right=mid.x+half*aspect;camera.top=mid.y+half;camera.bottom=mid.y-half;camera.updateProjectionMatrix();
+  camera.left=mid.x-half*aspect;camera.right=mid.x+half*aspect;camera.top=mid.y+half;camera.bottom=mid.y-half;
+  if (view) {
+    // Fit both published extents independently. The home poses in these
+    // simulation models have different joint angles from the spec poses.
+    camera.left=bounds.min.x; camera.right=bounds.max.x;
+    camera.bottom=bounds.min.y; camera.top=bounds.max.y;
+  }
+  camera.updateProjectionMatrix();
   await new Promise(requestAnimationFrame);renderer.render(scene,camera);
-  const png=renderer.domElement.toDataURL('image/png');renderer.dispose();return png;
+  const png=renderer.domElement.toDataURL('image/png');renderer.dispose();renderer.forceContextLoss();return png;
 };
 </script>

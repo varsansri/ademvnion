@@ -18,6 +18,7 @@ mode.add_argument("--illustrations-only", action="store_true",
                     help="Refresh SVG Open Graph previews without loading the 3D models.")
 mode.add_argument("--r1-only", action="store_true", help="Render only the procedural R1 model.")
 mode.add_argument("--robot", choices=MODELS, help="Render just this robot's card and social preview.")
+mode.add_argument("--scale-pair", action="store_true", help="Only render the Spot and Go2 comparison.")
 parser.add_argument("--port", type=int, default=8777)
 args = parser.parse_args()
 
@@ -28,7 +29,28 @@ with sync_playwright() as p:
     )
     try:
         page = browser.new_page()
-        if not args.illustrations_only:
+        if args.scale_pair:
+            page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
+            page.wait_for_function("typeof window.capture === 'function'")
+            # Keep the camera level. A little yaw separates the far feet.
+            for slug, length, width, height in (("boston-dynamics-spot", 1100, 500, 610),
+                                                 ("unitree-go2", 700, 310, 400)):
+                for name, view in (("side", [.24, -1, 0]), ("front", [1, 0, 0]), ("rear", [-1, 0, 0])):
+                    size = length if name == "side" else width
+                    data = page.evaluate("args => window.capture(...args)", [slug, size, height, view])
+                    im = Image.open(BytesIO(base64.b64decode(data.split(",")[1])))
+                    assert im.getbbox() == (0, 0, size, height)
+                    path = OUT / f"{slug}-{name}.webp"
+                    im.save(path, quality=93, method=6)
+                    print(path, im.size, path.stat().st_size)
+            # Social preview on the same baseline with a common px/mm scale.
+            preview = Image.new("RGB", (1200, 630), "#0d0f14")
+            for slug, x in (("boston-dynamics-spot", 60), ("unitree-go2", 754)):
+                im = Image.open(OUT / f"{slug}-side.webp").convert("RGBA")
+                im = im.resize(tuple(round(v*.55) for v in im.size), Image.Resampling.LANCZOS)
+                preview.paste(im, (x, 494-im.height), im)
+            preview.save(OUT / "boston-dynamics-spot-vs-unitree-go2-og.webp", quality=92)
+        elif not args.illustrations_only:
             page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
             page.wait_for_function("typeof window.capture === 'function'")
             models = ("unitree-r1",) if args.r1_only else (args.robot,) if args.robot else MODELS
@@ -43,7 +65,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in (() if args.r1_only or args.robot else ("segway-navimow-x3",)):
+        for slug in (() if args.r1_only or args.robot or args.scale_pair else ("segway-navimow-x3",)):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"

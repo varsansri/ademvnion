@@ -26,7 +26,7 @@ Spot inspects industrial sites on four legs. It has five stereo camera pairs, 12
 Specification | Value | What it means
 ---|---|---
 Weight with battery | 33.8 kg | Base robot before adding equipment.
-Max payload | 20.43 kg | How much equipment Spot can carry.
+Max payload | 20.43 kg | How much equipment Spot can carry. The older developer guide lists 14 kg.
 Average run time | 90 min | Varies with load and conditions.
 Top speed | 1.6 m/s | Distance covered in a second at full speed.
 Length | 1,100 mm | Allow room for both ends when turning.
@@ -86,7 +86,7 @@ The 3D model shows the outer shape and joints. We have no board photos for Spot.
 
 ## Citation-ready
 
-"Inside the Boston Dynamics Spot: Weight with battery: 33.8 kg (Base robot before adding equipment.); Max payload: 20.43 kg (How much equipment Spot can carry.); Average run time: 90 min (Varies with load and conditions.); Top speed: 1.6 m/s (Distance covered in a second at full speed.)." (https://ademvnion.com/inside/boston-dynamics-spot/)
+"Inside the Boston Dynamics Spot: Weight with battery: 33.8 kg (Base robot before adding equipment.); Max payload: 20.43 kg (How much equipment Spot can carry. The older developer guide lists 14 kg.); Average run time: 90 min (Varies with load and conditions.); Top speed: 1.6 m/s (Distance covered in a second at full speed.)." (https://ademvnion.com/inside/boston-dynamics-spot/)
 
 ---
 
