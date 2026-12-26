@@ -93,7 +93,19 @@ async function loadRobot(slug, comparison) {
       (b.parent?groups.get(b.parent):robot).add(carrier);carrier.add(pivot);groups.set(b.name,pivot);
       if(b.joint) pivot.quaternion.setFromAxisAngle(vector(b.joint.axis).normalize(),data.home[b.joint.name]??0);
     }
+    const scaleG1=comparison && slug==='unitree-g1';
+    if(scaleG1){
+      // Back the open shells of the simplified simulation mesh at scale.
+      const insert=(body,x,z,rx,ry,rz)=>{
+        const core=mesh(new T.SphereGeometry(1,48,32),dark);
+        core.position.set(x,0,z); core.scale.set(rx,ry,rz);
+        groups.get(body).add(core);
+      };
+      insert('torso_link',.004,.397,.056,.048,.063);
+      for(const side of ['left','right']) insert(side+'_elbow_link',.032,0,.029,.023,.024);
+    }
     for(const g of data.geoms){
+      if(scaleG1 && g.mesh==='logo_link') continue;
       const geo=geometries.get(g.mesh);if(!geo) throw Error('missing '+g.mesh);
       const plain=comparison && slug==='unitree-go2' && g.body==='base' && unbrandGo2(geo,g.mesh,light,dark);
       // Go1's source mesh uses a uniform placeholder grey for every surface.
@@ -135,6 +147,8 @@ window.capture = async (slug, width, height, view) => {
     for(let n=0;n<p.count;n++){const v=new T.Vector3().fromBufferAttribute(p,n).applyMatrix4(m.matrixWorld).applyMatrix4(camera.matrixWorldInverse);bounds.expandByPoint(new T.Vector2(v.x,v.y));}
   });
   const size=bounds.getSize(new T.Vector2()), mid=bounds.getCenter(new T.Vector2());
+  // A height-only scale reference preserves the model's projected proportions.
+  if (view && width == null) renderer.setSize(Math.round(height*size.x/size.y),height);
   const margin=arm?1.25:r1 || slug==='unitree-g1'?1.15:1.18;
   const half=Math.max(size.y/2,size.x/(2*aspect))*margin;
   camera.left=mid.x-half*aspect;camera.right=mid.x+half*aspect;camera.top=mid.y+half;camera.bottom=mid.y-half;
@@ -147,5 +161,35 @@ window.capture = async (slug, width, height, view) => {
   camera.updateProjectionMatrix();
   await new Promise(requestAnimationFrame);renderer.render(scene,camera);
   const png=renderer.domElement.toDataURL('image/png');renderer.dispose();renderer.forceContextLoss();return png;
+};
+
+// Three pixels per cm, measured up from the shared ground line.
+window.heightPreview = async () => {
+  const g1=new Image();
+  g1.src='/img/robots/unitree-g1-scale-front.webp';
+  const font=new FontFace('Space', 'url(/fonts/space-grotesk.woff2)', {weight:'300 700'});
+  document.fonts.add(await font.load());
+  await g1.decode();
+  const canvas=document.createElement('canvas');
+  canvas.width=1200; canvas.height=630;
+  const ctx=canvas.getContext('2d'), ground=574, blue='#7dd3fc';
+  ctx.fillStyle='#0d0f14'; ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle=blue; ctx.lineWidth=4; ctx.setLineDash([14,10]);
+  ctx.strokeRect(476,ground-519+2,92,515);
+  ctx.setLineDash([]);
+  ctx.fillStyle='#929aa5'; ctx.fillRect(60,ground,1080,3);
+  ctx.imageSmoothingQuality='high';
+  const width=g1.width*396/g1.height;
+  ctx.drawImage(g1,764-width/2,ground-396,width,396);
+  function label(text,x,y,size,color='#fff'){
+    ctx.fillStyle=color; ctx.font='700 '+size+'px Space'; ctx.fillText(text,x,y);
+  }
+  label('2021 concept',64,102,50);
+  label('About 173 cm',61,180,56,blue);
+  label('Optimus 2.5',64,405,44);
+  label('Height unknown',64,460,40,'#c0c6d0');
+  label('Unitree G1',878,218,46);
+  label('132 cm',876,292,64,blue);
+  return canvas.toDataURL();
 };
 </script>

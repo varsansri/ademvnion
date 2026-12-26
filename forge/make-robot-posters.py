@@ -19,6 +19,7 @@ mode.add_argument("--illustrations-only", action="store_true",
 mode.add_argument("--r1-only", action="store_true", help="Render only the procedural R1 model.")
 mode.add_argument("--robot", choices=MODELS, help="Render just this robot's card and social preview.")
 mode.add_argument("--scale-pair", action="store_true", help="Only render the Spot and Go2 comparison.")
+mode.add_argument("--optimus", action="store_true", help="Only render G1 scale views and the concept height comparison.")
 parser.add_argument("--port", type=int, default=8777)
 args = parser.parse_args()
 
@@ -29,7 +30,20 @@ with sync_playwright() as p:
     )
     try:
         page = browser.new_page()
-        if args.scale_pair:
+        if args.optimus:
+            page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
+            page.wait_for_function("typeof window.capture === 'function'")
+            for name, view in (("side", [.24, -1, 0]), ("front", [1, 0, 0]), ("rear", [-1, 0, 0])):
+                data = page.evaluate("args => window.capture(...args)", ["unitree-g1", None, 1056, view])
+                im = Image.open(BytesIO(base64.b64decode(data.split(",")[1])))
+                assert im.height == 1056 and im.getchannel("A").getbbox() == (0, 0, *im.size)
+                path = OUT / f"unitree-g1-scale-{name}.webp"
+                im.save(path, quality=93, method=6)
+                print(path, im.size, path.stat().st_size)
+            data = page.evaluate("() => window.heightPreview()")
+            preview = Image.open(BytesIO(base64.b64decode(data.split(",")[1]))).convert("RGB")
+            preview.save(OUT / "tesla-optimus-vs-unitree-g1-og.webp", lossless=True, method=6)
+        elif args.scale_pair:
             page.goto(f"http://127.0.0.1:{args.port}/forge/robot-poster.html")
             page.wait_for_function("typeof window.capture === 'function'")
             # Keep the camera level. A little yaw separates the far feet.
@@ -65,7 +79,7 @@ with sync_playwright() as p:
 
         # Keep the full 640x400 art centered in the wider social image.
         page.set_viewport_size({"width": 1200, "height": 630})
-        for slug in (() if args.r1_only or args.robot or args.scale_pair else ("segway-navimow-x3",)):
+        for slug in (() if args.r1_only or args.robot or args.scale_pair or args.optimus else ("segway-navimow-x3",)):
             svg = (OUT / f"{slug}-card.svg").read_text(encoding="utf-8")
             page.set_content(
                 "<style>html,body{margin:0;height:100%;background:#0d0f14}"
