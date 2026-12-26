@@ -196,7 +196,7 @@ def body():
       <img width="221" height="1056" src="/img/robots/unitree-g1-scale-side.webp" alt="Unitree G1, side view">
       <div class="actual"><b>Unitree G1</b>Base and EDU<strong>132 cm</strong></div>
     </div>
-    <figcaption>Height only. We found no public Tesla 3D model download. <span>{source('Reuters')} · {source('Unitree')}</span></figcaption>
+    <figcaption>Height only for Tesla. We found no public 3D model download. The G1 hands shown are fixed, not powered. <span>{source('Reuters')} · {source('Unitree')}</span></figcaption>
   </figure>
   <div class="notes"><p>{VERSIONS.replace('Optimus 2.5', '<strong>Optimus 2.5</strong>')}</p><p>{TERMS.replace('G1 EDU', '<strong>G1 EDU</strong>')}</p></div>
   <nav class="jump"><a href="#specs">Specs ↓</a><a href="#evidence">Tesla claims ↓</a><a href="#uses">Which to buy ↓</a><a href="#questions">FAQ ↓</a></nav>
