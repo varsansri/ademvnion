@@ -13,6 +13,7 @@ import json
 import os
 
 import spot_compare as pair_guide
+import optimus_compare
 from teardowns import GO2_KEYS, MODELS, TEARDOWNS
 from collection import (COMPARISON, COUNT_NOTE, UNKNOWN, CHECKED, ILLUSTRATED,
                         robots, shared_index, shared_groups, part_anchor, part_title, comparison_parts)
@@ -301,6 +302,8 @@ def page(t):
 
     if t['slug'] == pair_guide.SPOT['slug']:
         out.append(f'  <p style="margin-top:24px">{pair_guide.LINK}</p>\n')
+    if t['slug'] == 'unitree-g1':
+        out.append(f'  <p style="margin-top:24px">{optimus_compare.LINK}</p>\n')
     more = []
     for o in TEARDOWNS:
         if o['slug'] != t['slug']:
@@ -328,10 +331,14 @@ for t in TEARDOWNS:
     print(f"inside/{t['slug']}/index.html  {len(doc) / 1024:.1f} KB")
 
 with io.open(os.path.join(HERE, 'spot_compare.css'), encoding='utf8') as sheet:
-    guide = head(pair_guide.PAGE, sheet.read()) + pair_guide.body()
-for base in (os.path.join(ROOT, 'inside'), os.path.join(HERE, 'public')):
-    write(os.path.join(base, pair_guide.SLUG, 'index.html'), guide)
-print(f'inside/{pair_guide.SLUG}/index.html  {len(guide) / 1024:.1f} KB')
+    comparison_css = sheet.read()
+with io.open(os.path.join(HERE, 'optimus_compare.css'), encoding='utf8') as sheet:
+    scale_css = sheet.read()
+for comparison, styles in [(pair_guide, comparison_css), (optimus_compare, comparison_css + scale_css)]:
+    guide = head(comparison.PAGE, styles) + comparison.body()
+    for base in (os.path.join(ROOT, 'inside'), os.path.join(HERE, 'public')):
+        write(os.path.join(base, comparison.SLUG, 'index.html'), guide)
+    print(f'inside/{comparison.SLUG}/index.html  {len(guide) / 1024:.1f} KB')
 
 # The hand-built Go2 page gets the same "Same part" and "More robots" blocks,
 # written between markers so its own 3D markup is never touched.
@@ -455,7 +462,7 @@ def compare_markup(a, b):
     only_b = [value for key, value in b['identified'].items() if key not in common]
     return specs + '<div class="pair-shared">' + part_list('Parts they share', shared, 'No identified parts in common.') + '</div><div class="pair-only">' + part_list('Only in ' + a['name'], only_a) + part_list('Only in ' + b['name'], only_b) + '</div>'
 
-pair = f"""<p>{pair_guide.LINK}</p><div class="pair-controls">
+pair = f"""<p>{pair_guide.LINK}</p><p>{optimus_compare.LINK}</p><div class="pair-controls">
 <label>Left<select id="robot-a" disabled>{options(default_a)}</select></label>
 <label>Right<select id="robot-b" disabled>{options(default_b)}</select></label>
 </div><div id="pair-results" aria-live="polite">{compare_markup(default_a, default_b)}</div>{blob}"""
@@ -480,6 +487,7 @@ FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly',
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
          ('/inside/', '2026-12-25', 'weekly', '0.8'), ('/inside/unitree-go2/', pair_guide.DATE, 'monthly', '0.8'),
          (f'/inside/{pair_guide.SLUG}/', pair_guide.DATE, 'monthly', '0.8'),
+         (f'/inside/{optimus_compare.SLUG}/', optimus_compare.DATE, 'monthly', '0.8'),
          ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
 # The Arduino guides live in circuit-src/guides.py; keep them in the sitemap too.
 import sys as _sys  # noqa: E402
@@ -491,7 +499,8 @@ IMAGES = {'/arduino-simulator/': ('/img/circuit-app.webp', 'Adem Circuit, a free
 for _g in _GUIDES:
     if os.path.exists(os.path.join(ROOT, 'img', 'guides', _g['slug'] + '.webp')):
         IMAGES[f"/arduino-simulator/{_g['slug']}/"] = (f"/img/guides/{_g['slug']}.webp", f"{_g['short']} wired to an Arduino Uno, running in the simulator")
-IMAGES[f'/inside/{pair_guide.SLUG}/'] = (f'/img/robots/{pair_guide.SLUG}-og.webp', pair_guide.PAGE['image_alt'])
+for comparison in (pair_guide, optimus_compare):
+    IMAGES[f'/inside/{comparison.SLUG}/'] = (f'/img/robots/{comparison.SLUG}-og.webp', comparison.PAGE['image_alt'])
 urls = FIXED + [(f"/inside/{t['slug']}/", max(UPDATED, t.get('updated', UPDATED)), 'monthly', '0.8') for t in TEARDOWNS]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<!-- Written by inside-src/build_teardowns.py. Add hand-built pages to FIXED there. -->',

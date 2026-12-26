@@ -2,7 +2,7 @@
 
 > Adem is building Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: robot design software with real physics, an Arduino simulator, and interactive teardowns of real robots.
 
-Updated 2026-12-25. Format follows the llms.txt convention: https://llmstxt.org
+Updated 2026-12-26. Format follows the llms.txt convention: https://llmstxt.org
 
 ## Adem Forge — robot design software in the browser
 
@@ -129,6 +129,15 @@ For home learning, pick Go2 Air at $1,600 (Unitree list price, 25 Dec 2026). For
 - Plain-text reference: https://ademvnion.com/ai/boston-dynamics-spot-vs-unitree-go2.md
 
 Compare the size, price evidence and uses of Spot and Go2 Air.
+
+## Tesla Optimus vs Unitree G1
+
+You can order a Unitree G1 from $13,500 before tax and shipping. You cannot order a Tesla Optimus (Tesla says production has begun in Fremont, but we found no price or order page).
+
+- Page: https://ademvnion.com/inside/tesla-optimus-vs-unitree-g1/
+- Plain-text reference: https://ademvnion.com/ai/tesla-optimus-vs-unitree-g1.md
+
+Compare the price, size and programming options of Optimus 2.5, G1 base and G1 EDU.
 
 ## Inside Real Robots: Free Chip, Price and Spec Comparison
 

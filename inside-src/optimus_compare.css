@@ -1,0 +1,55 @@
+/* The dashed bar is the 2021 concept height. The G1 image is cropped from head to feet. */
+.models{--scale:clamp(262px,36vh,336px);grid-template-columns:1fr 12% 27% 1fr;gap:4%;max-width:860px;
+  height:var(--scale);border-bottom:1px solid #626b79;margin:10px auto 0;line-height:1.45;color:var(--muted)}
+.models .marker{height:100%;width:66%;justify-self:center;border:2px dashed #9aa3b2;background:#ffffff05}
+.models img{height:calc(100% * 132 / 173);width:auto;justify-self:center}
+.models{grid-template-rows:100%}
+.models b,.models strong{display:block;font:700 clamp(16px,1.8vw,22px)/1.4 "Space Mono",monospace;color:var(--fg)}
+.models strong{color:var(--accent);margin:6px 0;font-size:clamp(18px,2vw,26px)}
+.concept,.actual{align-self:center;text-wrap:balance}
+.concept{text-align:right}
+figcaption span,.record a{white-space:nowrap}
+.notes strong{color:var(--fg)}
+.answers h3{text-wrap:balance}
+.notes,.record{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:16px}
+.notes p,.record li,.history{color:#c0c6d0;text-wrap:pretty}
+.note,.history{max-width:92ch;margin-top:8px}
+.legend{font-size:14px}
+i.st.n{opacity:.6}
+td:has(>.st.n){color:var(--muted)}
+.record{grid-template-columns:repeat(3,1fr);gap:12px}
+.record h3{font-size:18px;color:var(--fg)}
+.record ul{padding-left:18px}
+.record li+li{margin-top:10px}
+.history{margin-top:16px}
+@media(max-width:930px){
+  th,td{padding:12px 10px}
+  thead th:first-child{width:22%}
+  .record{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  h1{font-size:clamp(18px,5.8vw,38px)}
+  .notes{grid-template-columns:1fr;gap:8px;font-size:15px;line-height:1.45;margin-top:12px}
+  .models{--scale:266px;grid-template-columns:40% 10% 42%;font-size:14px;max-width:420px}
+  .concept strong{font-size:clamp(15px,4vw,18px)}
+  .models .marker{width:100%}
+  .models img,.actual{grid-column:3;grid-row:1}
+  .actual{text-align:center;align-self:start;line-height:1.2}
+  .actual strong,.actual b{margin:0;line-height:1.15}
+  .actual strong{margin-top:2px}
+  .answer{margin:10px 0 12px}
+  figcaption{margin-top:10px}
+  .legend{display:grid;grid-template-columns:auto auto;justify-content:start}
+  thead th{text-wrap:balance}
+  tr{scroll-margin-top:70px}
+  th,td{padding:0;overflow-wrap:anywhere}
+  .refs a{margin-right:6px}
+}
+@media(max-width:360px){
+  .models{font-size:13px}
+  .models b,.models strong{font-size:15px}
+  .switch button{padding:0 5px}
+  .top{gap:4px}
+  .top nav{gap:8px}
+  .brand{gap:4px}
+}

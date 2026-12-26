@@ -2,7 +2,7 @@
 
 > Adem builds Vnion, wearable human enhancement. The software it ships today is free, runs in a browser and needs no account: Adem Forge for designing robots against real physics, Adem Circuit, an Arduino simulator with a guide for each common part, and interactive teardowns of real robots.
 
-Updated 2026-12-25. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
+Updated 2026-12-26. Each reference below is a plain-text twin of a canonical HTML page, carrying an HTTP canonical link back to it. They are deliberately absent from sitemap.xml so they do not compete with the pages they describe. No claim is made that any model ingests, cites or ranks them.
 
 ## Pages
 
@@ -20,6 +20,7 @@ Updated 2026-12-25. Each reference below is a plain-text twin of a canonical HTM
 - [What's inside the Unitree G1 humanoid](https://ademvnion.com/inside/unitree-g1/) — reference: https://ademvnion.com/ai/unitree-g1.md
 - [What's inside the Unitree Go1 robot dog](https://ademvnion.com/inside/unitree-go1/) — reference: https://ademvnion.com/ai/unitree-go1.md
 - [Boston Dynamics Spot vs Unitree Go2](https://ademvnion.com/inside/boston-dynamics-spot-vs-unitree-go2/) — reference: https://ademvnion.com/ai/boston-dynamics-spot-vs-unitree-go2.md
+- [Tesla Optimus vs Unitree G1](https://ademvnion.com/inside/tesla-optimus-vs-unitree-g1/) — reference: https://ademvnion.com/ai/tesla-optimus-vs-unitree-g1.md
 - [Inside Real Robots: Free Chip, Price and Spec Comparison](https://ademvnion.com/inside/) — reference: https://ademvnion.com/ai/inside.md
 - [Arduino ultrasonic sensor (HC-SR04) — Adem Circuit guide](https://ademvnion.com/arduino-simulator/ultrasonic-sensor/) — reference: https://ademvnion.com/ai/arduino-ultrasonic-sensor.md
 - [Arduino push button — Adem Circuit guide](https://ademvnion.com/arduino-simulator/push-button/) — reference: https://ademvnion.com/ai/arduino-push-button.md

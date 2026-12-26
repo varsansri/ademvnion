@@ -20,6 +20,7 @@ import json
 import os
 
 import spot_compare
+import optimus_compare
 from collection import comparison_markdown, robots, shared_groups
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -340,6 +341,7 @@ for _t in TEARDOWNS:
     })
 
 PAGES.insert(len(PAGES) - 2, spot_compare.ai_page(SITE))
+PAGES.insert(len(PAGES) - 2, optimus_compare.ai_page(SITE))
 
 # The Arduino guides come from circuit-src/guides.py, the record their pages are
 # built from. They get twins and index entries, but stay out of the short root
