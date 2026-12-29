@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 OUT = Path("img/robots")
 OUT.mkdir(exist_ok=True)
-MODELS = ('unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1', 'boston-dynamics-spot',
+MODELS = ('unitree-h2', 'unitree-g1', 'unitree-go2', 'unitree-go1', 'so-arm101', 'unitree-r1', 'boston-dynamics-spot',
           'ecovacs-deebot-x8-pro-omni',
           'mammotion-luba-2-awd',
           'roborock-s8-pro-ultra', 'roborock-qrevo-curv-2-flow')
@@ -69,6 +69,18 @@ with sync_playwright() as p:
             page.wait_for_function("typeof window.capture === 'function'")
             models = ("unitree-r1",) if args.r1_only else (args.robot,) if args.robot else MODELS
             for slug in models:
+                if slug == "unitree-h2":
+                    # Same orthographic front projection as the G1, at 8 pixels per cm.
+                    data = page.evaluate("args => window.capture(...args)", [slug, None, 1456, [1, 0, 0]])
+                    h2 = Image.open(BytesIO(base64.b64decode(data.split(",")[1]))).convert("RGBA")
+                    g1 = Image.open(OUT / "unitree-g1-scale-front.webp").convert("RGBA")
+                    pair = Image.new("RGBA", (1664, 1456))
+                    for model, x, height in ((h2, 416, 1456), (g1, 1248, 1056)):
+                        assert model.height == height and model.width < 832
+                        assert model.getchannel("A").getbbox() == (0, 0, *model.size)
+                        pair.alpha_composite(model, (x - model.width // 2, pair.height - height))
+                    pair.save(OUT / "unitree-h2-g1-scale.webp", quality=93, method=6)
+                    print("H2 / G1 projected heights", h2.height, g1.height, h2.height / g1.height)
                 for suffix, width, height in (("card", 640, 400), ("og", 1200, 630)):
                     png = page.evaluate("args => window.capture(...args)", [slug, width, height])
                     im = Image.open(BytesIO(base64.b64decode(png.split(",", 1)[1])))

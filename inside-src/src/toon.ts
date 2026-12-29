@@ -51,11 +51,12 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   const robot: Robot = cfg.kind === 'menagerie' ? await menagerie(cfg)
     : { ...(cfg.kind === 'original' ? buildOriginal(cfg.slug) : cfg.kind === 'mower' ? buildMower() : buildVacuum()), anchor: () => robot.group }
   const spot = cfg.slug === 'boston-dynamics-spot'
-  const callouts = spot || cfg.kind === 'original' || cfg.kind === 'vacuum'
+  const h2 = cfg.slug === 'unitree-h2'
+  const callouts = spot || h2 || cfg.kind === 'original' || cfg.kind === 'vacuum'
   stage.classList.toggle('callouts', callouts)
 
   const small = matchMedia('(max-width: 900px)').matches
-  const renderer = new THREE.WebGLRenderer({ antialias: spot || !small, alpha: true, powerPreference: 'high-performance' })
+  const renderer = new THREE.WebGLRenderer({ antialias: spot || h2 || !small, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -198,7 +199,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   }
 
   const LABEL: Record<Shape, string> = { h: 'Read', m: 'Matched', x: 'Ground blank', i: 'Inferred', n: 'Not visible' }
-  if (spot) LABEL.h = 'Known'
+  if (spot || h2) LABEL.h = 'Known'
   let selected: number | null = null
   function select(n: number) {
     selected = selected === n ? null : n
@@ -228,6 +229,11 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
   let goal: { pos: THREE.Vector3; tgt: THREE.Vector3 } | null = null
   function focus(p: Pin | null) {
     if (!p) { goal = { pos: HOME_CAM.clone(), tgt: HOME_TGT.clone() }; return }
+    if (h2) {
+      const dir = new THREE.Vector3(1, p.part === 'camera' ? -.15 : -.8, .06).normalize()
+      goal = { pos: HOME_TGT.clone().addScaledVector(dir, dist), tgt: HOME_TGT.clone() }
+      return
+    }
     if (spot) {
       // Keep the whole robot in frame on a phone, even with a moving knee.
       const view = p.part === 'mount' ? [.4, -1, 1] : p.part === 'rear' ? [-1.5, -1, .45] : p.part === 'front' ? [1.5, -1, .45] : [.55, -1.7, .4]
@@ -252,7 +258,7 @@ async function main(root: HTMLElement, stage: HTMLElement, cfg: Cfg) {
     for (const o of robot.inner) o.visible = on
     for (const m of robot.shell) {
       m.transparent = on || !!m.userData.alwaysTransparent
-      if (spot && m instanceof THREE.MeshStandardMaterial) {
+      if ((spot || h2) && m instanceof THREE.MeshStandardMaterial) {
         m.emissive.setHex(on ? 0x65686e : 0)
       }
       m.opacity = on ? (spot ? .18 : .14) : 1
@@ -472,6 +478,9 @@ async function menagerie(cfg: Cfg): Promise<Robot> {
 
   const set = (name: string, q: number) => { const j = joints.get(name); if (j) j.pivot.quaternion.setFromAxisAngle(j.axis, q) }
   joints.forEach((j, name) => set(name, j.home))
+  if (cfg.slug === 'unitree-h2') {
+    return { group, shell, anchor: body => pivots.get(body ?? 'pelvis')!, ...h2Model(group, pivots, data, set) }
+  }
   if (cfg.slug === 'boston-dynamics-spot') {
     return { group, shell, anchor: body => pivots.get(body ?? 'body')!, ...spotModel(group, pivots, data, set) }
   }
@@ -521,6 +530,50 @@ async function menagerie(cfg: Cfg): Promise<Robot> {
 
 // Spot's MJCF describes the shell and hinges. Show the joint axes and camera
 // positions as markers, without modelling the contents of the body.
+// H2's training XML welds both head links. The nod is an illustration around
+// the existing pitch carrier. Markers follow the joint origins, never inferred boards.
+function h2Model(group: THREE.Group, pivots: Map<string, THREE.Group>, data: MData,
+                 set: (name: string, angle: number) => void) {
+  const parts = new Map<string, THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>>()
+  const inner: THREE.Object3D[] = []
+  group.position.z -= new THREE.Box3().setFromObject(group, true).min.z
+  function marker(id: string, body: string, radius: number, x = 0, y = 0, z = 0) {
+    const material = parts.get(id)?.material ?? mat('#e9edf3', 'plastic')
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(radius, 16, 12), material)
+    dot.position.set(x, y, z)
+    pivots.get(body)!.add(dot)
+    inner.push(dot)
+    if (!parts.has(id)) parts.set(id, dot)
+  }
+  marker('camera', 'head_yaw_link', .022, .08, 0, .006)
+  for (const b of data.bodies) {
+    if (b.name.startsWith('head_')) marker('head', b.name, .018)
+    if (!b.joint) continue
+    const part = /shoulder|elbow|wrist/.test(b.name) ? 'arms'
+      : /hip|knee|ankle/.test(b.name) ? 'legs' : 'waist'
+    marker(part, b.name, part === 'arms' ? .021 : .027)
+  }
+  const head = pivots.get('head_pitch_link')!
+  let start: number | undefined
+  function tick(t: number, playing: boolean) {
+    if (!playing && start === undefined) return false
+    start ??= t
+    const phase = playing ? (t - start) % 4 : 0
+    // Ease into a greeting, nod as the forearm reaches the top, then lower it.
+    const pulse = (delay: number, duration: number) =>
+      Math.sin(Math.PI * THREE.MathUtils.clamp((phase - delay) / duration, 0, 1)) ** 2
+    const reach = pulse(0, 3.6)
+    const move = (key: string, offset: number) => set(key, data.home[key] + offset)
+    move('right_shoulder_pitch_joint', -.48 * reach)
+    move('right_shoulder_roll_joint', -.22 * reach)
+    move('right_elbow_joint', -1.37 * pulse(.2, 3.2))
+    head.rotation.y = .17 * pulse(1.1, 1.4)
+    if (!playing) start = undefined
+    return true
+  }
+  return { parts, inner, tick }
+}
+
 function spotModel(group: THREE.Group, pivots: Map<string, THREE.Group>, data: MData,
                    set: (name: string, angle: number) => void) {
   const parts = new Map<string, THREE.Object3D>()

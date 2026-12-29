@@ -1,0 +1,36 @@
+/* H2 model comparison */
+.height-pair{max-width:546px;margin:18px auto;text-align:center}
+.height-pair img{display:block;width:100%;height:auto}
+.height-pair figcaption{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(16px,2vw,22px);margin-top:12px}
+.height-pair a{color:var(--accent);text-decoration:none}
+.teardown .versions table{table-layout:fixed;font-size:16px;font-variant-numeric:tabular-nums}
+.teardown .versions th{letter-spacing:0;text-transform:none;font-size:16px}
+.teardown .versions td:last-child{white-space:normal}
+.teardown .confidence-key{grid-template-columns:repeat(3,1fr)}
+.teardown .confidence-key div{display:block}
+.teardown .finder a{font-size:15px}
+.teardown .hero .price-fact{font-size:14px;line-height:1.4;margin-top:8px}
+.teardown .hero:has(.base-specs) .lede{text-wrap:pretty}
+.teardown .hero:has(.base-specs) .price-fact{color:var(--muted)}
+.teardown #specifications+.variants{max-width:75ch}
+.teardown #specifications~.sub{max-width:78ch}
+.teardown .side3d .info p{font-size:15px}
+.teardown .stage3d .bar button{color:var(--fg)}
+.teardown .stage3d .bar button.on{color:var(--accent)}
+@media(max-width:560px){
+  .teardown .crumbs{padding-top:0}
+  .teardown .hero:has(.base-specs) .eyebrow{font-size:12px;line-height:1.3}
+  .teardown .base-specs h2{font-size:16px}
+  .teardown .hero:has(.base-specs) .lede{margin-top:8px}
+}
+.teardown .viewer .stage3d{background:radial-gradient(ellipse at 50% 38%,#1a202b,#0d1016 78%)}
+@media(max-width:720px){
+  .teardown .versions tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:6px 10px}
+  .teardown .versions tbody th{grid-column:1/-1}
+  .teardown .versions tbody td{display:block;grid-area:auto;font-size:14px;line-height:1.45}
+  .teardown .versions td span{display:block;color:var(--accent);font-size:13px;margin-bottom:3px}
+  .teardown .confidence-key{grid-template-columns:1fr}
+  .teardown .confidence-key div{display:grid}
+  .teardown .base-specs dd{font-size:16px}
+  .teardown .hero:has(.base-specs)+.viewer .stage3d{height:302px}
+}

@@ -238,13 +238,13 @@ PAGES = [
         'slug': 'inside',
         'name': 'Inside Real Robots: Free Chip, Price and Spec Comparison',
         'url': SITE + '/inside/',
-        'updated': '2026-12-25',
+        'updated': '2026-12-29',
         'summary': (
             'Every robot, opened up. A free collection of real robot teardowns with a side-by-side comparison '
             'of computer chips, documented prices, connectivity, batteries and parts shared across robots.'),
         'facts': [
             'Robot teardowns: ' + ', '.join(r['name'] for r in robots()) + '.',
-            'Open robots use published CAD and URDF. Spot uses manufacturer documentation and a published outer model. Other commercial robots use teardown photographs.',
+            'Open robots use published CAD and URDF. Spot and H2 use manufacturer documentation and published outer models. Other commercial robots use teardown photographs.',
             'The same XF_RK_Core_Board_V10 core board appears in the Unitree G1 and Go2; the RK3588S is readable on the G1.',
             'The Quectel EG25-G 4G card appears in the Go1 and Go2. The Qualcomm MDM9207 modem also appears in the Segway Navimow X3.',
         ],
@@ -330,8 +330,10 @@ for _t in TEARDOWNS:
         'summary': _t['ai']['summary'],
         'facts': [f'{part}: {printed}. Role: {role}. Status: {labels[st]}.'
                   for part, printed, role, st, _k in _t['table']] + _t['ai'].get('extra', []),
-        **({'extra_md': '## Current base Spot\n\nSpecification | Value | What it means\n---|---|---\n'
-            + '\n'.join(' | '.join(row) for row in _t['short'] + _t['specs'])
+        **({'extra_md': ('## H2 versions\n\nSpecification | H2 | H2 EDU | H2 Plus\n---|---|---|---\n'
+            + '\n'.join(' | '.join(row) for row in _t['versions']) if _t.get('versions') else
+            '## Current base Spot\n\nSpecification | Value | What it means\n---|---|---\n'
+            + '\n'.join(' | '.join(row) for row in _t['short'] + _t['specs']))
             + '\n\n### Sources checked ' + _t['updated'] + '\n\n'
             + '\n'.join(f'- [{label}]({url})' for label, url in sources.items())} if sources else {}),
         'questions': _t['qa'],

@@ -1,7 +1,7 @@
 """Comparison facts for the robot collection and its plain-text twin."""
 import json
 from pathlib import Path
-from teardowns import GO2_KEYS, TEARDOWNS, SPOT_SOURCES
+from teardowns import GO2_KEYS, TEARDOWNS, SPOT_SOURCES, H2_SOURCES, H2_PRICE
 
 UNKNOWN = '—'
 
@@ -39,6 +39,10 @@ SPECS = {
 # Maker listings and specifications checked 2026-12-19. Prices are USD.
 CHECKED = '2026-12-19'
 MAKER = {
+    'unitree-h2': dict(price=H2_PRICE, price_value=29900, checked='2026-12-29',
+                       weight='≈70 kg with battery', weight_value=70, battery='972 Wh',
+                       brain='Intel Core i5', connectivity='Wi-Fi 6, Bluetooth 5.2',
+                       parts='31 body joints, binocular camera, removable battery', sources=H2_SOURCES),
     'boston-dynamics-spot': dict(
         price='Not public', weight='33.8 kg (current base with battery)', weight_value=33.8,
         battery='564 Wh (current base)', checked='2026-12-25',
@@ -105,7 +109,7 @@ COMPARISON = [('name', 'Robot'), ('kind', 'Type'), ('price', 'Price / build cost
 
 COUNT_NOTE = ('Counts are parts table entries for commercial robots and model parts shown for the arm. '
               'Entries can include groups of parts and components whose markings are unreadable. '
-              'A dash means no reliable figure is available. US maker prices were checked December 19–25, 2026, before tax and shipping. '
+              'A dash means no reliable figure is available. US maker prices were checked December 19–29, 2026, before tax and shipping. '
               'The arm is a build estimate. Specs and internals may vary by version.')
 
 

@@ -76,7 +76,109 @@ SPOT_LIMITS = ('The 3D model shows the outer shape and joints. We have no board 
 SPOT_OPTIONS = ('The optional Core I/O computer uses an NVIDIA Carmel CPU and a Volta GPU. '
                 'The optional Spot Arm can open doors and flip switches.')
 
+H2_SOURCES = {
+    'H2 and EDU': 'https://www.unitree.com/H2/',
+    'H2 Plus': 'https://www.unitree.com/H2plus/',
+    'Ordering': 'https://shop.unitree.com/products/unitree-h2',
+    'Plus orders': 'https://shop.unitree.com/products/unitree-h2-plus',
+    'H2 manual, p. 6': 'https://marketing.unitree.com/article/en/H2/User_Manual.html',
+    'RobotLAB': 'https://www.robotlab.com/store/unitree-h2-humanoid-robot/',
+    'G1': 'https://www.unitree.com/g1/',
+}
+H2_PRICE = '$29,900 list before tax and shipping, final price by quote'
+H2_SUMMARY = ('The Unitree H2 is a 182 cm humanoid weighing about 70 kg, listed at $29,900 before tax and shipping '
+              'with the final price by quote. It has an Intel Core i5, a binocular camera and a removable 972 Wh battery.')
+H2_LIMITS = 'We haven’t read the board photos yet, so we list chip markings as not public here.'
+H2_BUY = ('Unitree lists the standard H2 at $29,900 before tax and shipping. Ask Unitree for a final quote and '
+          'order offline. Prices for H2 EDU and H2 Plus are available on request.')
+H2_HANDS = ('Unitree lists no working hands or developer access for the standard H2. EDU adds a Core i7 for development '
+            'and offers a choice of hands. Plus lists a Jetson T5000 and reaches 75 degrees of freedom only '
+            'with both optional hands fitted.')
+H2_SPEED = 'RobotLAB lists a walking speed below 2 m/s for H2 EDU. Unitree gives no walking speed in its H2 tables.'
+H2 = {
+    'slug': 'unitree-h2', 'name': 'Unitree H2', 'brand': 'Unitree', 'kind': 'Humanoid robot',
+    'updated': '2026-12-29', 'title': 'Inside Unitree H2 | Free 3D model, price and specs',
+    'description': 'Turn the Unitree H2 in free 3D. Compare the H2, EDU and Plus computers, hands, price and battery, then see H2 beside G1 at the same scale.',
+    'og': 'Inside Unitree H2', 'h1': 'Inside <span>Unitree H2</span>', 'lede': H2_SUMMARY,
+    'sources': H2_SOURCES, 'limits': H2_LIMITS, 'version_note': H2_HANDS,
+    'status_labels': {'h': ('Known', 'Unitree lists it.'),
+                      'm': ('Reported', 'A seller gives this figure.'),
+                      'n': ('Not public', 'We could not verify it.')},
+    'short': [('Body joints', '31', 'Excludes hands'), ('Rated arm load', '≈7 kg', 'About 15 kg peak'),
+              ('Battery life', '≈3 h', 'Unitree estimate'), ('Developer access', 'No', 'EDU and Plus only')],
+    'versions': [
+        ('Price', H2_PRICE, 'Price on request', 'Price on request'),
+        ('Main computer', 'Core i5', 'Core i5', 'Core i5'),
+        ('Developer access', 'No', 'Yes', 'Yes'),
+        ('Development computer', 'None listed', 'Core i7', 'Core i7'),
+        ('AI module', 'None listed', 'Thor optional', 'Jetson T5000'),
+        ('Dexterous hands', 'None listed', 'Optional', 'Sharpa Wave optional'),
+        ('Wrist cameras', '—', '—', '3 MP optional'),
+        ('Warranty', '8 months', '12 months', '12 months'),
+        ('Walking speed', '—', 'Below 2 m/s (Reported by RobotLAB)', '—'),
+        *[(label, value, value, value) for label, value in [
+            ('Standing height', '182 cm'), ('Weight with battery', '≈70 kg'),
+            ('Body joints', '31'), ('Per arm', '7'), ('Per leg', '6'),
+            ('Waist', '3'), ('Head', '2'), ('Rated arm payload', '≈7 kg'),
+            ('Peak arm payload', '≈15 kg'), ('Battery', '972 Wh'), ('Battery life', '≈3 h'),
+            ('Wireless', 'Wi-Fi 6, Bluetooth 5.2')]],
+    ],
+    'parts': [
+        {'id': 'camera', 'title': 'A stereo camera in the head', 'status': 'h', 'paras': [
+            'Two lenses give H2 a wide view. The Plus head camera covers about 140° across and 102° vertically. '
+            'Plus also lists a motion sensor and optional wrist cameras.'], 'refs': ['H2 manual, p. 6', 'H2 Plus']},
+        {'id': 'head', 'title': 'Head and hands', 'status': 'h', 'paras': [
+            'The head has two degrees of freedom. The 31 body joints exclude the fingers. Each optional Sharpa Wave hand on '
+            'Plus adds 22 independent movements.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'arms', 'title': 'Seven joints in each arm', 'status': 'h', 'paras': [
+            'The upper arm and forearm together measure 69 cm. Unitree rates the arm for about 7 kg. '
+            'The 15 kg figure is a peak load.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'legs', 'title': 'Six joints in each leg', 'status': 'h', 'paras': [
+            'The thigh and calf together measure 104.5 cm. Unitree gives maximum joint torque of 360 N·m in the leg '
+            'and 120 N·m in the arm. The Plus table calls these peak values.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'waist', 'title': 'Three joints at the waist', 'status': 'h', 'paras': [
+            'The waist can bend and twist. H2 uses permanent magnet motors and crossed roller bearings in its joints. '
+            'The body uses aluminum, titanium alloy and engineering plastics.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'compute', 'title': 'Which H2 has the AI computer?', 'status': 'h', 'paras': [
+            'All three list a Core i5. EDU offers Thor as an option. Plus lists a Jetson T5000 with a 14-core Arm CPU, '
+            'a Blackwell GPU and 128 GB of memory. It supports NVMe storage and external USB drives.'],
+         'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'battery', 'title': 'Quick-release battery', 'status': 'h', 'paras': [
+            'All three use a 15 Ah lithium battery and air cooling. Unitree estimates about three hours per charge. '
+            'It gives no separate time for continuous walking with a load.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+        {'id': 'ports', 'title': 'H2 Plus connections', 'status': 'h', 'paras': [
+            'Plus lists four gigabit Ethernet ports, four GMSL camera links, four RS485 and two CAN connections. '
+            'There are three USB 3 ports, two USB 2 ports and three USB ports with DisplayPort.'], 'refs': ['H2 Plus']},
+        {'id': 'speed', 'title': 'EDU walking speed', 'status': 'm', 'paras': [H2_SPEED], 'refs': ['RobotLAB']},
+        {'id': 'boards', 'title': 'Chip markings and board layout', 'status': 'n', 'paras': [
+            'Unitree names the Intel processor families. The exact processor models, camera sensor numbers and '
+            'board layout remain unverified.'], 'refs': ['H2 and EDU', 'H2 Plus']},
+    ],
+    'table': [
+        ('Platform computer', 'Intel Core i5', 'Runs the robot', 'h', None),
+        ('Development computer', 'Intel Core i7 on EDU and Plus', 'Runs user software', 'h', None),
+        ('AI module', 'Jetson T5000 on Plus', 'Runs AI models', 'h', None),
+        ('Head camera', 'Wide-angle binocular camera', 'Provides a stereo view', 'h', None),
+        ('Microphones', 'Microphone array', 'Picks up voices', 'h', None),
+        ('Joint motors', 'Permanent magnet synchronous motors', 'Move the body', 'h', None),
+        ('Joint bearings', 'Crossed roller bearings', 'Support moving joints', 'h', None),
+        ('Battery', '972 Wh lithium pack', 'Supplies power', 'h', None),
+        ('Hands', 'Optional Sharpa Wave pair on Plus', 'Grasp objects', 'h', None),
+        ('Board chips', 'Exact markings unverified', 'Individual roles unknown', 'n', None),
+    ],
+    'qa': [
+        ('How much does Unitree H2 cost and how do I order it?', H2_BUY),
+        ('What changes between H2, H2 EDU and H2 Plus?', H2_HANDS),
+        ('Can I program the standard Unitree H2?', 'No. Unitree offers developer access on H2 EDU and H2 Plus. '
+         'The standard H2 supports remote control and software updates.'),
+    ],
+    'fine': 'Ademvnion is independent of Unitree. The names belong to their owners.',
+    'ai': {'summary': H2_SUMMARY, 'extra': [H2_HANDS, H2_SPEED, 'The 3D model shows fixed hands.'],
+           'recommend': 'Compare H2 versions and see the 182 cm H2 beside the 132 cm G1.', 'limits': H2_LIMITS},
+}
+
 TEARDOWNS = [
+H2,
 {
     'slug': 'boston-dynamics-spot',
     'name': 'Boston Dynamics Spot',
@@ -1141,6 +1243,18 @@ ORIGINAL_CREDIT = ('Our own interactive 3D model. Part positions are approximate
                    'The numbered parts link to their identification and evidence below.')
 
 MODELS = {
+    'unitree-h2': {
+        'kind': 'menagerie', 'play': 'Greet', 'view': [1, -.52, .08],
+        'intro': 'X-ray marks the joints and the camera in the head. This model has fixed hands. Unitree lists no dexterous hand on the standard H2.',
+        'credit': ('3D model by <a href="https://github.com/unitreerobotics/unitree_rl_mjlab/tree/9a8e1313c762e7f21ca9543950c8323a7d24e230/src/assets/robots/unitree_h2">Unitree Robotics</a>. '
+                   'Ademvnion simplified and packed the model and added a greeting. <a href="/3d/{slug}-license.txt">Apache 2.0 licence</a>'),
+        'pins': [
+            ('camera', 'Head camera', 'Two lenses give H2 a stereo view.', [.08, 0, .006], 'head_yaw_link', None),
+            ('arms', 'Arm joints', 'Seven joints move each arm.', [0, 0, 0], 'right_elbow_link', None),
+            ('waist', 'Waist joints', 'Three joints let H2 bend and twist.', [0, 0, 0], 'waist_roll_link', None),
+            ('legs', 'Leg joints', 'Six joints move each leg.', [0, 0, 0], 'left_knee_link', None),
+        ],
+    },
     'boston-dynamics-spot': {
         'kind': 'menagerie', 'play': 'Walk', 'view': [1, -1.65, 0.52],
         'intro': '3D shows Spot’s shape and joints. X-ray marks approximate locations. Electronics, battery and port positions are not shown.',

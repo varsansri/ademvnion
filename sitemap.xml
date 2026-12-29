@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://ademvnion.com/inside/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -255,6 +255,12 @@
     <image:image>
       <image:loc>https://ademvnion.com/img/guides/ldr-light-sensor.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ademvnion.com/inside/unitree-h2/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ademvnion.com/inside/boston-dynamics-spot/</loc>

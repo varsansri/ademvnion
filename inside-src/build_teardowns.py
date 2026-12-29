@@ -48,7 +48,10 @@ STATIC_CARDS = [
      'tag': 'Open CAD · 18 parts',
      'blurb': 'The $146 3D-printed SO-101 arm used by Hugging Face LeRobot: six STS3215 servos, one driver board.'},
 ]
+H2_CSS = io.open(os.path.join(HERE, 'h2.css'), encoding='utf8').read()
+
 CARD_BLURB = {
+    'unitree-h2': 'Compare H2, EDU and Plus. See the 182 cm humanoid beside G1.',
     'boston-dynamics-spot': 'The current base robot has five stereo camera pairs, 12 leg actuators and a swappable battery.',
     'roborock-s8-pro-ultra': 'Two Wi-Fi boards, one Realtek chip and a shield over the main processor.',
     'mammotion-luba-2-awd': 'Fibocom 4G, a PM303 survey antenna, two 24 V motors and two battery sizes in the 2024 series.',
@@ -171,9 +174,37 @@ def viewer(t):
 
 def spec_overview(t):
     cells = ''.join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>' for label, value, _ in t['short'])
+    if t.get('versions'):
+        return (f'<section class="base-specs"><h2>Standard H2</h2><dl>{cells}</dl>'
+                '<nav class="finder"><div><a href="#specifications">Compare versions ↓</a>'
+                '<a href="#height">H2 beside G1 ↓</a></div></nav></section>')
     return (f'<section class="base-specs"><h2>Current base Spot</h2><dl>{cells}</dl>'
             '<nav class="finder"><div><a href="#parts-table">Parts table ↓</a>'
             f'<a href="/inside/#compare={t["slug"]},unitree-g1">Compare robots →</a></div></nav></section>')
+
+
+def version_table(t):
+    names = ('H2', 'H2 EDU', 'H2 Plus')
+    columns = ''.join(f'<th scope="col">{name}</th>' for name in names)
+    rows = ''.join(f'<tr><th scope="row">{e(label)}</th>'
+                   + ''.join(f'<td><span aria-hidden="true">{name}</span>{e(value)}</td>'
+                             for name, value in zip(names, values, strict=True))
+                   + '</tr>' for label, *values in t['versions'])
+    refs = ' · '.join(f'<a href="{e(t["sources"][key])}">{key}</a>' for key in
+                      ('H2 and EDU', 'H2 Plus', 'Ordering', 'Plus orders', 'RobotLAB'))
+    return (f'<h2 id="specifications">H2 vs H2 EDU vs H2 Plus</h2>'
+            f'<p class="variants">{e(t["version_note"])}</p>'
+            f'<p class="sub">{refs} · Checked <time>{t["updated"]}</time>. A dash means unverified.</p>'
+            '<div class="tablewrap versions"><table aria-labelledby="specifications">'
+            f'<thead><tr><th scope="col">Specification</th>{columns}</tr></thead><tbody>{rows}</tbody></table></div>'
+            '<h2 id="height">Unitree H2 beside G1</h2>'
+            '<p class="sub">The H2 stands 50 cm taller than the G1. Both robots are shown at the same scale with fixed hands.</p>'
+            '<figure class="height-pair"><img src="/img/robots/unitree-h2-g1-scale.webp" width="1664" height="1456" '
+            'loading="lazy" alt="Unitree H2 at 182 cm and G1 at 132 cm, standing on the same ground line.">'
+            '<figcaption><b>H2 · 182 cm</b><a href="/inside/unitree-g1/">G1 · 132 cm →</a></figcaption></figure>'
+            '<p class="fine">Standing heights from <a href="https://www.unitree.com/H2/">Unitree H2</a> and '
+            '<a href="https://www.unitree.com/g1/">G1</a>. G1 model by Unitree via MuJoCo Menagerie · '
+            '<a href="/3d/unitree-g1-license.txt">BSD 3-Clause licence</a></p>\n')
 
 
 def spec_table(t):
@@ -215,20 +246,25 @@ def page(t):
         stats = ''.join(f'<div class="stat"><b>{e(b)}</b><span>{e(sp)}</span></div>' for b, sp in t['stats'])
         overview = f'<div><div class="stats">{stats}</div>\n      <div class="legend">{legend}</div></div>'
 
-    out = [head(t), '<body class="teardown">\n<header class="top">\n'
+    note = (f'<p class="price-fact">{e(t["limits"])}</p>' if t.get('versions')
+            else price_fact(t["slug"], wrap_date=True))
+    out = [head(t, H2_CSS if t.get('versions') else ''), '<body class="teardown">\n<header class="top">\n'
            '  <a class="brand" href="/"><img class="mark" src="/img/logo-80.webp" width="26" height="26" alt="" decoding="async"> Adem <em>Inside</em></a>\n'
            '  <nav><a href="/inside/">All robots</a><a href="/app/">Forge</a></nav>\n</header>\n<main>\n',
            f'  <p class="crumbs"><a href="/">Home</a> / <a href="/inside/">Inside real robots</a> / <span>{e(t["name"])}</span></p>\n',
            '  <section class="hero">\n    <div>\n',
+           '      <p class="eyebrow">Free 3D guide · Humanoid robot</p>' if t.get('versions') else
            '      <p class="eyebrow">Free 3D guide · Robot dog</p>' if t.get('sources') else
            '' if links else f'      <p class="eyebrow">Teardown · {e(t["kind"])}</p>\n',
            f'      <h1>{t["h1"]}</h1>\n'
            f'      <p class="lede">{t["lede"]}</p>\n',
            f'      <p class="variants">{e(t["variants"])}</p>\n' if links else '',
-           f'      {price_fact(t["slug"], wrap_date=True)}\n'
+           f'      {note}\n'
            f'    </div>\n    {overview}\n  </section>\n\n',
            viewer(t)]
 
+    if t.get('versions'):
+        out.append(version_table(t))
     if not links and not t.get("sources"):
         short = ''.join(f'<div><span>{e(a)}</span><b>{e(b)}</b><small>{e(c)}</small></div>' for a, b, c in t['short'])
         out.append(f'  <h2>The short answer</h2>\n  <div class="short">{short}</div>\n\n')
@@ -244,7 +280,7 @@ def page(t):
 
     help_text = {k: v[1] for k, v in labels.items()} if 'status_labels' in t else STATUS_HELP
     guide = ''.join(f'<div><dt>{markers[s]}</dt><dd>{help_text[s]}</dd></div>' for s in used)
-    heading = 'What we know about Spot' if t.get('sources') else 'Every part, and how sure we are'
+    heading = 'What we know about H2' if t.get('versions') else 'What we know about Spot' if t.get('sources') else 'Every part, and how sure we are'
     out.append(f'  <h2>{heading}</h2>\n'
                f'  <dl class="confidence-key">{guide}</dl>\n  <div class="parts">\n')
     previous = None
@@ -273,7 +309,7 @@ def page(t):
         f'<td><span aria-hidden="true">Identification</span>{e(printed)}</td>'
         f'<td><span aria-hidden="true">Role</span>{e(role)}</td><td>{markers[st]}</td></tr>'
         for part, printed, role, st, key in t['table'])
-    caption = 'Current base Spot parts' if t.get('sources') else 'All parts in one table'
+    caption = 'H2 parts by version' if t.get('versions') else 'Current base Spot parts' if t.get('sources') else 'All parts in one table'
     out.append(f'  <h2 id="parts-table">{caption}</h2>\n  <div class="tablewrap"><table aria-labelledby="parts-table">\n'
                '    <thead><tr><th scope="col">Part</th><th scope="col">Identification</th>'
                '<th scope="col">Role</th><th scope="col">Confidence</th></tr></thead>\n'
@@ -303,9 +339,12 @@ def page(t):
     if t['slug'] == pair_guide.SPOT['slug']:
         out.append(f'  <p style="margin-top:24px">{pair_guide.LINK}</p>\n')
     if t['slug'] == 'unitree-g1':
+        out.append('  <p style="margin-top:24px"><a href="/inside/unitree-h2/#height">See G1 beside Unitree H2 at the same scale →</a></p>\n')
         out.append(f'  <p style="margin-top:24px">{optimus_compare.LINK}</p>\n')
     more = []
     for o in TEARDOWNS:
+        if t['slug'] == 'boston-dynamics-spot' and o['slug'] == 'unitree-h2':
+            continue  # Keep the reviewed Spot page unchanged.
         if o['slug'] != t['slug']:
             more.append((o['slug'], o['kind'], o['name'], CARD_BLURB.get(o['slug'], '')))
     for c in STATIC_CARDS:
@@ -406,11 +445,14 @@ for i, r in enumerate(rows):
     url = f"/inside/{r['slug']}/"
     loading = 'eager' if i < 3 else 'lazy'
     muted = 'muted' if r['slug'] == 'roborock-qrevo-curv-2-flow' or r['brain'] in (UNKNOWN, 'Not public', 'Not readable') else ''
+    price = ('Price · ' if r['price'] == 'Not public' else '') + e(r['price'])
+    if r['slug'] == 'unitree-h2':
+        price = price.replace(' before tax', '<small>Before tax').replace(', final price', ' · Final price') + '</small>'
     cards.append(f"""<a class="robot-card" data-type="{e(r['group'])}" href="{url}">
       <p class="robot-type"><i class="shape {e(r['group'])}" aria-hidden="true"></i>{e(r['kind'])}{'<b class="in3d">3D</b>' if r['slug'] in THREE_D else ''}</p>
       <img class="robot-image" src="{e(r['image'])}" alt="{e(r['image_alt'])}" width="640" height="400" loading="{loading}" decoding="async">
       <h3>{e(r['name'])}</h3>
-      <p class="price">{'Price · ' if r['price'] == 'Not public' else ''}{e(r['price'])}</p>
+      <p class="price">{price}</p>
       <dl><dt>Main computer</dt><dd class="{muted}">{e(r['brain'])}</dd></dl>
       <p class="key-parts">{e(r['parts'])}</p>
       <span class="teardown-link">{'Open the 3D model' if r['slug'] in THREE_D else 'Full teardown'} <span aria-hidden="true">&#8599;</span></span>
@@ -485,7 +527,7 @@ for path in (source, os.path.join(ROOT, 'inside', 'index.html')):
 # sitemap.xml: the fixed pages plus every teardown.
 FIXED = [('/', '2026-09-22', 'weekly', '1.0'), ('/app/', '2026-09-22', 'weekly', '0.9'),
          ('/arduino-simulator/', '2026-12-14', 'weekly', '0.9'),
-         ('/inside/', '2026-12-25', 'weekly', '0.8'), ('/inside/unitree-go2/', pair_guide.DATE, 'monthly', '0.8'),
+         ('/inside/', '2026-12-29', 'weekly', '0.8'), ('/inside/unitree-go2/', pair_guide.DATE, 'monthly', '0.8'),
          (f'/inside/{pair_guide.SLUG}/', pair_guide.DATE, 'monthly', '0.8'),
          (f'/inside/{optimus_compare.SLUG}/', optimus_compare.DATE, 'monthly', '0.8'),
          ('/inside/so-arm101/', UPDATED, 'monthly', '0.7')]
